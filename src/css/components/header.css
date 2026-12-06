@@ -35,7 +35,10 @@
 
   .ha-header.is-scrolled .ha-header__bar {
     height: var(--ha-header-pill-height);
-    max-width: var(--ha-container-pill);
+    /* The pill never squeezes its content: it is at least the pill width and grows to fit, up to the container. */
+    width: fit-content;
+    min-width: min(100%, var(--ha-container-pill));
+    max-width: min(100%, var(--ha-container));
     padding: 0 8px 0 16px;
     border-radius: var(--ha-radius-pill);
     background: var(--ha-header-glass);
@@ -48,7 +51,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    min-width: 0;
+    flex: none;
     min-height: 40px;
     color: var(--ha-text-strong);
     font-size: 17px;
@@ -117,6 +120,11 @@
 
   /* Phones: one 64px row at most, no wrapping, a slimmer pill. */
   @media (max-width: 640px) {
+    .ha-brand {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
     .ha-header__bar {
       height: var(--ha-header-height-mobile);
       padding-inline: 16px;
