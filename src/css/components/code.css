@@ -1,0 +1,120 @@
+/* Code blocks, inline code and token colors. */
+@layer ha-components {
+  .ha-code {
+    position: relative;
+    margin: 0;
+    border-radius: 16px;
+    background: var(--ha-code-bg);
+    color: var(--ha-code-text);
+    box-shadow: 0 0 0 1px var(--ha-border);
+    overflow: hidden;
+  }
+
+  .ha-code__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 4px 8px 4px 20px;
+    border-bottom: 1px solid var(--ha-border);
+    color: var(--ha-code-comment);
+    font: var(--ha-font-weight-medium) var(--ha-text-caption) / 1 var(--ha-font-mono);
+  }
+
+  .ha-code pre,
+  pre.ha-code {
+    margin: 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    background: transparent;
+    color: inherit;
+    font-size: 14.5px;
+    line-height: 1.65;
+    tab-size: 2;
+    hyphens: none;
+  }
+
+  pre.ha-code {
+    background: var(--ha-code-bg);
+  }
+
+  .ha-code pre:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .ha-code code {
+    font: inherit;
+    white-space: pre;
+    word-spacing: normal;
+    word-break: normal;
+  }
+
+  .ha-inline-code {
+    padding: 0.12em 0.38em;
+    border: 1px solid var(--ha-border);
+    border-radius: 6px;
+    background: var(--ha-surface-2);
+    color: var(--ha-text);
+    font-family: var(--ha-font-mono);
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  .ha-tok-comment,
+  .ha-code .token.comment,
+  .ha-code .token.prolog,
+  .ha-code .token.doctype,
+  .ha-code .token.cdata {
+    color: var(--ha-code-comment);
+  }
+
+  .ha-tok-punct,
+  .ha-code .token.punctuation,
+  .ha-code .token.operator {
+    color: var(--ha-code-punct);
+  }
+
+  .ha-tok-keyword,
+  .ha-code .token.keyword,
+  .ha-code .token.atrule,
+  .ha-code .token.important,
+  .ha-code .token.selector,
+  .ha-code .token.tag {
+    color: var(--ha-code-keyword);
+  }
+
+  .ha-tok-string,
+  .ha-code .token.string,
+  .ha-code .token.char,
+  .ha-code .token.attr-value,
+  .ha-code .token.regex,
+  .ha-code .token.inserted,
+  .ha-code .token.url {
+    color: var(--ha-code-string);
+  }
+
+  .ha-tok-function,
+  .ha-code .token.function,
+  .ha-code .token.class-name,
+  .ha-code .token.builtin {
+    color: var(--ha-code-function);
+  }
+
+  .ha-tok-number,
+  .ha-code .token.number,
+  .ha-code .token.boolean,
+  .ha-code .token.symbol,
+  .ha-code .token.deleted {
+    color: var(--ha-code-number);
+  }
+
+  .ha-tok-constant,
+  .ha-code .token.constant,
+  .ha-code .token.variable,
+  .ha-code .token.property,
+  .ha-code .token.attr-name,
+  .ha-code .token.namespace {
+    color: var(--ha-code-constant);
+  }
+}

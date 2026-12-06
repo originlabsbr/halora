@@ -1,0 +1,35 @@
+/* Page lights and glows. Every gradient reaches transparent inside its own box. */
+@layer ha-components {
+  .ha-page-lights {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ha-z-lights);
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 50% 0%, var(--ha-light-a), transparent 70%),
+      radial-gradient(45% 40% at 100% 70%, var(--ha-light-b), transparent 70%),
+      radial-gradient(40% 40% at 0% 100%, var(--ha-light-c), transparent 70%);
+  }
+
+  /* A halo behind a hero. Put it in a positioned, isolated parent. closest-side keeps the fade inside the box. */
+  .ha-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: min(var(--ha-glow-w, 1000px), 100vw);
+    height: min(var(--ha-glow-h, 460px), 80vmax);
+    translate: -50% -50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--ha-halo), var(--ha-halo-soft) 45%, transparent 100%);
+  }
+
+  .ha-particles {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ha-z-lights);
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+}
