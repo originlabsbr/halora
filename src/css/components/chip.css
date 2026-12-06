@@ -1,0 +1,105 @@
+/* Chip, tag and status badge. */
+@layer ha-components {
+  .ha-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: var(--ha-radius-pill);
+    background: var(--ha-surface-2);
+    color: var(--ha-text);
+    box-shadow: 0 0 0 1px var(--ha-border-strong);
+    font-size: 14px;
+    font-weight: var(--ha-font-weight-medium);
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color var(--ha-dur-fast) var(--ha-ease);
+  }
+
+  a.ha-chip {
+    text-decoration: none;
+  }
+
+  a.ha-chip:hover,
+  button.ha-chip:hover {
+    background: var(--ha-raised-hover);
+  }
+
+  .ha-chip > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--ha-accent-text);
+  }
+
+  .ha-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ha-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 2px 10px;
+    border: 1px solid var(--ha-border-strong);
+    border-radius: var(--ha-radius-pill);
+    color: var(--ha-muted);
+    font-family: var(--ha-font-mono);
+    font-size: var(--ha-text-caption);
+    font-weight: var(--ha-font-weight-medium);
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+  }
+
+  .ha-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ha-muted);
+    font-size: var(--ha-text-caption);
+    font-weight: var(--ha-font-weight-medium);
+    line-height: 1.4;
+  }
+
+  .ha-badge::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ha-cor, var(--ha-accent));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ha-cor, var(--ha-accent)) 25%, transparent);
+  }
+
+  .ha-badge--live {
+    --ha-cor: var(--ha-success);
+    color: var(--ha-text);
+  }
+
+  .ha-badge--challenge {
+    --ha-cor: var(--ha-accent-light);
+  }
+
+  .ha-badge--private {
+    --ha-cor: var(--ha-faint);
+  }
+
+  .ha-badge--solid {
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: var(--ha-radius-pill);
+    background: var(--ha-accent-fill);
+    color: var(--ha-on-accent);
+  }
+
+  .ha-badge--solid::before {
+    background: var(--ha-on-accent);
+    box-shadow: none;
+  }
+}

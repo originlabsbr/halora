@@ -1,0 +1,31 @@
+export interface Palette {
+  tones: ReadonlyArray<readonly [number, number, number]>;
+  maxAlpha: number;
+}
+export interface Particle {
+  x: number;
+  y: number;
+  z: number;
+  size: number;
+  tone: number;
+  alpha: number;
+}
+export type Palettes = Record<string, { light: Palette; dark: Palette }>;
+export const MIN_Z: number;
+export const MAX_PARTICLES: number;
+export const MIN_PARTICLES: number;
+export const AREA_PER_PARTICLE: number;
+export const DRIFT_SPEED: number;
+export const MAX_DPR: number;
+export const FRAME_MS: number;
+export const START_DELAY_MS: number;
+export const PALETTES: Palettes;
+export function particleCount(width: number, height: number): number;
+export function createParticle(palette: Palette, rand?: () => number, z?: number): Particle;
+export function createField(count: number, palette: Palette, rand?: () => number): Particle[];
+export function resizeField(field: Particle[], count: number, palette: Palette, rand?: () => number): Particle[];
+export function retone(field: Particle[], palette: Palette, rand?: () => number): void;
+export function advance(field: Particle[], dt: number, palette: Palette, rand?: () => number): void;
+export function depthFade(z: number): number;
+export function startParticles(options?: { canvas?: HTMLCanvasElement | string; palettes?: Palettes }): () => void;
+export { startParticles as init };
