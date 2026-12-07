@@ -1,6 +1,6 @@
 {
   "name": "@originlabsbr/halora",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Halora: tokens, glass CSS components, and small accessible behaviors for any stack. Light and dark, WCAG AA by test.",
   "keywords": [
     "design-system",

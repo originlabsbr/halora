@@ -130,7 +130,14 @@
     display: flex;
     align-items: center;
     flex: none;
-    gap: 6px;
+    /* Never below 8px at any width: the language switch and the theme toggle must not touch. */
+    gap: 8px;
+  }
+
+  /* 44px touch targets in the header at every width. */
+  .ha-header__actions .ha-segmented__item {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   /* Hide the brand name visually (it stays in the accessibility tree) on narrow screens.
@@ -188,10 +195,6 @@
       backdrop-filter: blur(10px);
     }
 
-    .ha-header__actions {
-      gap: 4px;
-    }
-
     .ha-brand {
       font-size: 16px;
     }
@@ -208,18 +211,18 @@
       padding: 0 4px 0 10px;
     }
 
+    /* The segmented control compacts first (padding, not the gap), then the brand name. */
     .ha-header__actions {
-      gap: 2px;
       min-width: 0;
     }
 
     .ha-header__actions .ha-segmented__item {
-      min-width: 36px;
-      padding-inline: 8px;
+      min-width: 44px;
+      padding-inline: 6px;
     }
 
     .ha-header__actions .ha-segmented--sans .ha-segmented__item {
-      padding-inline: 10px;
+      padding-inline: 9px;
     }
 
     .ha-brand__name {
