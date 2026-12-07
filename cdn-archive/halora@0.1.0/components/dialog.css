@@ -1,0 +1,108 @@
+/*! Halora 0.1.0 | component dialog | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Dialog on the native <dialog> element. Full screen on phones. */
+@layer ha-components {
+  .ha-dialog {
+    --_w: 640px;
+    width: min(var(--_w), calc(100vw - 48px));
+    max-width: none;
+    max-height: min(90dvh, 900px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ha-radius-card);
+    /* opaque even when --ha-surface is translucent */
+    background: linear-gradient(var(--ha-surface), var(--ha-surface)), var(--ha-canvas);
+    color: var(--ha-text);
+    box-shadow: var(--ha-shadow-overlay);
+    overflow: hidden;
+  }
+
+  .ha-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ha-dialog--sm {
+    --_w: 440px;
+  }
+
+  .ha-dialog--lg {
+    --_w: 1000px;
+    height: min(90dvh, 900px);
+  }
+
+  .ha-dialog::backdrop {
+    background: var(--ha-scrim);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .ha-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    flex: none;
+    gap: 10px 16px;
+    padding: 14px 16px 14px 24px;
+    border-bottom: 1px solid var(--ha-border);
+  }
+
+  .ha-dialog__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: var(--ha-font-weight-medium);
+    letter-spacing: var(--ha-tracking-h3);
+  }
+
+  .ha-dialog__body {
+    flex: 1;
+    min-height: 0;
+    padding: 24px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ha-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    flex: none;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 24px;
+    border-top: 1px solid var(--ha-border);
+  }
+
+  html:has(dialog.ha-dialog[open]),
+  html.ha-scroll-lock {
+    overflow: hidden;
+  }
+
+  @media (max-width: 640px) {
+    .ha-dialog {
+      width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+    }
+
+    .ha-dialog__header {
+      padding: 10px 12px 10px 16px;
+    }
+
+    .ha-dialog__body {
+      padding: 20px 16px;
+    }
+
+    .ha-dialog__footer {
+      flex-direction: column-reverse;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .ha-dialog__footer > .ha-button {
+      width: 100%;
+    }
+  }
+}

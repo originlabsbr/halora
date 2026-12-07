@@ -1,0 +1,133 @@
+/*! Halora 0.1.0 | component typography | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Type roles: display, headings, lede, eyebrow, caption, gradient highlight. */
+@layer ha-components {
+  .ha-display,
+  .ha-h1,
+  .ha-h2,
+  .ha-h3 {
+    margin: 0;
+    color: var(--ha-text-strong);
+    font-family: var(--ha-font-sans);
+    font-weight: var(--ha-font-weight-medium);
+    text-wrap: balance;
+  }
+
+  .ha-display {
+    font-size: var(--ha-text-display);
+    line-height: var(--ha-leading-display);
+    letter-spacing: var(--ha-tracking-display);
+  }
+
+  .ha-h1 {
+    font-size: var(--ha-text-h1);
+    line-height: var(--ha-leading-h1);
+    letter-spacing: var(--ha-tracking-h1);
+  }
+
+  .ha-h2 {
+    font-size: var(--ha-text-h2);
+    line-height: var(--ha-leading-h2);
+    letter-spacing: var(--ha-tracking-h2);
+  }
+
+  .ha-h3 {
+    font-size: var(--ha-text-h3);
+    line-height: var(--ha-leading-h3);
+    letter-spacing: var(--ha-tracking-h3);
+  }
+
+  .ha-lede {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--ha-muted);
+    font-size: var(--ha-text-lede);
+    line-height: var(--ha-leading-lede);
+    text-wrap: pretty;
+  }
+
+  .ha-body {
+    color: var(--ha-text);
+    font-size: var(--ha-text-body);
+    line-height: var(--ha-leading-body);
+  }
+
+  .ha-small {
+    color: var(--ha-muted);
+    font-size: var(--ha-text-small);
+    line-height: var(--ha-leading-small);
+  }
+
+  .ha-caption {
+    color: var(--ha-faint);
+    font-size: var(--ha-text-caption);
+    font-weight: var(--ha-font-weight-medium);
+    line-height: var(--ha-leading-caption);
+  }
+
+  .ha-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--ha-accent-text);
+    font: var(--ha-font-weight-medium) var(--ha-text-caption) / var(--ha-leading-caption) var(--ha-font-mono);
+    letter-spacing: var(--ha-tracking-label);
+    text-transform: uppercase;
+  }
+
+  .ha-eyebrow--plain {
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .ha-mono {
+    font-family: var(--ha-font-mono);
+  }
+
+  .ha-numeral {
+    font-family: var(--ha-font-display);
+    font-weight: var(--ha-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .ha-hl {
+    background: linear-gradient(100deg, var(--ha-hl-from), var(--ha-hl-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ha-pulse-dot {
+    position: relative;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ha-accent);
+  }
+
+  .ha-pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--ha-accent);
+    animation: ha-ping 2.4s var(--ha-ease) infinite;
+  }
+
+  @keyframes ha-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+
+    80%,
+    100% {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+}
