@@ -35,7 +35,7 @@ test('v2 contract values', () => {
   assert.equal(o.light['accent-fill-hover'], '#9a3412');
   assert.equal(o.dark['on-accent'], '#ffffff');
   assert.ok(contrast(parseColor('#ffffff'), parseColor('#c2410c')) > 5.1);
-  assert.equal(o.light['accent-text'], '#c2410c');
+  assert.equal(o.light['accent-text'], '#a8360a'); // 0.3: darker so orange text also passes AA over the glow peak
   assert.equal(o.dark['accent-text'], '#ff8c42');
   assert.equal(o.dark.canvas, '#0a0a0a');
   // the forest example proves that a dark on-accent works

@@ -4,6 +4,27 @@ All notable changes to Halora are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-08
+
+A more present, modern ambient light, and a calmer particle field on phones.
+
+### Changed
+
+- Page lights are now an aurora: one fixed layer with two light fields that drift slowly (transform only, on the compositor), a fine film grain that dithers the gradients so no banding ring shows, and stronger light tokens in every brand. Reduced motion and the pause switch hold it still. Being fixed and full viewport, it is never cut where one section meets the next.
+- Halo (`.ha-glow`): stronger warm core with a soft cool edge.
+- Light theme `accent-text` is `#a8360a` (was `#c2410c`), so orange text also passes AA over the brightest point of the glow.
+- `light-a`, `light-b`, `halo`, and `halo-soft` are stronger in every brand, tuned so text, muted, and accent text keep 4.5:1 over the glow peak.
+
+### Fixed
+
+- Particles on phones: the canvas is sized to the large viewport (`100lvh`), so the address bar showing or hiding no longer stretches or redraws the field. Scroll parallax is eased and limited to 5% of the scroll for the nearest particles (it was up to about 50%), and the field draws at the display rate while the page scrolls.
+
+### Added
+
+- Contrast gate: text, muted, and accent text are checked over the glow peak (halo core over the top light field) for every brand and theme.
+- `isToolbarResize()` and `scrollShift()` in the particles module, with tests.
+- `/cdn/halora@0.2.2/` stays byte for byte for pages that pin it with SRI.
+
 ## [0.2.2] - 2026-12-07
 
 ### Fixed

@@ -32,3 +32,11 @@ export function advance(field: Particle[], dt: number, palette: Palette, rand?: 
 export function depthFade(z: number): number;
 export function startParticles(options?: { canvas?: HTMLCanvasElement | string; palettes?: Palettes; parallax?: boolean }): () => void;
 export { startParticles as init };
+export declare const SCROLL_PARALLAX: number;
+export declare const SCROLL_EASE: number;
+export declare const SCROLL_FRAME_MS: number;
+export declare const SCROLL_ACTIVE_MS: number;
+/** True when only the height changed by an amount typical of a mobile address bar showing or hiding. */
+export declare function isToolbarResize(prev: { width: number; height: number }, next: { width: number; height: number }): boolean;
+/** Vertical offset for a particle at depth z (0..1, 1 is far) for a smoothed scroll position. */
+export declare function scrollShift(smoothScrollY: number, z: number): number;
