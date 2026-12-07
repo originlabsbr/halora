@@ -5,12 +5,14 @@
     display: none;
   }
 
-  /* :where() keeps this at zero specificity, so the sun/moon rules above and below always win,
-     whether the icons are svg children or wrapped in spans. */
-  .ha-theme-toggle :where(svg) {
-    display: block;
+  /* Size only: display is decided by the sun/moon rules, so bare svg icons and span wrappers both work. */
+  .ha-theme-toggle svg {
     width: 20px;
     height: 20px;
+  }
+
+  .ha-theme-toggle :where(svg:not(.ha-theme-toggle__sun, .ha-theme-toggle__moon)) {
+    display: block;
   }
 
   /* Dark shows the sun (the action is "switch to light"); light shows the moon. */
