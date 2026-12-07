@@ -169,13 +169,14 @@ main:focus { outline: none; }
 .lp-install .ha-tok-comment { color: var(--ha-muted); }
 .lp-install__prompt { color: var(--ha-accent-text); user-select: none; margin-right: 8px; }
 .lp-hero .ha-glow { --ha-glow-w: 1100px; --ha-glow-h: 560px; top: 46%; }
-.lp-hero .small { margin-top: 14px; }
+.lp-hero .ha-small { margin: 24px 0 0; max-width: 36ch; text-wrap: balance; }
 
 .lp-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; margin-bottom: 20px; }
 .lp-controls__group { display: flex; align-items: center; gap: 10px; }
 .lp-controls__label { color: var(--ha-muted); font-size: 14px; font-weight: 500; }
 .lp-frame { position: relative; isolation: isolate; border-radius: 28px; box-shadow: var(--ha-shadow-overlay); overflow: hidden; padding: 20px; transition: background-color var(--ha-dur-slow) var(--ha-ease); }
-.lp-frame .ha-page-lights { position: absolute; z-index: -1; }
+/* Scoped lights inside a clipped card fade with a mask so the card edge never cuts them. */
+.lp-frame .ha-page-lights { position: absolute; z-index: -1; mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 0%, rgba(0,0,0,.97) 20%, rgba(0,0,0,.85) 40%, rgba(0,0,0,.6) 60%, rgba(0,0,0,.28) 80%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 0%, rgba(0,0,0,.97) 20%, rgba(0,0,0,.85) 40%, rgba(0,0,0,.6) 60%, rgba(0,0,0,.28) 80%, transparent 100%); }
 .lp-frame__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; padding: 0 8px 0 16px; border-radius: var(--ha-radius-pill); background: var(--ha-header-glass); box-shadow: var(--ha-shadow-glass); }
 .lp-frame__nav { display: none; gap: 20px; color: var(--ha-muted); font-size: 15px; }
 @media (min-width: 640px) { .lp-frame__nav { display: flex; } }
@@ -242,7 +243,7 @@ main:focus { outline: none; }
 .dm-card { width: min(100%, 340px); }
 .dm-wide { width: 100%; }
 .dm-lights { position: relative; height: 220px; width: 100%; border-radius: 16px; overflow: hidden; background: var(--ha-canvas); }
-.dm-lights .ha-page-lights { position: absolute; z-index: 0; }
+.dm-lights .ha-page-lights { position: absolute; z-index: 0; mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 0%, rgba(0,0,0,.97) 20%, rgba(0,0,0,.85) 40%, rgba(0,0,0,.6) 60%, rgba(0,0,0,.28) 80%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 0%, rgba(0,0,0,.97) 20%, rgba(0,0,0,.85) 40%, rgba(0,0,0,.6) 60%, rgba(0,0,0,.28) 80%, transparent 100%); }
 .dm-spin-text { color: var(--ha-muted); font-size: 14px; }
 @media (max-width: 480px) { .lp-install { padding-left: 14px; } }
 .doc-content { overflow-wrap: break-word; }
@@ -268,7 +269,7 @@ body:not(.is-landing) .ha-header:not(.is-scrolled) .ha-header__bar { max-width: 
 .dm-hframe__label { color: var(--ha-muted); font: 500 var(--ha-text-caption) / 1.4 var(--ha-font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
 .dm-header-box { position: relative; isolation: isolate; width: 100%; height: 190px; overflow: hidden; border-radius: 16px; background: var(--ha-canvas); box-shadow: 0 0 0 1px var(--ha-border-strong); }
 .dm-header-box .ha-header { position: absolute; }
-.dm-header-box .ha-page-lights { position: absolute; z-index: 0; }
+.dm-header-box .ha-page-lights { position: absolute; z-index: 0; mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 0%, rgba(0,0,0,.97) 20%, rgba(0,0,0,.85) 40%, rgba(0,0,0,.6) 60%, rgba(0,0,0,.28) 80%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 0%, rgba(0,0,0,.97) 20%, rgba(0,0,0,.85) 40%, rgba(0,0,0,.6) 60%, rgba(0,0,0,.28) 80%, transparent 100%); }
 .dm-header-box .ha-header { z-index: 2; }
 .dm-header-box--live { height: 280px; }
 .dm-scroller { position: absolute; inset: 0; z-index: 1; overflow-y: auto; overscroll-behavior: contain; padding-top: 84px; }

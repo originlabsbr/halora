@@ -181,7 +181,21 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(closest-side at 50% 0%, var(--ha-halo), var(--ha-halo-soft) 55%, transparent 100%);
+    /* An explicit ellipse: closest-side from a point on the top edge has no height. The fade ends inside the box. */
+    background: radial-gradient(
+        ellipse 60% 90% at 50% 0%,
+        color-mix(in srgb, var(--ha-halo) 100%, transparent),
+        color-mix(in srgb, var(--ha-halo) 74%, transparent) 8%,
+        color-mix(in srgb, var(--ha-halo) 54%, transparent) 16%,
+        color-mix(in srgb, var(--ha-halo) 38%, transparent) 25%,
+        color-mix(in srgb, var(--ha-halo) 28%, transparent) 34%,
+        color-mix(in srgb, var(--ha-halo) 19%, transparent) 44%,
+        color-mix(in srgb, var(--ha-halo) 13%, transparent) 55%,
+        color-mix(in srgb, var(--ha-halo) 8%, transparent) 66%,
+        color-mix(in srgb, var(--ha-halo) 4%, transparent) 77%,
+        color-mix(in srgb, var(--ha-halo) 1%, transparent) 88%,
+        transparent 100%
+      );
   }
 
   .ha-cta > * {

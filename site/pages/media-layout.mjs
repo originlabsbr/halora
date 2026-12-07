@@ -55,6 +55,18 @@ export function mediaLayoutPages() {
 <span class="ha-media ha-media--lg ha-media--transparent ha-media--edge"><img src="/demo-logos/tile-square.svg" alt="Logo with a hairline" width="96" height="96"></span>
 <span class="ha-media ha-media--lg ha-media--edge"><img src="/demo-logos/tall.svg" alt="Tall logo with a hairline" width="40" height="100"></span>
 <span class="ha-media ha-media--lg ha-media--cover"><img src="/icon-512.png" alt="Image that covers the box" width="512" height="512"></span>`, { note: 'The hairline is off by default. <code class="ha-inline-code">ha-media--edge</code> adds a 1px inner line that helps pale or transparent logos keep an edge. <code class="ha-inline-code">ha-media--cover</code> fills the box with no padding, for photos.' }),
+        h2('Bare: the logo as designed'),
+        p(`${c('ha-media--bare')} shows a logo in its natural shape, with no plate, no ring, no padding, and no clipping. A round icon stays round, a square tile keeps its own corners, and a transparent glyph sits on the page. The box is still a fixed size and the image is contained, so nothing stretches.`),
+        demo(`
+<ul class="ha-media-grid" role="list" style="width:100%">
+  <li><span class="ha-media ha-media--bare ha-media--lg"><img src="/demo-logos/ring-round.svg" alt="" width="96" height="96"></span><span>Round</span></li>
+  <li><span class="ha-media ha-media--bare ha-media--lg"><img src="/demo-logos/tile-square.svg" alt="" width="96" height="96"></span><span>Square tile</span></li>
+  <li><span class="ha-media ha-media--bare ha-media--lg"><img src="/demo-logos/glyph-transparent.svg" alt="" width="64" height="64"></span><span>Transparent</span></li>
+  <li><span class="ha-media ha-media--bare ha-media--lg"><img src="/demo-logos/tall.svg" alt="" width="40" height="100"></span><span>Tall, contained</span></li>
+  <li><span class="ha-media ha-media--bare ha-media--lg">${mark(80)}</span><span>Inline SVG</span></li>
+  <li><span class="ha-media ha-media--lg"><img src="/demo-logos/ring-round.svg" alt="" width="96" height="96"></span><span>Same logo, framed</span></li>
+</ul>`, { note: 'The last item is the framed version of the first, for comparison.' }),
+        callout('note', '<p>Use <code class="ha-inline-code">ha-media--bare</code> for app icons that are already designed. Use the framed media for favicons, wordmarks, and logos that need a surface to look finished. Bare combines with the size classes; shape and surface classes have no effect on it.</p>'),
         h2('In context'),
         demo(`
 <ul class="ha-list ha-list--plain ha-list--divided" style="width:min(100%,420px)">
@@ -67,6 +79,7 @@ export function mediaLayoutPages() {
           ['--xs, --sm, --md, --lg, --xl', 'Sizes: 28, 40, 56, 80, 120px.'],
           ['--round, --circle, --square, --wide', 'Shapes.'],
           ['--plate, --dark, --transparent, --ha-media-bg', 'Backgrounds.'],
+          ['--bare', 'The logo in its natural shape: no plate, ring, padding, or clipping. For app icons.'],
           ['--edge', 'Optional inner hairline.'],
           ['--cover, --crisp, --natural', 'Photos, pixel-crisp tiny bitmaps, and natural image size.'],
           ['ha-media-grid', 'A responsive gallery list.'],

@@ -1,0 +1,92 @@
+/*! Halora 0.2.1 | component lights | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Page lights and glows. Eased multi-stop gradients that reach fully transparent inside their own box,
+   so no banding ring or visible edge shows, in either theme. */
+@layer ha-components {
+  .ha-page-lights {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ha-z-lights);
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 60vmax 42vmax at 50% -4%,
+        color-mix(in srgb, var(--ha-light-a) 100%, transparent),
+        color-mix(in srgb, var(--ha-light-a) 74%, transparent) 8%,
+        color-mix(in srgb, var(--ha-light-a) 54%, transparent) 16%,
+        color-mix(in srgb, var(--ha-light-a) 38%, transparent) 25%,
+        color-mix(in srgb, var(--ha-light-a) 28%, transparent) 34%,
+        color-mix(in srgb, var(--ha-light-a) 19%, transparent) 44%,
+        color-mix(in srgb, var(--ha-light-a) 13%, transparent) 55%,
+        color-mix(in srgb, var(--ha-light-a) 8%, transparent) 66%,
+        color-mix(in srgb, var(--ha-light-a) 4%, transparent) 77%,
+        color-mix(in srgb, var(--ha-light-a) 1%, transparent) 88%,
+        transparent 100%
+      ),
+      radial-gradient(
+        ellipse 45vmax 38vmax at 102% 72%,
+        color-mix(in srgb, var(--ha-light-b) 100%, transparent),
+        color-mix(in srgb, var(--ha-light-b) 74%, transparent) 8%,
+        color-mix(in srgb, var(--ha-light-b) 54%, transparent) 16%,
+        color-mix(in srgb, var(--ha-light-b) 38%, transparent) 25%,
+        color-mix(in srgb, var(--ha-light-b) 28%, transparent) 34%,
+        color-mix(in srgb, var(--ha-light-b) 19%, transparent) 44%,
+        color-mix(in srgb, var(--ha-light-b) 13%, transparent) 55%,
+        color-mix(in srgb, var(--ha-light-b) 8%, transparent) 66%,
+        color-mix(in srgb, var(--ha-light-b) 4%, transparent) 77%,
+        color-mix(in srgb, var(--ha-light-b) 1%, transparent) 88%,
+        transparent 100%
+      ),
+      radial-gradient(
+        ellipse 42vmax 38vmax at -2% 102%,
+        color-mix(in srgb, var(--ha-light-c) 100%, transparent),
+        color-mix(in srgb, var(--ha-light-c) 74%, transparent) 8%,
+        color-mix(in srgb, var(--ha-light-c) 54%, transparent) 16%,
+        color-mix(in srgb, var(--ha-light-c) 38%, transparent) 25%,
+        color-mix(in srgb, var(--ha-light-c) 28%, transparent) 34%,
+        color-mix(in srgb, var(--ha-light-c) 19%, transparent) 44%,
+        color-mix(in srgb, var(--ha-light-c) 13%, transparent) 55%,
+        color-mix(in srgb, var(--ha-light-c) 8%, transparent) 66%,
+        color-mix(in srgb, var(--ha-light-c) 4%, transparent) 77%,
+        color-mix(in srgb, var(--ha-light-c) 1%, transparent) 88%,
+        transparent 100%
+      );
+  }
+
+  /* A halo behind a hero. Put it in a positioned parent. closest-side keeps the fade inside the box. */
+  .ha-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: min(var(--ha-glow-w, 1000px), 100vw);
+    height: min(var(--ha-glow-h, 460px), 80vmax);
+    translate: -50% -50%;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--ha-halo) 100%, transparent),
+        color-mix(in srgb, var(--ha-halo) 74%, transparent) 8%,
+        color-mix(in srgb, var(--ha-halo) 54%, transparent) 16%,
+        color-mix(in srgb, var(--ha-halo) 38%, transparent) 25%,
+        color-mix(in srgb, var(--ha-halo) 28%, transparent) 34%,
+        color-mix(in srgb, var(--ha-halo) 19%, transparent) 44%,
+        color-mix(in srgb, var(--ha-halo) 13%, transparent) 55%,
+        color-mix(in srgb, var(--ha-halo) 8%, transparent) 66%,
+        color-mix(in srgb, var(--ha-halo) 4%, transparent) 77%,
+        color-mix(in srgb, var(--ha-halo) 1%, transparent) 88%,
+        transparent 100%
+      );
+  }
+
+  .ha-particles {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ha-z-lights);
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+}
