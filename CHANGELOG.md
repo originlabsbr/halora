@@ -4,6 +4,26 @@ All notable changes to Halora are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-07
+
+### Fixed
+
+- Header actions: the gap between the language switch and the theme toggle is now 8px at every width (it collapsed to 2px on phones, so the two touched). On narrow screens the segmented control compacts its padding and `ha-header--compact-brand*` hides the brand name, never the gap. Segmented items in the header are 44 by 44px touch targets.
+- Glows: the `ha-cta` halo used `closest-side` from a point on the top edge, which has no height, and only three stops. It is now an explicit ellipse with the same eased multi-stop fade as `ha-glow`, ending inside the box. The docs site fades the scoped lights inside clipped cards (the landing preview, the page lights and header demos) with a radial mask, so the card edge no longer cuts them on phones.
+- Docs: the page lights page lists the rules for edge-free light: prefer the one fixed layer, no clipping ancestor, no opaque later section painting over a glow, no stacking context that lifts a later background above it.
+- Docs: the landing version line now sits 24px below the install command and wraps balanced. It reads the version from `package.json` at build time.
+
+### Added
+
+- `ha-media--bare`: shows a logo in its natural shape with no plate, ring, padding, or clipping, `object-fit: contain` in a fixed size box. Recommended for app icons; keep the framed media for favicons and wordmarks.
+- `ha-meta--nowrap`: each meta item stays on one line (icon and label), and the list wraps between items.
+- `ha-meta__long` and `ha-meta__short`: a label pair that swaps below 480px.
+- Docs: a gallery of bare logos, a "stay on one line" section for the meta list, and the rules for edge-free light on the page lights page.
+
+### Changed
+
+- The site keeps serving `/cdn/halora@0.2.1/` byte for byte (frozen under `cdn-archive/halora@0.2.1/`), so pages that pin it with SRI keep working.
+
 ## [0.2.1] - 2026-12-07
 
 ### Fixed
