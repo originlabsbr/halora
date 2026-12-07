@@ -105,6 +105,28 @@
     pointer-events: none;
   }
 
+  /* Bare: the logo in its own natural shape (round, square tile, transparent), no plate, ring, padding or clipping.
+     Use it for app icons that are already designed. Keep the framed media for favicons and wordmarks. */
+  .ha-media--bare {
+    --_pad: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .ha-media--bare::after {
+    content: none;
+  }
+
+  .ha-media--bare > :where(img, svg, picture, video, canvas),
+  .ha-media--bare > picture > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
   /* Photos and avatars: cover the box, no padding. */
   .ha-media--cover {
     --_pad: 0;

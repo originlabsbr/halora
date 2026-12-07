@@ -387,7 +387,15 @@ initHeader({ scroller: '#app-scroll' });`),
   <li class="ha-meta__item">${icons.globe}<span>English, Portuguese, Spanish</span></li>
 </ul>`, { stage: 'doc-demo__stage--col', note: 'Under 520px each unit is on its own line. A long label wraps beside the icon.' }),
         p('Each item is <code class="ha-inline-code">inline-flex</code> with <code class="ha-inline-code">align-items: flex-start</code>. The icon is 16px, <code class="ha-inline-code">flex: none</code>, and offset to line up with the first line of text. Wrap the text in a <code class="ha-inline-code">&lt;span&gt;</code>.'),
-        cls([['ha-meta, --start', 'The row. Centered by default; --start aligns left.'], ['ha-meta__item', 'One icon and label unit.']]),
+        h2('Items that stay on one line'),
+        p('Add <code class="ha-inline-code">ha-meta--nowrap</code> when each item must never break. Every item is icon and label on one line with <code class="ha-inline-code">white-space: nowrap</code>, and the list wraps between items, never inside one. A long label can then overflow a phone, so give it a short version.'),
+        p('Provide two labels in the item: <code class="ha-inline-code">ha-meta__long</code> and <code class="ha-inline-code">ha-meta__short</code>. Below 480px the short one replaces the long one. Keep both readable on their own, because screen readers get the visible one only.'),
+        demo(`
+<ul class="ha-meta ha-meta--nowrap" role="list">
+  <li class="ha-meta__item">${icons.cap}<span><span class="ha-meta__long">B.Sc. Student in Computer Science at CIn/UFPE</span><span class="ha-meta__short">CS student, CIn/UFPE</span></span></li>
+  <li class="ha-meta__item">${icons.pin}<span>Recife, Brazil</span></li>
+</ul>`, { stage: 'doc-demo__stage--col', note: 'Under 480px the long label is replaced by the short one.' }),
+        cls([['ha-meta, --start', 'The row. Centered by default; --start aligns left.'], ['ha-meta--nowrap', 'Each item on one line. The list wraps between items.'], ['ha-meta__item', 'One icon and label unit.'], ['ha-meta__long, ha-meta__short', 'A label pair. The short one replaces the long one below 480px.']]),
         doDont(['Wrap the label in a span.', 'Keep icons decorative with aria-hidden.'], ['Put the icon in a separate block above the text.', 'Let a row of meta items wrap into a ragged cloud on phones.']),
       ].join('\n'),
     },

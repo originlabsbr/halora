@@ -140,6 +140,31 @@
     margin-top: calc((1.4em - 16px) / 2);
   }
 
+  /* Each item stays on one line (icon and label together); the list wraps between items, never inside one. */
+  .ha-meta--nowrap .ha-meta__item {
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .ha-meta--nowrap .ha-meta__item > svg {
+    margin-top: 0;
+  }
+
+  /* A short and a long label for the same item: the short one replaces the long one below 480px. */
+  .ha-meta__short {
+    display: none;
+  }
+
+  @media (max-width: 479.98px) {
+    .ha-meta__long {
+      display: none;
+    }
+
+    .ha-meta__short {
+      display: inline;
+    }
+  }
+
   @media (max-width: 520px) {
     .ha-meta {
       flex-direction: column;
