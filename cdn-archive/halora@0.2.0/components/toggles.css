@@ -1,0 +1,147 @@
+/*! Halora 0.2.0 | component toggles | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Theme toggle, segmented switch (language, brand) and pause-motion switch. */
+@layer ha-components {
+  .ha-theme-toggle__sun,
+  .ha-theme-toggle__moon {
+    display: none;
+  }
+
+  /* :where() keeps this at zero specificity, so the sun/moon rules above and below always win,
+     whether the icons are svg children or wrapped in spans. */
+  .ha-theme-toggle :where(svg) {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Dark shows the sun (the action is "switch to light"); light shows the moon. */
+  [data-theme='dark'] .ha-theme-toggle__sun,
+  [data-theme='light'] .ha-theme-toggle__moon,
+  :root:not([data-theme]) .ha-theme-toggle__moon {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .ha-theme-toggle__moon {
+      display: none;
+    }
+
+    :root:not([data-theme]) .ha-theme-toggle__sun {
+      display: block;
+    }
+  }
+
+  .ha-segmented {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border-radius: var(--ha-radius-pill);
+    background: var(--ha-raised);
+    box-shadow: var(--ha-shadow-glass);
+  }
+
+  .ha-segmented__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--ha-radius-pill);
+    background: transparent;
+    color: var(--ha-muted);
+    font-family: var(--ha-font-mono);
+    font-size: var(--ha-text-caption);
+    font-weight: var(--ha-font-weight-medium);
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--ha-dur-fast) var(--ha-ease), color var(--ha-dur-fast) var(--ha-ease);
+  }
+
+  .ha-segmented--sans .ha-segmented__item {
+    padding: 0 14px;
+    font-family: var(--ha-font-sans);
+    font-size: 14px;
+  }
+
+  .ha-segmented__item:hover {
+    color: var(--ha-text);
+  }
+
+  .ha-segmented__item:focus-visible {
+    border-radius: var(--ha-radius-pill);
+  }
+
+  .ha-segmented__item[aria-pressed='true'],
+  .ha-segmented__item[aria-current='true'],
+  .ha-segmented__item.is-active {
+    background: var(--ha-accent-fill);
+    color: var(--ha-on-accent);
+    font-weight: var(--ha-font-weight-semibold);
+  }
+
+  .ha-segmented__item[aria-pressed='true']:hover,
+  .ha-segmented__item[aria-current='true']:hover,
+  .ha-segmented__item.is-active:hover {
+    background: var(--ha-accent-fill-hover);
+    color: var(--ha-on-accent);
+  }
+
+  .ha-motion-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 16px 0 12px;
+    border: 0;
+    border-radius: var(--ha-radius-pill);
+    background: var(--ha-raised);
+    color: var(--ha-text);
+    box-shadow: var(--ha-shadow-glass);
+    font-size: 14px;
+    font-weight: var(--ha-font-weight-medium);
+    cursor: pointer;
+    transition: background-color var(--ha-dur-fast) var(--ha-ease);
+  }
+
+  .ha-motion-toggle:hover {
+    background: var(--ha-raised-hover);
+  }
+
+  .ha-motion-toggle:focus-visible {
+    border-radius: var(--ha-radius-pill);
+  }
+
+  .ha-motion-toggle svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  .ha-motion-toggle__play,
+  .ha-motion-toggle[aria-pressed='true'] .ha-motion-toggle__pause {
+    display: none;
+  }
+
+  .ha-motion-toggle[aria-pressed='true'] .ha-motion-toggle__play {
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    .ha-motion-toggle {
+      min-height: var(--ha-tap-target);
+    }
+  }
+}
+
+@layer ha-components {
+  @media (max-width: 640px) {
+    .ha-segmented__item {
+      min-height: var(--ha-tap-target);
+    }
+  }
+}
