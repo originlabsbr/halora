@@ -1,0 +1,150 @@
+/*! Halora 0.2.0 | component media | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Media frame: shows any logo or icon without deformation. A fixed square box, the image contained with padding,
+   on a neutral surface that works in both themes. Override per item with --ha-media-bg. */
+@layer ha-components {
+  .ha-media {
+    --_s: var(--ha-media-size, 56px);
+    /* padding is a share of the frame size, not a percentage: percentage padding would resolve against the parent width */
+    --_pad: calc(var(--_s) * 0.16);
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--_s);
+    height: var(--_s);
+    padding: var(--ha-media-pad, var(--_pad));
+    border-radius: 28%;
+    background: var(--ha-media-bg, color-mix(in srgb, var(--ha-text) 7%, var(--ha-surface)));
+    color: var(--ha-text);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* The content is contained in the padded box and never stretched. */
+  .ha-media > :where(img, svg, picture, video, canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .ha-media > picture > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Sizes. */
+  .ha-media--xs {
+    --ha-media-size: 28px;
+    --_pad: calc(var(--_s) * 0.14);
+  }
+
+  .ha-media--sm {
+    --ha-media-size: 40px;
+    --_pad: calc(var(--_s) * 0.15);
+  }
+
+  .ha-media--md {
+    --ha-media-size: 56px;
+  }
+
+  .ha-media--lg {
+    --ha-media-size: 80px;
+    --_pad: calc(var(--_s) * 0.18);
+  }
+
+  .ha-media--xl {
+    --ha-media-size: 120px;
+    --_pad: calc(var(--_s) * 0.18);
+  }
+
+  /* Shapes. */
+  .ha-media--circle {
+    border-radius: 50%;
+    --_pad: calc(var(--_s) * 0.2);
+  }
+
+  .ha-media--square {
+    border-radius: 6px;
+  }
+
+  .ha-media--round {
+    border-radius: 28%;
+  }
+
+  /* Wide logos: the box becomes 2:1 and the logo is contained inside it. */
+  .ha-media--wide {
+    width: calc(var(--_s) * 2);
+    border-radius: calc(var(--_s) * 0.28);
+  }
+
+  /* Surfaces. A plate is always light, for dark-ink logos. Transparent shows no box at all. */
+  .ha-media--plate {
+    --ha-media-bg: #ffffff;
+  }
+
+  .ha-media--dark {
+    --ha-media-bg: #111113;
+  }
+
+  .ha-media--transparent {
+    background: transparent;
+  }
+
+  /* Optional hairline for transparent or very light logos. Off by default. */
+  .ha-media--edge::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ha-text) 12%, transparent);
+    pointer-events: none;
+  }
+
+  /* Photos and avatars: cover the box, no padding. */
+  .ha-media--cover {
+    --_pad: 0;
+  }
+
+  .ha-media--cover > :where(img, video) {
+    object-fit: cover;
+  }
+
+  /* Tiny bitmaps (favicons): keep their pixels crisp when scaled up. */
+  .ha-media--crisp > img {
+    image-rendering: pixelated;
+  }
+
+  /* Keep the natural size of a small image instead of scaling it to the box. */
+  .ha-media--natural > :where(img, svg) {
+    width: auto;
+    height: auto;
+  }
+
+  .ha-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--ha-media-cell, 104px), 1fr));
+    gap: 20px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ha-media-grid > li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: var(--ha-muted);
+    font-size: var(--ha-text-caption);
+    text-align: center;
+  }
+}

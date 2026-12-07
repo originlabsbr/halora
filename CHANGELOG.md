@@ -4,6 +4,16 @@ All notable changes to Halora are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-07
+
+### Fixed
+
+- Theme toggle: bare `<svg class="ha-theme-toggle__sun">` and `__moon` icons showed both at once, because the sizing rule also set `display: block` with equal specificity. Sizing and visibility are now separate rules, so bare svg icons and span wrappers both show one icon.
+
+### Changed
+
+- The site keeps serving `/cdn/halora@0.2.0/` byte for byte, so pages that pin it with SRI keep working.
+
 ## [0.2.0] - 2026-12-07
 
 Halora becomes a general purpose design system, decoupled from the sites that first used it.
