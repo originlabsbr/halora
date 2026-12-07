@@ -8,6 +8,7 @@ All notable changes to Halora are documented here. The format follows [Keep a Ch
 
 ### Fixed
 
+- Glows: `.ha-page-lights` and `.ha-glow` get a gaussian softening blur, and on phones the halo is wider than the screen, so the rim where a gradient reaches transparent no longer shows as a ring or a line where the hero ends. `html` clips horizontal overflow so the wider halo never scrolls sideways.
 - Header actions: the gap between the language switch and the theme toggle is now 8px at every width (it collapsed to 2px on phones, so the two touched). On narrow screens the segmented control compacts its padding and `ha-header--compact-brand*` hides the brand name, never the gap. Segmented items in the header are 44 by 44px touch targets.
 - Glows: the `ha-cta` halo used `closest-side` from a point on the top edge, which has no height, and only three stops. It is now an explicit ellipse with the same eased multi-stop fade as `ha-glow`, ending inside the box. The docs site fades the scoped lights inside clipped cards (the landing preview, the page lights and header demos) with a radial mask, so the card edge no longer cuts them on phones.
 - Docs: the page lights page lists the rules for edge-free light: prefer the one fixed layer, no clipping ancestor, no opaque later section painting over a glow, no stacking context that lifts a later background above it.
