@@ -13,7 +13,7 @@ export function behaviorPages(ctx) {
       key: 'behaviors',
       title: 'Behaviors',
       nav: 'Overview',
-      description: 'Halora behaviors are small, dependency-free JavaScript modules for theme, scroll reveal, header, motion, dialogs, and particles, as ESM and as one IIFE.',
+      description: 'Halora behaviors are small, dependency-free JavaScript modules for theme, scroll reveal, header, motion, dialogs, tabs, menus, tooltips, toasts, and particles, as ESM and as one IIFE.',
       lede: 'Small modules that wire up the accessible defaults. Zero dependencies, safe to import on the server.',
       keywords: 'javascript esm iife window.Halora init tree-shaking ssr',
       source: SRC,
@@ -23,11 +23,15 @@ export function behaviorPages(ctx) {
           ['Module', 'Import', 'Does'],
           [
             ['theme', '@originlabsbr/halora/theme', 'Theme contract, storage key, toggle labels, pre-paint snippet.'],
-            ['reveal', '@originlabsbr/halora/reveal', 'Scroll reveal with the v3 rules.'],
+            ['reveal', '@originlabsbr/halora/reveal', 'Scroll reveal that is never left invisible.'],
             ['header', '@originlabsbr/halora/header', 'Scroll state for the pill header.'],
             ['motion', '@originlabsbr/halora/motion', 'Pause switch and reduced-motion helpers.'],
             ['dialog', '@originlabsbr/halora/dialog', 'Open and close helpers, backdrop click, hash deep links.'],
             ['particles', '@originlabsbr/halora/particles', 'Optional canvas field behind the page.'],
+            ['tabs', '@originlabsbr/halora/tabs', 'Roving tabindex and arrow keys for tabs.'],
+            ['menu', '@originlabsbr/halora/menu', 'Dropdown menu keyboard behavior.'],
+            ['tooltip', '@originlabsbr/halora/tooltip', 'aria-describedby and Escape for tooltips.'],
+            ['toast', '@originlabsbr/halora/toast', 'A helper that shows a toast.'],
           ],
         ),
         h2('Use as ES modules'),
@@ -47,28 +51,28 @@ initDialogs({ hash: true });`),
 <script src="https://designsystem.lab.mateuseap.com/cdn/halora@${ctx.version}/halora.iife.js" defer></script>
 <script>
   addEventListener('DOMContentLoaded', function () {
-    Halora.init({ themeKey: 'originlabs-theme', hash: true });
+    Halora.init({ themeKey: 'theme', hash: true });
     // or call pieces: Halora.theme.initTheme(...), Halora.reveal.startReveal(), ...
   });
 </script>`),
         api([
-          ['Halora.init', '(options?) => void', `One call for the common case. Options: ${ic2('themeKey')}, ${ic2('reveal')} (false to skip), ${ic2('dialogs')} (false to skip), ${ic2('hash')}.`],
+          ['Halora.init', '(options?) => void', `One call for the common case. Options: ${ic2('themeKey')}, ${ic2('reveal')}, ${ic2('dialogs')}, ${ic2('tabs')}, ${ic2('menus')}, ${ic2('tooltips')} (false to skip any), and ${ic2('hash')} (deep links for dialogs and tabs).`],
           ['Halora.version', 'string', 'The package version.'],
-          ['Halora.theme, reveal, header, motion, dialog, particles', 'namespaces', 'Every export of the module.'],
+          ['Halora.theme, reveal, header, motion, dialog, particles, tabs, menu, tooltip, toast', 'namespaces', 'Every export of the module.'],
         ]),
         h2('Events'),
-        table(['Event', 'On', 'Detail'], [['ha:themechange', 'document', '{ theme: "light" | "dark" }'], ['ha:motionchange', 'document', '{ motion: "on" | "off" }']], { mono: [0] }),
+        table(['Event', 'On', 'Detail'], [['ha:themechange', 'document', '{ theme: "light" | "dark" }'], ['ha:motionchange', 'document', '{ motion: "on" | "off" }'], ['ha:tabchange', 'document', '{ tab: HTMLElement }']], { mono: [0] }),
         h2('Size'),
-        p(`All behaviors together, minified and gzipped, are ${(sizes.js / 1024).toFixed(1)} kB. CI fails above 8 kB.`),
+        p(`All behaviors together, minified and gzipped, are ${(sizes.js / 1024).toFixed(1)} kB. CI fails above 12 kB.`),
         h2('Markup hooks'),
-        table(['Attribute or class', 'Used by'], [['data-ha-theme-toggle', 'theme'], ['data-ha-motion-toggle', 'motion'], ['data-ha-dialog-open="id", data-ha-dialog-close', 'dialog'], ['.ha-header, .is-scrolled', 'header'], ['.ha-reveal, .is-visible, .is-instant', 'reveal'], ['canvas.ha-particles', 'particles']], { mono: [0] }),
+        table(['Attribute or class', 'Used by'], [['data-ha-theme-toggle', 'theme'], ['data-ha-motion-toggle', 'motion'], ['data-ha-dialog-open="id", data-ha-dialog-close', 'dialog'], ['.ha-header, .is-scrolled', 'header'], ['.ha-reveal, .is-visible, .is-instant', 'reveal'], ['canvas.ha-particles', 'particles'], ['.ha-tabs with role=tablist, tab, tabpanel', 'tabs'], ['.ha-dropdown with aria-haspopup and role=menu', 'menu'], ['.ha-tooltip-wrap, [data-ha-tooltip]', 'tooltip']], { mono: [0] }),
       ].join('\n'),
     },
     {
       key: 'theme',
       title: 'Theme',
       description: 'API reference for the theme behavior: resolveTheme, initTheme with a configurable storage key, themeInitScript, and toggle labels.',
-      lede: 'The theme contract as code. It keeps each site’s existing storage key.',
+      lede: 'The theme contract as code, with a storage key you choose.',
       keywords: 'initTheme themeInitScript resolveTheme storage key dark light prefers-color-scheme',
       source: SRC,
       body: [
@@ -77,7 +81,7 @@ initDialogs({ hash: true });`),
 import { initTheme } from '@originlabsbr/halora/theme';
 
 const theme = initTheme({
-  storageKey: 'gabarito-theme',
+  storageKey: 'acme-theme',
   labels: { toLight: 'Mudar para o tema claro', toDark: 'Mudar para o tema escuro' },
 });
 
@@ -91,7 +95,7 @@ theme.destroy();`),
         code('js', `
 import { themeInitScript } from '@originlabsbr/halora/theme';
 
-const snippet = themeInitScript({ storageKey: 'originlabs-theme' });
+const snippet = themeInitScript({ storageKey: 'acme-theme' });
 // <script>\${snippet}</script>`),
         h2('API'),
         api([
@@ -111,15 +115,19 @@ const snippet = themeInitScript({ storageKey: 'originlabs-theme' });
     {
       key: 'reveal',
       title: 'Reveal',
-      description: 'The scroll reveal behavior and its v3 rules: threshold 0, no negative rootMargin, a hidden state only under html.ha-reveal-on, mutation support, and safe fallbacks.',
+      description: 'The scroll reveal behavior and its rules: threshold 0, no negative rootMargin, a hidden state only under html.ha-reveal-on, mutation support, and safe fallbacks.',
       lede: 'Content fades up as it enters the screen, and is never left invisible.',
       keywords: 'scroll animation intersection observer ha-reveal fade',
       source: SRC,
       body: [
         h2('Usage'),
         demo(`
-<section class="ha-reveal">First block</section>
-<section class="ha-reveal" style="--ha-i:1">Second block, 80ms later</section>`, { note: 'The blocks on this page use the same script. Scroll the landing page to see it.', hideCode: false, stage: 'doc-demo__stage--col' }),
+<div class="ha-cluster" style="width:100%" data-reveal-demo>
+  <div class="ha-card ha-card--glass ha-reveal dm-card"><h3 class="ha-card__title">First</h3><p class="ha-card__text">Appears right away.</p></div>
+  <div class="ha-card ha-card--glass ha-reveal dm-card" style="--ha-i:1"><h3 class="ha-card__title">Second</h3><p class="ha-card__text">80ms later.</p></div>
+  <div class="ha-card ha-card--glass ha-reveal dm-card" style="--ha-i:2"><h3 class="ha-card__title">Third</h3><p class="ha-card__text">160ms later.</p></div>
+</div>
+<button class="ha-button ha-button--secondary ha-button--sm" type="button" data-reveal-replay>Replay</button>`, { note: 'Press Replay to hide the cards and reveal them again. If you asked for reduced motion or paused animations, they stay visible, which is the point.', stage: 'doc-demo__stage--col' }),
         code('js', `
 import { startReveal } from '@originlabsbr/halora/reveal';
 
@@ -165,7 +173,7 @@ import { initHeader } from '@originlabsbr/halora/header';
 
 const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-scrolled' });`),
         p('The listener is passive and only touches the DOM when the state changes. It runs once on init, so a page that loads already scrolled starts in the pill state.'),
-        api([['initHeader', '(options?) => destroy', 'Options: selector, threshold, className.'], ['isScrolled', '(scrollY, threshold?) => boolean', 'Pure rule: scrollY > threshold.']]),
+        api([['initHeader', '(options?) => destroy', 'Options: selector, threshold, className, and scroller (an element or selector that scrolls instead of the window; headers are looked up in its parent).'], ['isScrolled', '(scrollY, threshold?) => boolean', 'Pure rule: scrollY > threshold.']]),
         p(`See the <a href="${URLS.header}">Header component</a> for the markup and the mobile layout.`),
       ].join('\n'),
     },
@@ -195,7 +203,7 @@ const off = onMotionChange((allowed) => (allowed ? start() : stop()));`),
           ['onMotionChange', '(callback) => unsubscribe', 'Fires for the media query and for the pause switch.'],
           ['initMotionSwitch', '({ selector?, storageKey? }) => destroy', 'Wire the buttons. aria-pressed true means paused.'],
         ]),
-        callout('note', '<p>A visible pause control is required by the family contract for foreground auto-moving content. Put it at least 24px from that content.</p>'),
+        callout('note', '<p>Foreground auto-moving content such as a marquee or a carousel should have a visible pause control. Put it at least 24px from that content.</p>'),
       ].join('\n'),
     },
     {
@@ -217,16 +225,124 @@ const stop = initDialogs({ hash: true });   // data-ha-dialog-open / close, back
           ['openDialog', '(dialog, { trigger?, hash? }) => void', 'Call showModal, or set the open attribute without it. Remembers the trigger.'],
           ['closeDialog', '(dialog, { hash? }) => void', 'Close. The close event restores focus and clears the hash.'],
           ['isBackdropClick', '(event, dialog) => boolean', 'True when the click targets the dialog and lands outside its box.'],
-          ['idFromHash', '(hash) => string', '"#cv" to "cv".'],
+          ['idFromHash', '(hash) => string', '"#invite" to "invite".'],
         ]),
         p(`Backdrop detection compares the click position with the dialog rectangle, so a click on empty space inside the dialog does not close it. Escape is handled by the browser.`),
         p(`See the <a href="${URLS.dialog}">Dialog component</a> for markup.`),
       ].join('\n'),
     },
     {
+      key: 'tabs-js',
+      title: 'Tabs behavior',
+      nav: 'Tabs',
+      description: 'API reference for the tabs behavior: initTabs, selectTab, and the pure nextTabIndex rule for roving tabindex and arrow keys.',
+      lede: 'Roving tabindex, arrow keys, and optional manual activation for the tabs component.',
+      keywords: 'initTabs selectTab nextTabIndex roving tabindex aria-selected tablist',
+      source: SRC,
+      body: [
+        h2('Usage'),
+        code('js', `
+import { initTabs, selectTab } from '@originlabsbr/halora/tabs';
+
+const stop = initTabs({ hash: true });   // every .ha-tabs; #panel-id picks a tab on load
+
+selectTab(document.getElementById('tab-analytics'), { focus: true });`),
+        api([
+          ['initTabs', '({ root?, selector?, hash? }) => destroy', 'Wire every tabs root under root. With hash true, a tab whose aria-controls matches location.hash starts selected.'],
+          ['selectTab', '(tab, { focus? }) => void', 'Select one tab, update aria-selected and tabindex on all tabs, and show only its panel. Emits ha:tabchange.'],
+          ['nextTabIndex', '(key, index, count, { vertical?, rtl? }) => number', 'Pure rule: the next index for ArrowLeft, ArrowRight (or Up and Down), Home, and End. Returns -1 for other keys.'],
+        ]),
+        h2('Behavior'),
+        a11yList([
+          'The selected tab has <code class="ha-inline-code">tabindex="0"</code> and the others -1, so <code class="ha-inline-code">Tab</code> enters the list once and leaves it for the panel.',
+          'Arrow keys move and select (automatic activation). With <code class="ha-inline-code">data-manual</code> on the root they only move focus, and Enter or Space selects.',
+          'A tablist with <code class="ha-inline-code">aria-orientation="vertical"</code> uses Up and Down. Right to left text swaps Left and Right.',
+          'Disabled tabs are skipped.',
+        ]),
+        p(`See the <a href="${URLS.tabs}">Tabs component</a> for markup.`),
+      ].join('\n'),
+    },
+    {
+      key: 'menu-js',
+      title: 'Menu behavior',
+      nav: 'Menu',
+      description: 'API reference for the dropdown menu behavior: initMenus, arrow keys, type-ahead, Escape, and outside click.',
+      lede: 'Keyboard handling for a menu button, following the WAI-ARIA menu button pattern.',
+      keywords: 'initMenus nextMenuIndex typeaheadIndex menuitem keyboard dropdown',
+      source: SRC,
+      body: [
+        h2('Usage'),
+        code('js', `
+import { initMenus } from '@originlabsbr/halora/menu';
+
+const stop = initMenus();   // every .ha-dropdown`),
+        api([
+          ['initMenus', '({ root?, selector? }) => destroy', 'Wire every dropdown under root. The trigger needs aria-haspopup, the list needs role="menu" and the hidden attribute.'],
+          ['nextMenuIndex', '(key, index, count) => number', 'Pure rule for ArrowDown, ArrowUp, Home, and End, with wrapping. Returns -1 for other keys.'],
+          ['typeaheadIndex', '(labels, query, from?) => number', 'Pure rule: the next label that starts with the typed text, wrapping around.'],
+        ]),
+        h2('Keys'),
+        table(['Key', 'On the trigger', 'In the menu'], [['Enter, Space, Down', 'Open and focus the first item', 'Activate the focused item'], ['Up', 'Open and focus the last item', 'Previous item, wrapping'], ['Down', '', 'Next item, wrapping'], ['Home, End', '', 'First and last item'], ['Letters', '', 'Jump to the next item that starts with them'], ['Escape', '', 'Close and focus the trigger'], ['Tab', '', 'Close and continue']], { mono: [0] }),
+        p('A click outside closes the menu without moving focus. Selecting an item closes it, except <code class="ha-inline-code">menuitemcheckbox</code> items, which stay open.'),
+        p(`See the <a href="${URLS.dropdown}">Dropdown menu component</a> for markup.`),
+      ].join('\n'),
+    },
+    {
+      key: 'tooltip-js',
+      title: 'Tooltip behavior',
+      nav: 'Tooltip',
+      description: 'API reference for the tooltip behavior: initTooltips wires aria-describedby, dismisses with Escape, and builds tooltips from data-ha-tooltip.',
+      lede: 'The small script that makes a CSS tooltip meet WCAG 1.4.13.',
+      keywords: 'initTooltips data-ha-tooltip aria-describedby escape dismiss',
+      source: SRC,
+      body: [
+        h2('Usage'),
+        code('js', `
+import { initTooltips } from '@originlabsbr/halora/tooltip';
+
+const stop = initTooltips();`),
+        api([['initTooltips', '({ root? }) => destroy', 'Wrap [data-ha-tooltip] elements, link every trigger to its tooltip with aria-describedby, and add Escape and reset handling.']]),
+        a11yList([
+          'Escape sets <code class="ha-inline-code">data-dismissed</code> on the wrapper, which hides the tooltip until the pointer or focus leaves.',
+          'The tooltip is part of the wrapper, so moving the pointer onto it keeps it open.',
+          'The behavior never moves focus.',
+        ]),
+        p(`See the <a href="${URLS.tooltip}">Tooltip component</a> for markup.`),
+      ].join('\n'),
+    },
+    {
+      key: 'toast-js',
+      title: 'Toast behavior',
+      nav: 'Toast',
+      description: 'API reference for the toast helper: toast(), its options, the live region, and the pause on hover and focus.',
+      lede: 'One function that shows a message and cleans up after itself.',
+      keywords: 'toast notification snackbar helper dismiss duration live region',
+      source: SRC,
+      body: [
+        h2('Usage'),
+        code('js', `
+import { toast } from '@originlabsbr/halora/toast';
+
+const t = toast({ title: 'Saved', text: 'Your changes are live.', tone: 'success' });
+t.dismiss();`),
+        api([
+          ['toast', '(options?) => { el, dismiss }', 'Create the region if needed, add a toast, and return the element and a dismiss function. On the server it returns { el: null }.'],
+          ['toastRole', '(tone) => "alert" | "status"', 'Pure rule: danger interrupts, the others are polite.'],
+          ['DEFAULT_DURATION, MAX_VISIBLE', 'numbers', '5000 ms, and four toasts at once. The oldest is removed first.'],
+        ]),
+        a11yList([
+          'The text is set with <code class="ha-inline-code">textContent</code>, so a message is never parsed as HTML.',
+          'The timer pauses on pointer enter and on focus, and resumes where it stopped.',
+          'The close button has an accessible name. A duration of 0 keeps the toast until it is dismissed.',
+        ]),
+        p(`See the <a href="${URLS.toast}">Toast component</a> for the markup and the options.`),
+      ].join('\n'),
+    },
+    {
       key: 'particles',
       title: 'Particles',
-      description: 'An optional drifting depth field on a canvas behind the page: theme and brand aware, reduced motion safe, paused when hidden, with a DPR cap and area-scaled count.',
+      particles: true,
+      description: 'An optional drifting depth field on a canvas behind the page: theme and brand aware, reduced motion safe, paused when hidden, with a DPR cap, an area-scaled count, and optional pointer parallax.',
       lede: 'A quiet field of light points. Optional, and tuned to stay out of the way.',
       keywords: 'canvas background field depth stars startParticles performance',
       source: SRC,
@@ -236,8 +352,13 @@ const stop = initDialogs({ hash: true });   // data-ha-dialog-open / close, back
         code('js', `
 import { startParticles } from '@originlabsbr/halora/particles';
 
-const stop = startParticles({ canvas: '.ha-particles' });`),
-        p('The landing page of this site runs it. It is generalized from the portfolio field.'),
+const stop = startParticles({ canvas: '.ha-particles' });
+
+// lean toward the pointer on fine pointers
+const stop2 = startParticles({ parallax: true });`),
+        p('This page runs it behind the content, and so does the landing page. Move the pointer around, or try the switch below.'),
+        demo(`
+<label class="ha-switch"><input class="ha-switch__input" type="checkbox" role="switch" data-particles-parallax> Lean toward the pointer (parallax)</label>`, { stage: 'doc-demo__stage--center', note: 'Off by default. It only applies to fine pointers such as a mouse, and never under reduced motion or the pause switch. The field is drawn on the fixed canvas behind this page.' }),
         h2('What it does for performance and accessibility'),
         a11yList([
           'Starts after first paint, 400ms later, through <code class="ha-inline-code">requestIdleCallback</code>, so it never competes with the largest paint.',
@@ -245,18 +366,19 @@ const stop = startParticles({ canvas: '.ha-particles' });`),
           'The device pixel ratio is capped at 2 and drawing is limited to 30 frames per second.',
           'It pauses when the tab is hidden.',
           'Under reduced motion or the pause switch it draws one still frame and stops.',
-          'It follows <code class="ha-inline-code">data-theme</code> and <code class="ha-inline-code">data-brand</code> on the root and re-tones itself.',
+          'It follows <code class="ha-inline-code">data-theme</code> and <code class="ha-inline-code">data-brand</code> on the root and re-tones itself. Brands without a registered palette are read from their <code class="ha-inline-code">--ha-*</code> tokens, so any brand works.',
           'The canvas is <code class="ha-inline-code">aria-hidden</code> and has <code class="ha-inline-code">pointer-events: none</code>.',
         ]),
         h2('API'),
         api([
-          ['startParticles', '({ canvas?, palettes? }) => destroy', 'Start the field. Palettes are keyed by brand and theme.'],
+          ['startParticles', '({ canvas?, palettes?, parallax? }) => destroy', 'Start the field. Palettes are keyed by brand and theme. parallax leans the field toward the pointer.'],
+          ['paletteFromTokens, parseRgb', 'helpers', 'Build a palette from the current tokens. Used for brands with no registered palette.'],
           ['particleCount', '(width, height) => number', 'One per 9000 square pixels, clamped to 24..160.'],
           ['createField, advance, resizeField, retone', 'pure functions', 'The simulation, testable without a canvas.'],
           ['depthFade', '(z) => number', 'Fade in when far, out when near.'],
-          ['PALETTES', '{ origin, gabarito }', 'rgb tones and a max alpha per theme.'],
+          ['PALETTES', '{ halora }', 'rgb tones and a max alpha per theme for the default brand.'],
         ]),
-        callout('tip', '<p>Pass your own <code class="ha-inline-code">palettes</code> for a custom brand: <code class="ha-inline-code">{ acme: { light: { tones: [[r,g,b]], maxAlpha: .5 }, dark: {...} } }</code>.</p>'),
+        callout('tip', '<p>You usually do not need to. A brand with no entry gets its palette from its tokens. To pin exact colors, pass <code class="ha-inline-code">palettes</code>: <code class="ha-inline-code">{ acme: { light: { tones: [[r,g,b]], maxAlpha: .5 }, dark: {...} } }</code>.</p>'),
       ].join('\n'),
     },
   ];

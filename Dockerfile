@@ -4,6 +4,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY tokens ./tokens
+COPY bin ./bin
+COPY cdn-archive ./cdn-archive
 COPY src ./src
 COPY scripts ./scripts
 COPY site ./site

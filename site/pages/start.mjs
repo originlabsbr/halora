@@ -11,28 +11,28 @@ export function startPages(ctx) {
     {
       key: 'introduction',
       title: 'Introduction',
-      description: 'What Halora is, who it is for, and how its tokens, CSS components, and behaviors fit together.',
-      lede: 'Halora is the Origin Labs design system: tokens, glass CSS components, and small accessible behaviors that work in any stack.',
+      description: 'What Halora is, who it is for, and how its tokens, CSS components, and behaviors fit together. Framework agnostic, tiny, and WCAG AA by test.',
+      lede: 'Halora is a design system for the web: tokens, glass CSS components, and small accessible behaviors that work in any stack.',
       keywords: 'overview about start principles',
       source: 'site/pages/start.mjs',
       body: [
         h2('Why Halora'),
-        p('Five Origin Labs sites share one look: a near-black and warm-white palette, deep orange fills with white content, glass surfaces, soft page lights, and motion that respects the visitor. For a while that look lived as copied CSS. Halora is that code moved into one package, so a fix lands once and every site gets it.'),
-        p('It is also built to stand on its own. You can adopt it without knowing anything about the five sites: install it, import one stylesheet, and you have the tokens, base styles, and every component.'),
+        p('Halora gives a product a calm, polished look without a framework. The default is a near-black and warm-white palette, a deep orange accent with white content, glass surfaces, soft page lights, and motion that respects the visitor. It is plain CSS and small JavaScript, so it works in a static page, a React app, a Gatsby blog, or anything else.'),
+        p('Install it, import one stylesheet, and you have the tokens, the base styles, and every component. Swap one attribute to change the brand, or write a small file to make your own.'),
         h2('Three layers'),
         table(
           ['Layer', 'What you get', 'Needs JavaScript'],
           [
-            ['Tokens', `CSS custom properties prefixed ${ic('--ha-')}, <code class="ha-inline-code">tokens.json</code>, TypeScript names, and a Tailwind preset. Light and dark, plus the Origin and Gabarito brands.`, 'No'],
-            ['Base and components', `A reset, typography, focus ring, and classes prefixed ${ic('ha-')}: button, header, card, chip, dialog, prose, and more.`, 'No'],
-            ['Behaviors', 'Theme, scroll reveal, header scroll state, pause-motion switch, dialog helpers, and optional particles.', 'Yes, about 5 kB gzipped for all of it'],
+            ['Tokens', `CSS custom properties prefixed ${ic('--ha-')}, <code class="ha-inline-code">tokens.json</code>, TypeScript names, and a Tailwind preset. Light and dark, plus example brands: Ocean, Forest, and Mono.`, 'No'],
+            ['Base and components', `A reset, typography, focus ring, and classes prefixed ${ic('ha-')}: forms, feedback, navigation, data display, media frame, layout helpers, and marketing blocks.`, 'No'],
+            ['Behaviors', 'Theme, scroll reveal, header scroll state, pause-motion switch, dialogs, tabs, menus, tooltips, toasts, and optional particles.', `Yes, about ${(ctx.sizes.js / 1024).toFixed(0)} kB gzipped for all of it`],
           ],
           { mono: [] },
         ),
         p('Each layer works without the next. A page with only the stylesheet and a <code class="ha-inline-code">data-theme</code> attribute is fully themed.'),
         h2('Principles'),
         a11yList([
-          '<strong>Accessible by default.</strong> Every text and background pair the components use is checked against WCAG contrast in both themes and both brands, on every CI run.',
+          '<strong>Accessible by default.</strong> Every text and background pair the components use is checked against WCAG contrast in both themes and every shipped brand, on every CI run.',
           '<strong>Tokens first.</strong> Components contain no raw colors, radii, or easing curves. Changing a token changes everything that uses it.',
           '<strong>Framework agnostic.</strong> Plain CSS and plain JavaScript. Thin wrappers for React or Vue can come later without changing the CSS.',
           '<strong>Motion is optional.</strong> Reduced motion and the pause switch are honored by the CSS and by every behavior.',
@@ -40,7 +40,7 @@ export function startPages(ctx) {
         ]),
         h2('Quick start'),
         ol([
-          `Install the release tarball. See ${'<a href="' + URLS.installation + '">Installation</a>'} for npm, pnpm, yarn, the CDN, and Tailwind.`,
+          `Install the package or link the CDN. See ${'<a href="' + URLS.installation + '">Installation</a>'} for npm, pnpm, yarn, the CDN, Tailwind, and Jest.`,
           `Import the stylesheet and set a theme attribute on ${ic('<html>')}.`,
           `Use the classes. Add behaviors only where you need them.`,
         ]),
@@ -56,7 +56,7 @@ export function startPages(ctx) {
   <main class="ha-container">
     <h1 class="ha-display">Hello, <span class="ha-hl">Halora</span></h1>
     <p class="ha-lede">Tokens, components, and behaviors.</p>
-    <a class="ha-button ha-button--primary" href="#start">Get started</a>
+    <a class="ha-button ha-button--primary" href="#">Get started</a>
   </main>
 </body>
 </html>`),
@@ -67,6 +67,7 @@ export function startPages(ctx) {
           `<a href="${URLS.theming}">Theming and brands</a>: the theme contract and how to add a brand.`,
           `<a href="${URLS.tokens}">Tokens</a>: every color, size, and motion value, with live contrast ratios.`,
           `<a href="${URLS.button}">Components</a>: demos for every variant with accessibility notes.`,
+          `<a href="${URLS.upgrading}">Upgrading to 0.2</a>: what changed from 0.1.`,
         ]),
       ].join('\n'),
     },
@@ -91,7 +92,7 @@ pnpm add ${TAR(v)}
 yarn add ${TAR(v)}`),
         h3('Import in a bundler'),
         code('js', `
-// everything: tokens, base, components (origin brand)
+// everything: tokens, base, components (the default Halora brand)
 import '@originlabsbr/halora/css';
 
 // or one layer at a time
@@ -99,14 +100,16 @@ import '@originlabsbr/halora/tokens.css';
 import '@originlabsbr/halora/base.css';
 import '@originlabsbr/halora/components/button.css';
 
-// the Gabarito brand as an add-on (set data-brand="gabarito")
-import '@originlabsbr/halora/brands/gabarito.css';
+// an example brand as an add-on (set data-brand="ocean" on <html>)
+import '@originlabsbr/halora/brands/ocean.css';
 
 // behaviors, tree-shakeable
 import { initTheme } from '@originlabsbr/halora/theme';
-import { startReveal } from '@originlabsbr/halora/reveal';`),
+import { startReveal } from '@originlabsbr/halora/reveal';
+import { initTabs } from '@originlabsbr/halora/tabs';
+import { toast } from '@originlabsbr/halora/toast';`),
         h3('Fonts'),
-        p('Halora does not bundle fonts. The Origin brand uses Inter and JetBrains Mono, with optional Saira Condensed for large numerals. Gabarito uses Plus Jakarta Sans. Self-host them or use a font service, with <code class="ha-inline-code">font-display: swap</code> and only the weights you use.'),
+        p('Halora does not bundle fonts. The default brand uses Inter and JetBrains Mono, with optional Saira Condensed for large numerals. Your own brand can name any families. Self-host them or use a font service, with <code class="ha-inline-code">font-display: swap</code> and only the weights you use.'),
         code('html', `
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +121,8 @@ import { startReveal } from '@originlabsbr/halora/reveal';`),
           [
             ['halora.min.css', `${CDN(v)}/halora.min.css`],
             ['halora.css', `${CDN(v)}/halora.css`],
-            ['Gabarito bundle', `${CDN(v)}/bundles/halora.gabarito.min.css`],
+            ['Ocean bundle', `${CDN(v)}/bundles/halora.ocean.min.css`],
+            ['Brand files', `${CDN(v)}/brands/ocean.css (also forest.css and mono.css)`],
             ['tokens.css', `${CDN(v)}/tokens.css`],
             ['tokens.json', `${CDN(v)}/tokens.json`],
             ['halora.iife.js', `${CDN(v)}/halora.iife.js`],
@@ -149,6 +153,7 @@ import { startReveal } from '@originlabsbr/halora/reveal';`),
         p(`If your Content Security Policy forbids inline scripts, serve <code class="ha-inline-code">theme-init.js</code> instead, or generate a snippet for your own storage key with <code class="ha-inline-code">themeInitScript({ storageKey })</code>.`),
         h2('Tailwind CSS'),
         p(`The preset maps Tailwind theme keys to the CSS variables, so utilities follow the active theme and brand. It works with Tailwind 3. Keep importing the Halora stylesheet so the variables exist.`),
+        callout('warn', `<p><strong>The preset turns off Tailwind's preflight</strong> (<code class="ha-inline-code">corePlugins: { preflight: false }</code>). Tailwind's reset is unlayered, so it would override Halora's layered button and form styles. Halora's own <code class="ha-inline-code">base.css</code> is the reset, so import <code class="ha-inline-code">@originlabsbr/halora/css</code> once, before your Tailwind CSS. If you need preflight back, set <code class="ha-inline-code">corePlugins: { preflight: true }</code> in your config, and expect to restyle buttons.</p>`),
         code('js', `
 // tailwind.config.js (CommonJS)
 module.exports = {
@@ -172,8 +177,25 @@ export default { presets: [preset], content: ['./src/**/*.{js,ts,html}'] };`),
           { mono: [0] },
         ),
         callout('note', '<p>Tailwind opacity modifiers such as <code class="ha-inline-code">bg-accent/50</code> do not work with colors that come from CSS variables. Use <code class="ha-inline-code">color-mix()</code> in CSS for translucent tints.</p>'),
+        h2('Jest and Create React App'),
+        p('Jest 27 (the version in Create React App 5) does not read the package <code class="ha-inline-code">exports</code> map and cannot import CSS. Map the subpaths to files, stub the CSS, and let Jest transform the ES modules.'),
+        code('json', `
+{
+  "jest": {
+    "moduleNameMapper": {
+      "^@originlabsbr/halora/(theme|reveal|header|motion|dialog|particles|tabs|menu|tooltip|toast)$": "<rootDir>/node_modules/@originlabsbr/halora/dist/js/$1.js",
+      "^@originlabsbr/halora$": "<rootDir>/node_modules/@originlabsbr/halora/dist/js/index.js",
+      "^@originlabsbr/halora/(css|css/min|.*\\\\.css)$": "<rootDir>/test/style-stub.js"
+    },
+    "transformIgnorePatterns": ["/node_modules/(?!@originlabsbr/halora)"]
+  }
+}`, { title: 'package.json (CRA supports these two keys)' }),
+        code('js', `
+// test/style-stub.js
+module.exports = {};`),
+        p('Newer Jest versions (28 and up) read the <code class="ha-inline-code">exports</code> map, so only the CSS stub is needed there.'),
         h2('TypeScript'),
-        p('Token names are typed, and every behavior ships declarations.'),
+        p('Token names are typed, and every behavior ships declarations. Subpath imports such as <code class="ha-inline-code">@originlabsbr/halora/theme</code> and <code class="ha-inline-code">@originlabsbr/halora/css</code> type-check with <code class="ha-inline-code">moduleResolution: node</code> (Create React App) as well as with <code class="ha-inline-code">node16</code> and <code class="ha-inline-code">bundler</code>, because the package ships <code class="ha-inline-code">typesVersions</code>.'),
         code('js', `
 import type { TokenName, ColorToken } from '@originlabsbr/halora/tokens';
 import { cssVar } from '@originlabsbr/halora/tokens';
@@ -187,9 +209,10 @@ cssVar('accent-fill'); // "var(--ha-accent-fill)"`),
             ['/css, /css/min', 'dist/halora.css, dist/halora.min.css'],
             ['/tokens.css, /base.css, /components.css', 'Individual layers'],
             ['/components/*', 'One CSS file per component'],
-            ['/brands/*', 'origin.css and gabarito.css (scoped by data-brand)'],
-            ['/bundles/*', 'Per-brand full bundles, for example halora.gabarito.min.css'],
-            ['/theme, /reveal, /header, /motion, /dialog, /particles', 'Behavior modules'],
+            ['/brands/*', 'halora.css, ocean.css, forest.css, mono.css (scoped by data-brand), and the deprecated origin.css alias'],
+            ['/bundles/*', 'Per-brand full bundles, for example halora.ocean.min.css'],
+            ['/theme, /reveal, /header, /motion, /dialog, /particles, /tabs, /menu, /tooltip, /toast', 'Behavior modules'],
+            ['halora-check-brand', 'A command that checks the contrast of your own brand file'],
             ['/theme-init', 'Pre-paint script file'],
             ['/iife', 'dist/halora.iife.js for window.Halora'],
             ['/tokens, /tokens.json', 'Token names, values, and types'],
@@ -197,94 +220,6 @@ cssVar('accent-fill'); // "var(--ha-accent-fill)"`),
           ],
           { mono: [0] },
         ),
-      ].join('\n'),
-    },
-    {
-      key: 'theming',
-      title: 'Theming and brands',
-      nav: 'Theming and brands',
-      description: 'The Halora theme contract, per-site storage keys, the pre-paint snippet, and how to create a brand using the Gabarito brand as an example.',
-      lede: 'One theme contract for every site, and brands that change values without touching components.',
-      keywords: 'dark mode light localStorage data-theme data-brand gabarito origin brand create',
-      source: 'site/pages/start.mjs',
-      body: [
-        h2('The theme contract'),
-        p('The theme lives in <code class="ha-inline-code">data-theme="light"</code> or <code class="ha-inline-code">data-theme="dark"</code> on the <code class="ha-inline-code">&lt;html&gt;</code> element. It resolves in this order:'),
-        ol(['The stored choice in <code class="ha-inline-code">localStorage</code>, if it is exactly "light" or "dark".', 'The <code class="ha-inline-code">prefers-color-scheme</code> media query.', 'Light.']),
-        p('A tiny inline script in the head sets the attribute before first paint, wrapped in <code class="ha-inline-code">try/catch</code> so blocked storage never breaks the page. Without JavaScript, the stylesheet still follows <code class="ha-inline-code">prefers-color-scheme</code> when no attribute is present.'),
-        code('html', `
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">`),
-        h3('Storage keys'),
-        p('Each site keeps the key it already uses, so saved visitor preferences survive the migration. The key is configurable in both the script and the behavior.'),
-        table(
-          ['Site', 'Storage key'],
-          [
-            ['mateuseap.com and the blog', 'theme'],
-            ['HomeLab landing', 'theme'],
-            ['Origin Labs landing', 'originlabs-theme'],
-            ['Gabarito', 'gabarito-theme'],
-            ['This documentation site', 'halora-theme'],
-          ],
-          { mono: [] },
-        ),
-        code('js', `
-import { initTheme, themeInitScript } from '@originlabsbr/halora/theme';
-
-// server or build step: generate the head snippet for a site's own key
-const snippet = themeInitScript({ storageKey: 'originlabs-theme' });
-
-// browser: wire the toggle buttons and keep the key
-initTheme({ storageKey: 'originlabs-theme' });`),
-        h3('A toggle button'),
-        demo(`
-<button type="button" class="ha-icon-button ha-theme-toggle" data-ha-theme-toggle aria-label="Switch theme">
-  <span class="ha-theme-toggle__sun">${icons.sun}</span>
-  <span class="ha-theme-toggle__moon">${icons.moon}</span>
-</button>`, { stage: 'doc-demo__stage--center', note: 'The label is set by <code class="ha-inline-code">initTheme</code> to name the action, for example "Switch to light theme".' }),
-        h2('Brands'),
-        p(`A brand is a complete set of color tokens for both themes, plus its font families. Origin is the default and needs no attribute. Add ${ic('data-brand="gabarito"')} to the root, or to any element, to switch.`),
-        demo(`
-<html lang="en" data-theme="dark" data-brand="gabarito">
-
-<!-- or scope one subtree: set both attributes together -->
-<section class="ha-scope" data-theme="light" data-brand="origin">...</section>`, { hideCode: false, stage: 'doc-demo__stage--center', title: 'HTML' }),
-        callout('note', '<p>Scoped elements need <strong>both</strong> <code class="ha-inline-code">data-theme</code> and <code class="ha-inline-code">data-brand</code>, because each attribute selects a complete token set. Add the <code class="ha-inline-code">ha-scope</code> class so the subtree also gets its own background, text color, and font.</p>'),
-        h3('The Gabarito brand'),
-        p('Gabarito is the product brand of the Gabarito exam practice site. It keeps its own identity: a near-black canvas, lime fills with dark ink, a violet glow, and Plus Jakarta Sans. In light theme the lime stays a fill and text uses a darker green so it passes AA.'),
-        table(
-          ['Token', 'Origin dark', 'Gabarito dark', 'Gabarito light'],
-          [
-            ['canvas', '#0a0a0a', '#060608', '#f4f6f1'],
-            ['accent-fill', '#c2410c', '#a8e05f', '#a8e05f'],
-            ['on-accent', '#ffffff', '#101508', '#101508'],
-            ['accent-text', '#ff8c42', '#a8e05f', '#3a6310'],
-            ['glow', '#8b5cf6', '#8b7cf6', '#7a68ee'],
-            ['font-sans', 'Inter', 'Plus Jakarta Sans', 'Plus Jakarta Sans'],
-          ],
-        ),
-        h3('Create a brand'),
-        ol([
-          'Add an entry to <code class="ha-inline-code">tokens/index.mjs</code>. Define <code class="ha-inline-code">light</code> and <code class="ha-inline-code">dark</code> color sets (spread an existing set and override what differs) and the three font families.',
-          'Run <code class="ha-inline-code">npm run build</code>. This writes <code class="ha-inline-code">dist/brands/&lt;id&gt;.css</code> and a full <code class="ha-inline-code">bundles/halora.&lt;id&gt;.min.css</code>.',
-          'Run <code class="ha-inline-code">npm test</code>. The contrast gate checks every pair for the new brand and tells you which token fails and by how much.',
-          'Add the brand to the documentation site and a note in the changelog.',
-        ]),
-        code('js', `
-// tokens/index.mjs
-const acmeLight = { ...originLight, canvas: '#f7f7fb', 'accent-fill': '#4338ca', 'on-accent': '#ffffff', 'accent-text': '#4338ca' /* ... */ };
-const acmeDark  = { ...originDark,  canvas: '#0b0b12', 'accent-fill': '#6366f1', 'on-accent': '#0b0b12', 'accent-text': '#a5b4fc' /* ... */ };
-
-brands.acme = {
-  id: 'acme', name: 'Acme', description: 'Acme product brand.',
-  fonts: { sans: "'Inter', sans-serif", mono: "ui-monospace, monospace", display: "'Inter', sans-serif" },
-  themes: { light: acmeLight, dark: acmeDark },
-};`),
-        callout('warn', '<p>Keep fills and their content paired. <code class="ha-inline-code">on-accent</code> must reach 4.5:1 on both <code class="ha-inline-code">accent-fill</code> and <code class="ha-inline-code">accent-fill-hover</code>. Decorative colors such as <code class="ha-inline-code">accent</code> and <code class="ha-inline-code">accent-light</code> are for glows, rings, and dots only.</p>'),
-        h2('Using a brand without an attribute'),
-        p(`If a site only ever uses one brand, load its bundle. The values are the defaults, so no ${ic('data-brand')} attribute is needed.`),
-        code('html', `<link rel="stylesheet" href="${CDN(v)}/bundles/halora.gabarito.min.css">`),
       ].join('\n'),
     },
     {
@@ -296,14 +231,15 @@ brands.acme = {
       source: 'site/pages/start.mjs',
       body: [
         h2('The contrast gate'),
-        p(`The token test computes WCAG contrast for every text and background pair that the components use, in both themes and both brands. Translucent surfaces are composited over the canvas first. The build fails below 4.5:1 for text, and below 3:1 for large text and the focus ring.`),
+        p(`The token test computes WCAG contrast for every text and background pair that the components use, in both themes and every shipped brand. Translucent surfaces are composited over the canvas first. The build fails below 4.5:1 for text, and below 3:1 for large text and the focus ring.`),
         table(
           ['Pair', 'Minimum', 'Used for'],
           [
             ['text, muted, faint on canvas, surface, glass, raised', '4.5:1', 'Body copy, secondary copy, captions'],
             ['accent-text on canvas, surface, glass', '4.5:1', 'Links, eyebrows, stat numbers'],
             ['on-accent on accent-fill and accent-fill-hover', '4.5:1', 'Primary buttons, active pills, badges'],
-            ['danger, success on canvas and surface', '4.5:1', 'Status text'],
+            ['danger, success, info, warning on canvas and surface', '4.5:1', 'Status text'],
+            ['status colors on a 6% tint of themselves, and text and muted on that tint', '4.5:1', 'Soft badges and alerts'],
             ['code tokens on code-bg', '4.5:1', 'Syntax highlighting'],
             ['hl-from, hl-to on canvas', '3:1', 'Large gradient headings'],
             ['focus-ring on canvas, surface, surface-2', '3:1', 'Keyboard focus outline'],
@@ -326,8 +262,12 @@ brands.acme = {
           ['Use real <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> elements for controls.', 'Keep one <code>&lt;h1&gt;</code> per page and a logical heading order.', 'Give icon-only buttons an <code>aria-label</code> that names the action.', 'Hide decorative glows and particles from assistive technology with <code>aria-hidden="true"</code>.', 'Set <code>aria-pressed</code> on toggle buttons and <code>aria-current</code> on the active item.'],
           ['Use <code>accent</code> or <code>accent-light</code> as a text color. They are for decoration.', 'Put <code>faint</code> on body copy. It is for captions and metadata.', 'Convey state by color alone.', 'Autoplay moving content without a pause control placed at least 24px from what it controls.', 'Remove the focus outline without replacing it.'],
         ),
+        h2('Check your own brand'),
+        p('The same pairs are available as a command. Run it on a brand file and it prints every ratio and exits with an error when one fails.'),
+        code('bash', `
+npx halora-check-brand ./acme.css`),
         h2('Automated checks'),
-        p('The repository runs axe-core through Playwright on the landing page and the documentation pages, in both themes, on every CI run. Axe catches roughly a third of issues. Keyboard and screen reader checks still matter.'),
+        p('The repository runs axe-core through Playwright on the landing page and the documentation pages, in both themes and in more than one brand, on every CI run. Axe catches roughly a third of issues. Keyboard and screen reader checks still matter.'),
         code('bash', `
 npm run build:all
 npm run a11y`),
@@ -336,8 +276,8 @@ npm run a11y`),
     {
       key: 'mobile',
       title: 'Mobile guidelines',
-      description: 'The v4 mobile rules and how Halora builds them in: icon and label pairs, hero copy, button groups, glows, touch targets, and the test viewports.',
-      lede: 'Every Origin Labs site follows the same rules on phones. Halora implements them in the CSS so you do not have to remember them.',
+      description: 'The mobile rules Halora builds in: icon and label pairs, hero copy, button groups, glows, touch targets, and the test viewports.',
+      lede: 'Halora follows one set of rules on phones and implements them in the CSS, so you do not have to remember them.',
       keywords: 'phone responsive 320 touch target button group glow overflow viewport',
       source: 'site/pages/start.mjs',
       body: [
@@ -345,8 +285,8 @@ npm run a11y`),
         p(`An icon and its label are one inline-flex unit. The icon never stacks above the text. It is ${ic('flex: none')}, aligned to the first line, and long labels wrap beside it with a hanging indent. Below 520px a meta row becomes a centered column of such units, one per line.`),
         demo(`
 <ul class="ha-meta">
-  <li class="ha-meta__item">${icons.cap}<span>B.Sc. Student in Computer Science @ CIn/UFPE</span></li>
-  <li class="ha-meta__item">${icons.pin}<span>Recife, Brazil</span></li>
+  <li class="ha-meta__item">${icons.cap}<span>Senior Product Designer at Northwind Analytics</span></li>
+  <li class="ha-meta__item">${icons.pin}<span>Lisbon, Portugal</span></li>
 </ul>`, { stage: 'doc-demo__stage--col', note: 'Resize the window under 520px. The icons stay beside their text.' }),
         h2('Hero copy'),
         a11yList([
@@ -358,14 +298,15 @@ npm run a11y`),
         p('Under 480px a group stacks into full-width buttons, each at least 44px tall with its label on one line. For short labels, add <code class="ha-inline-code">ha-button-group--cols</code> for an equal two-column grid. Never leave a ragged row of mixed widths.'),
         demo(`
 <div class="ha-button-group ha-button-group--cols">
-  <a class="ha-button ha-button--primary" href="#">Contact</a>
-  <a class="ha-button ha-button--secondary" href="#">CV</a>
+  <a class="ha-button ha-button--primary" href="#">Start</a>
+  <a class="ha-button ha-button--secondary" href="#">Docs</a>
 </div>`, { stage: 'doc-demo__stage--col' }),
         h2('Glows and gradients'),
         p('Glows fade to fully transparent inside their own box. Use <code class="ha-inline-code">.ha-glow</code>, which is sized with <code class="ha-inline-code">min(..., 100vw)</code> and a <code class="ha-inline-code">closest-side</code> radial gradient, and never clip it with <code class="ha-inline-code">overflow: hidden</code> at a visible boundary. Prefer one fixed <code class="ha-inline-code">.ha-page-lights</code> layer over per-section halos.'),
         h2('Touch targets, text, and the header'),
         a11yList([
           'Touch targets are 44px or more on phones. Small buttons and segmented items grow to 44px under 640px.',
+          'A header with a brand, a language switch, and a theme toggle fits at 320px. Use <code class="ha-inline-code">ha-header--compact-brand</code> to hide the brand name below 480px.',
           'Body text is 16px or more. There is no horizontal overflow at 320px.',
           'The sticky header is at most 64px tall, with no wrapping navigation. Collapse your navigation into a drawer or menu on phones.',
         ]),

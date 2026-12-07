@@ -12,7 +12,7 @@ export function componentsA() {
       key: 'button',
       title: 'Button',
       description: 'Pill buttons in primary, secondary, ghost, and icon-only variants with sizes, icons, loading and disabled states, full width, and a mobile-aware button group.',
-      lede: 'Pill buttons with one primary look: deep orange with white content.',
+      lede: 'Pill buttons with one primary look: the accent fill with the matching content color.',
       keywords: 'cta icon loading disabled group block',
       source: SRC,
       body: [
@@ -51,13 +51,19 @@ export function componentsA() {
         p('A group wraps on tablets and stacks on phones. Add <code class="ha-inline-code">ha-button-group--cols</code> for two equal columns under 480px when the labels are short.'),
         demo(`
 <div class="ha-button-group">
-  <a class="ha-button ha-button--primary" href="#">Contact me</a>
-  <a class="ha-button ha-button--secondary" href="#">Download CV</a>
+  <a class="ha-button ha-button--primary" href="#">Start free</a>
+  <a class="ha-button ha-button--secondary" href="#">Book a demo</a>
   <a class="ha-button ha-button--secondary" href="#">GitHub</a>
 </div>`, { stage: 'doc-demo__stage--col', note: 'Narrow your window below 480px to see the stack.' }),
+        h2('Collapse to an icon on phones'),
+        p('Put the label in <code class="ha-inline-code">ha-button__label</code> and add <code class="ha-inline-code">ha-button--collapse-sm</code> (480px and below) or <code class="ha-inline-code">ha-button--collapse-md</code> (640px and below). The label is hidden visually but stays in the accessibility tree, and the button becomes a 44px square.'),
+        demo(`
+<button class="ha-button ha-button--secondary ha-button--collapse-md" type="button">${icons.download}<span class="ha-button__label">Download report</span></button>
+<button class="ha-button ha-button--primary ha-button--collapse-md" type="button">${icons.plus}<span class="ha-button__label">New project</span></button>`, { note: 'Narrow your window below 640px: the labels disappear and the buttons become icon-only squares.' }),
         h2('Classes'),
         cls([
           ['ha-button', 'Base button. Always combine with a variant.'],
+          ['ha-button--collapse-sm, --collapse-md', 'Hide the .ha-button__label and become a square below 480px or 640px.'],
           ['ha-button--primary, --secondary, --ghost', 'Variants.'],
           ['ha-button--sm, --lg', 'Sizes. Medium is the default.'],
           ['ha-button--icon', 'Square icon-only button.'],
@@ -68,12 +74,12 @@ export function componentsA() {
         ]),
         h2('Accessibility'),
         a11yList([
-          'The label and icon of every variant reach 4.5:1. Primary is white on <code class="ha-inline-code">accent-fill</code>.',
+          'The label and icon of every variant reach 4.5:1. Primary is <code class="ha-inline-code">on-accent</code> on <code class="ha-inline-code">accent-fill</code>, in every brand.',
           'The focus ring follows the pill shape and uses the <code class="ha-inline-code">focus-ring</code> token.',
           'Disabled buttons use <code class="ha-inline-code">disabled</code> or <code class="ha-inline-code">aria-disabled</code>, drop pointer events, and lose hover and press effects.',
           'The press scale is removed under reduced motion.',
         ]),
-        doDont(['Use one primary button per view.', 'Write labels as verbs: "Download CV".', 'Keep labels on one line.'], ['Put an orange fill behind black text. White is the pair.', 'Use ghost for the main action.', 'Disable a button without saying why nearby.']),
+        doDont(['Use one primary button per view.', 'Write labels as verbs: "Download report".', 'Keep labels on one line.'], ['Pair an accent fill with a text color other than on-accent.', 'Use ghost for the main action.', 'Disable a button without saying why nearby.']),
       ].join('\n'),
     },
     {
@@ -100,25 +106,33 @@ export function componentsA() {
   </div>
 </header>`),
         h2('The two states'),
-        p('Top of the page, then scrolled. The boxes below hold a real header that is positioned inside them for the demo.'),
-        `<div class="doc-demo"><div class="doc-demo__stage doc-demo__stage--col"><div class="dm-header-box"><header class="ha-header"><div class="ha-header__bar"><a class="ha-brand" href="#header-demo" aria-label="Acme home">${mark(28)}<span class="ha-brand__name">Acme</span></a><nav class="ha-header__nav" aria-label="Demo navigation, top"><a href="#header-demo" aria-current="page">Docs</a><a href="#header-demo">Blog</a></nav><div class="ha-header__actions"><span class="ha-button ha-button--primary ha-button--sm" aria-hidden="true">Sign up</span></div></div></header></div><div class="dm-header-box"><header class="ha-header is-scrolled"><div class="ha-header__bar"><a class="ha-brand" href="#header-demo" aria-label="Acme home">${mark(28)}<span class="ha-brand__name">Acme</span></a><nav class="ha-header__nav" aria-label="Demo navigation, scrolled"><a href="#header-demo" aria-current="page">Docs</a><a href="#header-demo">Blog</a></nav><div class="ha-header__actions"><span class="ha-button ha-button--primary ha-button--sm" aria-hidden="true">Sign up</span></div></div></header></div></div></div>`,
+        p('The first frame is a header at the top of the page: no background, the bar spans the container. The second is the same markup with <code class="ha-inline-code">is-scrolled</code>: a floating glass pill with a blurred, translucent background, so the page behind it shows through.'),
+        `<div class="doc-demo"><div class="doc-demo__stage doc-demo__stage--col dm-header-pair"><figure class="dm-hframe"><figcaption class="dm-hframe__label">At the top (no class)</figcaption><div class="dm-header-box"><div class="ha-page-lights" aria-hidden="true"></div><div class="dm-mock" aria-hidden="true"><span class="dm-mock__title"></span><span class="dm-mock__line"></span><span class="dm-mock__line dm-mock__line--short"></span><div class="dm-mock__cards"><i></i><i></i><i></i></div></div><header class="ha-header"><div class="ha-header__bar"><a class="ha-brand" href="#" aria-label="Acme home">${mark(28)}<span class="ha-brand__name">Acme</span></a><nav class="ha-header__nav" aria-label="Demo navigation, top"><a href="#" aria-current="page">Docs</a><a href="#">Pricing</a><a href="#">Blog</a></nav><div class="ha-header__actions"><a class="ha-button ha-button--primary ha-button--sm" href="#">Sign up</a></div></div></header></div></figure><figure class="dm-hframe"><figcaption class="dm-hframe__label">Scrolled (class is-scrolled)</figcaption><div class="dm-header-box dm-header-box--scrolled"><div class="ha-page-lights" aria-hidden="true"></div><div class="dm-mock" aria-hidden="true"><span class="dm-mock__title"></span><span class="dm-mock__line"></span><span class="dm-mock__line dm-mock__line--short"></span><div class="dm-mock__cards"><i></i><i></i><i></i></div></div><header class="ha-header is-scrolled"><div class="ha-header__bar"><a class="ha-brand" href="#" aria-label="Acme home">${mark(28)}<span class="ha-brand__name">Acme</span></a><nav class="ha-header__nav" aria-label="Demo navigation, scrolled"><a href="#" aria-current="page">Docs</a><a href="#">Pricing</a><a href="#">Blog</a></nav><div class="ha-header__actions"><a class="ha-button ha-button--primary ha-button--sm" href="#">Sign up</a></div></div></header></div></figure></div></div>`,
+        h2('Try the real behavior'),
+        p('Scroll inside this frame. It runs <code class="ha-inline-code">initHeader</code> with a <code class="ha-inline-code">scroller</code>, so the header turns into the pill after 24px of scroll, exactly as it does on a full page.'),
+        `<div class="doc-demo"><div class="doc-demo__stage doc-demo__stage--col"><div class="dm-header-box dm-header-box--live" id="hdr-live"><div class="ha-page-lights" aria-hidden="true"></div><header class="ha-header"><div class="ha-header__bar"><a class="ha-brand" href="#" aria-label="Acme home">${mark(28)}<span class="ha-brand__name">Acme</span></a><nav class="ha-header__nav" aria-label="Demo navigation, live"><a href="#" aria-current="page">Docs</a><a href="#">Pricing</a></nav><div class="ha-header__actions"><a class="ha-button ha-button--primary ha-button--sm" href="#">Sign up</a></div></div></header><div class="dm-scroller" id="hdr-scroller" role="region" tabindex="0" aria-label="Scrollable page preview"><div class="dm-mock dm-mock--tall" aria-hidden="true"><span class="dm-mock__title"></span><span class="dm-mock__line"></span><span class="dm-mock__line dm-mock__line--short"></span><div class="dm-mock__cards"><i></i><i></i><i></i></div><span class="dm-mock__line"></span><span class="dm-mock__line dm-mock__line--short"></span><div class="dm-mock__cards"><i></i><i></i><i></i></div><span class="dm-mock__line"></span><span class="dm-mock__line"></span></div></div></div></div><p class="doc-demo__note">Scroll the frame above. The header changes after 24px.</p></div>`,
         h2('Behavior'),
         code('js', `
 import { initHeader } from '@originlabsbr/halora/header';
 
-const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-scrolled' });`),
+const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-scrolled' });
+
+// an element that scrolls instead of the window
+initHeader({ scroller: '#app-scroll' });`),
         h2('Mobile'),
         a11yList([
           'Under 640px the bar is 64px, the scrolled pill is 56px plus 8px of padding, so the header never exceeds 64px.',
           'The navigation is hidden below 900px. Provide your own menu or drawer on phones. Do not let links wrap into a second row.',
-          'The brand name truncates with an ellipsis before the actions can overflow.',
+          'At 420px and below the actions compress first (smaller gaps and padding). Add <code class="ha-inline-code">ha-header--compact-brand</code> to the header to hide the brand name visually at 480px and below, or <code class="ha-inline-code">ha-header--compact-brand-md</code> at 640px and below. The name stays in the accessibility tree.',
+          'A brand, a segmented language switch, and a theme toggle fit at 320px with the compact modifier.',
           'The blur radius drops on phones to keep scrolling smooth.',
         ]),
         cls([
           ['ha-header', 'Fixed root. Add is-scrolled for the pill.'],
           ['ha-header__bar', 'The visible bar or pill.'],
-          ['ha-brand, ha-brand__name', 'Logo and name link.'],
-          ['ha-header__nav', 'Navigation links. aria-current marks the page.'],
+          ['ha-brand, ha-brand__name, ha-brand--mono', 'Logo and name link. --mono sets the name in the mono face with a single-color mark.'],
+          ['ha-header--compact-brand, --compact-brand-md', 'Hide the brand name visually below 480px or 640px.'],
+          ['ha-header__nav', 'Navigation links, with an optional svg icon before the label (8px gap). aria-current marks the page.'],
           ['ha-header__actions', 'Buttons on the right.'],
         ]),
         callout('tip', `<p>The header is fixed, so give your first section top padding of at least ${ic('var(--ha-header-height)')} plus the pill offset. It adds no layout shift when it changes state.</p>`),
@@ -129,7 +143,7 @@ const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-
       title: 'Theme, language, and motion switches',
       nav: 'Switches',
       description: 'The theme toggle, the segmented language and brand switch, and the pause-motion switch, with markup and accessibility notes.',
-      lede: 'Three small controls that every Origin Labs header carries.',
+      lede: 'Three small controls for a site header: theme, language, and pause motion.',
       keywords: 'theme toggle dark mode language switch segmented pause animations motion',
       source: SRC,
       body: [
@@ -149,9 +163,9 @@ const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-
   <button type="button" class="ha-segmented__item" aria-pressed="false" lang="es">ES</button>
 </div>
 
-<div class="ha-segmented ha-segmented--sans" role="group" aria-label="Brand">
-  <button type="button" class="ha-segmented__item" aria-pressed="true">Origin</button>
-  <button type="button" class="ha-segmented__item" aria-pressed="false">Gabarito</button>
+<div class="ha-segmented ha-segmented--sans" role="group" aria-label="Billing">
+  <button type="button" class="ha-segmented__item" aria-pressed="true">Monthly</button>
+  <button type="button" class="ha-segmented__item" aria-pressed="false">Yearly</button>
 </div>`, { stage: 'doc-demo__stage--center', note: 'The mono variant suits short codes. The sans variant suits words.' }),
         h2('Pause-motion switch'),
         p(`A visible control for auto-moving content. It sets ${ic('data-motion="off"')} on the root, which the CSS and every behavior respect. The label stays the same and <code class="ha-inline-code">aria-pressed="true"</code> means paused.`),
@@ -194,25 +208,25 @@ const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-
 <article class="ha-card ha-card--glass ha-card--wash dm-card" style="--ha-cor:#14b8a6">
   <div class="ha-card__header">
     <span class="ha-icon-tile">${icons.server}</span>
-    <div><h3 class="ha-card__title">HomeLab</h3><span class="ha-badge ha-badge--live">Live</span></div>
+    <div><h3 class="ha-card__title">Infrastructure</h3><span class="ha-badge ha-badge--success">Operational</span></div>
   </div>
-  <p class="ha-card__text">A Kubernetes cluster at home, documented from the first node.</p>
-  <div class="ha-card__footer"><span class="ha-tag">k3s</span><span class="ha-tag">Traefik</span></div>
+  <p class="ha-card__text">Servers, queues, and databases, with alerts that wake the right person.</p>
+  <ul class="ha-card__footer" role="list"><li class="ha-tag">Kubernetes</li><li class="ha-tag">Postgres</li></ul>
 </article>
 <article class="ha-card ha-card--glass ha-card--wash dm-card" style="--ha-cor:#ff4d00">
   <div class="ha-card__header">
     <span class="ha-icon-tile">${icons.code}</span>
-    <div><h3 class="ha-card__title">Portfolio</h3><span class="ha-badge ha-badge--challenge">Technical challenge</span></div>
+    <div><h3 class="ha-card__title">Developer API</h3><span class="ha-badge ha-badge--warning">Beta</span></div>
   </div>
-  <p class="ha-card__text">A personal site with particles, a dialog CV viewer, and three languages.</p>
-  <div class="ha-card__footer"><span class="ha-tag">React</span><span class="ha-tag">TypeScript</span></div>
+  <p class="ha-card__text">A REST API with typed clients, webhooks, and a sandbox.</p>
+  <ul class="ha-card__footer" role="list"><li class="ha-tag">REST</li><li class="ha-tag">TypeScript</li></ul>
 </article>`),
         h2('Interactive'),
         p('Add <code class="ha-inline-code">ha-card--interactive</code>, and put one link with <code class="ha-inline-code">ha-card__link</code> on the title. Its pseudo-element covers the whole card, so the card is one big target with one tab stop. The card shows the focus ring when the link has focus.'),
         demo(`
 <article class="ha-card ha-card--glass ha-card--wash ha-card--interactive dm-card" style="--ha-cor:#ff8c42">
-  <h3 class="ha-card__title"><a class="ha-card__link" href="#card" style="color:inherit;text-decoration:none">Open the case study</a></h3>
-  <p class="ha-card__text">Hover lifts the card by 3px. Under reduced motion it does not move.</p>
+  <h3 class="ha-card__title"><a class="ha-card__link" href="#" style="color:inherit;text-decoration:none">Open the project</a></h3>
+  <p class="ha-card__text">Hover lifts the card by 3px. Under reduced motion it does not move. Tab to the link to see the focus ring on the whole card.</p>
 </article>`),
         h2('Equal-height grids'),
         p(`${ic('ha-card-grid')} fills the width with columns at least ${ic('--ha-card-min')} wide and stretches every card to the row height. Add ${ic('ha-card-grid--rows')} with ${ic('--ha-card-rows')} on browsers with subgrid, so the header, text, and footer of neighboring cards line up on shared rows. Without subgrid the cards fall back to a flex column with the footer pushed to the bottom.`),
@@ -225,19 +239,23 @@ const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-
         cls([
           ['ha-card, --glass, --wash, --interactive', 'Card and modifiers.'],
           ['ha-card__header, __title, __text, __footer, __badge, __link', 'Parts.'],
-          ['ha-card-grid, --rows', 'Equal-height grid, with optional subgrid rows.'],
+          ['ha-card-grid, --rows, --center', 'Equal-height grid, with optional subgrid rows or a centered last row.'],
+          ['ha-step, ha-step__num', 'A numbered step card.'],
+          ['ha-tag-list, ul.ha-card__footer', 'List resets for tag rows.'],
           ['--ha-cor', 'The item color for the wash, badge, and dot.'],
         ]),
         h2('Accessibility'),
         a11yList(['Text on glass cards is tested on the composite over the canvas: text, muted, and accent-text all reach 4.5:1.', 'Use a heading in each card and a list for the grid so screen reader users get a count.', 'The wash is decorative and sits behind the content at low alpha.']),
+        h2('Step cards and lists'),
+        p('Footers and tag rows can be real lists: <code class="ha-inline-code">ul.ha-card__footer</code> and <code class="ha-inline-code">ul.ha-tag-list</code> reset the browser list styling. A numbered step card and the centered grid are documented under <a href="/components/feature-grid/">Feature grid and steps</a>.'),
       ].join('\n'),
     },
     {
       key: 'chip',
       title: 'Chip, tag, and badge',
       nav: 'Chip and badge',
-      description: 'Chips for skills, mono tags for technologies, and status badges for Live, Technical challenge, and Private.',
-      lede: 'Small labels with three levels of weight.',
+      description: 'Chips for filters and skills, mono tags for technologies, and the status dot badge.',
+      lede: 'Small labels with three levels of weight. See Badge for soft, outline, and solid variants.',
       keywords: 'tag status live private technical challenge label pill',
       source: SRC,
       body: [
@@ -245,9 +263,9 @@ const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-
         demo(`
 <ul class="ha-chip-list" role="list">
   <li class="ha-chip">${icons.code} TypeScript</li>
-  <li class="ha-chip">${icons.layers} React</li>
-  <li class="ha-chip">${icons.server} Kubernetes</li>
-  <li><a class="ha-chip" href="#chip">${icons.external} A link chip</a></li>
+  <li class="ha-chip">${icons.layers} Design systems</li>
+  <li class="ha-chip">${icons.server} Infrastructure</li>
+  <li><a class="ha-chip" href="#">${icons.external} A link chip</a></li>
 </ul>`),
         h2('Tag'),
         p('Mono, 13px, outlined. For technologies and short metadata.'),
@@ -256,14 +274,14 @@ const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-
 <span class="ha-tag">TypeScript</span>
 <span class="ha-tag">Tailwind</span>`),
         h2('Status badge'),
-        p(`The dot color comes from ${ic('--ha-cor')}. Three presets cover the portfolio statuses.`),
+        p(`The dot color comes from ${ic('--ha-cor')}. The tone modifiers set it for you. The older presets ${ic('--live')}, ${ic('--challenge')}, and ${ic('--private')} still work.`),
         demo(`
-<span class="ha-badge ha-badge--live">Live</span>
-<span class="ha-badge ha-badge--challenge">Technical challenge</span>
+<span class="ha-badge ha-badge--success">Live</span>
+<span class="ha-badge ha-badge--warning">In review</span>
 <span class="ha-badge ha-badge--private">Private</span>
 <span class="ha-badge" style="--ha-cor:var(--ha-glow)">Beta</span>
 <span class="ha-badge ha-badge--solid">New</span>`),
-        cls([['ha-chip, ha-chip-list', 'Pill with optional icon, and the list that wraps them.'], ['ha-tag', 'Outlined mono label.'], ['ha-badge, --live, --challenge, --private, --solid', 'Status with a dot, or a solid pill.']]),
+        cls([['ha-chip, ha-chip-list', 'Pill with optional icon, and the list that wraps them.'], ['ha-tag', 'Outlined mono label.'], ['ha-badge, --live, --challenge, --private, --solid', 'Status with a dot, or a solid pill. More variants on the Badge page.']]),
         h2('Accessibility'),
         a11yList(['Status is always written out as text. The dot is never the only signal.', 'Link chips are at least 36px tall; give them room on phones or use a button.', 'The solid badge is white on the accent fill, 5.18:1.']),
       ].join('\n'),
@@ -315,12 +333,19 @@ const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-
         h2('Example'),
         demo(`
 <div class="ha-stat-grid" style="width:100%">
-  <div class="ha-stat"><span class="ha-stat__value">5</span><span class="ha-stat__label">Live sites</span></div>
-  <div class="ha-stat"><span class="ha-stat__value">3</span><span class="ha-stat__label">Languages</span></div>
-  <div class="ha-stat"><span class="ha-stat__value">100%</span><span class="ha-stat__label">AA contrast by test</span></div>
+  <div class="ha-stat"><span class="ha-stat__value">12k</span><span class="ha-stat__label">Active teams</span></div>
+  <div class="ha-stat"><span class="ha-stat__value">99.9%</span><span class="ha-stat__label">Uptime this year</span></div>
+  <div class="ha-stat"><span class="ha-stat__value">4.8</span><span class="ha-stat__label">Average rating</span></div>
 </div>`, { stage: 'doc-demo__stage--grid' }),
-        p('The numeral uses <code class="ha-inline-code">--ha-font-display</code>, which is Saira Condensed in the Origin brand and falls back to Inter. The grid is one column on phones and three from 640px. The number uses <code class="ha-inline-code">accent-text</code> so it passes AA.'),
-        cls([['ha-stat-grid', 'Responsive grid.'], ['ha-stat, __value, __label', 'The tile and its parts.']]),
+        p('The numeral uses <code class="ha-inline-code">--ha-font-display</code>, which is Saira Condensed in the default brand and falls back to Inter. The grid is one column on phones and three from 640px. The number uses <code class="ha-inline-code">accent-text</code> so it passes AA.'),
+        h2('Compact'),
+        demo(`
+<div class="ha-stat-grid" style="width:100%">
+  <div class="ha-stat ha-stat--compact"><span class="ha-stat__value">128</span><span class="ha-stat__label">Open tasks</span></div>
+  <div class="ha-stat ha-stat--compact"><span class="ha-stat__value">42</span><span class="ha-stat__label">Closed this week</span></div>
+  <div class="ha-stat ha-stat--compact"><span class="ha-stat__value">7</span><span class="ha-stat__label">Blocked</span></div>
+</div>`, { stage: 'doc-demo__stage--grid', note: '<code class="ha-inline-code">ha-stat--compact</code> shrinks the padding and the numeral for dashboards.' }),
+        cls([['ha-stat-grid', 'Responsive grid.'], ['ha-stat, --compact, __value, __label', 'The tile, its compact size, and its parts.']]),
         h2('Accessibility'),
         a11yList(['Pair every number with a label that makes sense alone.', 'If the numeral counts up, set the final value in the HTML and respect reduced motion.']),
       ].join('\n'),
@@ -357,8 +382,8 @@ const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-
         h2('Example'),
         demo(`
 <ul class="ha-meta" role="list">
-  <li class="ha-meta__item">${icons.cap}<span>B.Sc. Student in Computer Science @ CIn/UFPE</span></li>
-  <li class="ha-meta__item">${icons.pin}<span>Recife, Brazil</span></li>
+  <li class="ha-meta__item">${icons.cap}<span>Senior Product Designer at Northwind Analytics</span></li>
+  <li class="ha-meta__item">${icons.pin}<span>Lisbon, Portugal</span></li>
   <li class="ha-meta__item">${icons.globe}<span>English, Portuguese, Spanish</span></li>
 </ul>`, { stage: 'doc-demo__stage--col', note: 'Under 520px each unit is on its own line. A long label wraps beside the icon.' }),
         p('Each item is <code class="ha-inline-code">inline-flex</code> with <code class="ha-inline-code">align-items: flex-start</code>. The icon is 16px, <code class="ha-inline-code">flex: none</code>, and offset to line up with the first line of text. Wrap the text in a <code class="ha-inline-code">&lt;span&gt;</code>.'),
@@ -378,9 +403,9 @@ const stop = initHeader({ selector: '.ha-header', threshold: 24, className: 'is-
         demo(`
 <footer class="ha-footer" style="margin-top:0;width:100%">
   <div class="ha-footer__grid">
-    <div><a class="ha-brand" href="#footer">${mark(28)}<span class="ha-brand__name">Acme</span></a><p class="ha-small" style="margin-top:12px">Tools for careful teams.</p></div>
-    <div><h2 class="ha-footer__title">Product</h2><ul class="ha-footer__links" role="list"><li><a href="#footer">Features</a></li><li><a href="#footer">Pricing</a></li></ul></div>
-    <div><h2 class="ha-footer__title">Company</h2><ul class="ha-footer__links" role="list"><li><a href="#footer">About</a></li><li><a href="#footer">Contact</a></li></ul></div>
+    <div><a class="ha-brand" href="#">${mark(28)}<span class="ha-brand__name">Acme</span></a><p class="ha-small" style="margin-top:12px">Tools for careful teams.</p></div>
+    <div><h2 class="ha-footer__title">Product</h2><ul class="ha-footer__links" role="list"><li><a href="#">Features</a></li><li><a href="#">Pricing</a></li></ul></div>
+    <div><h2 class="ha-footer__title">Company</h2><ul class="ha-footer__links" role="list"><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></div>
   </div>
   <p class="ha-footer__bottom">Copyright 2026 Acme.</p>
 </footer>`, { stage: 'doc-demo__stage--grid' }),
