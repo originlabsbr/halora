@@ -50,8 +50,7 @@ for (const [k, p] of Object.entries(fontSrc)) {
 // ---------- CSS ----------
 const pieces = [
   await readFile(join(root, 'dist/halora.css'), 'utf8'),
-  await readFile(join(root, 'dist/brands/origin.css'), 'utf8'),
-  await readFile(join(root, 'dist/brands/gabarito.css'), 'utf8'),
+  ...(await Promise.all(['halora', 'ocean', 'forest', 'mono'].map((b) => readFile(join(root, `dist/brands/${b}.css`), 'utf8')))),
   (await readFile(join(root, 'site/css/site.css'), 'utf8')).replace(/__FONT_(\w+)__/g, (_, k) => `/assets/${fonts[k]}`),
 ];
 const cssMin = lcss({ filename: 'site.css', code: Buffer.from(pieces.join('\n')), minify: true }).code;
@@ -74,7 +73,7 @@ const js = `site.${hash(jsCode)}.js`;
 await emit(`assets/${js}`, jsCode);
 
 // Pre-paint: theme (with this site's storage key) and brand.
-const initSrc = themeInitScript({ storageKey: 'halora-theme' }) + 'try{var b=localStorage.getItem("halora-brand");if(b==="gabarito")document.documentElement.setAttribute("data-brand",b)}catch(e){}';
+const initSrc = themeInitScript({ storageKey: 'halora-theme' }) + 'try{var b=localStorage.getItem("halora-brand");if(b==="ocean"||b==="forest"||b==="mono")document.documentElement.setAttribute("data-brand",b)}catch(e){}';
 const initMin = (await transform(initSrc, { minify: true })).code;
 const init = `init.${hash(initMin)}.js`;
 await emit(`assets/${init}`, initMin);
@@ -112,7 +111,7 @@ ${pager}
 </article></main>
 <aside class="doc-toc" aria-label="On this page">${toc.length ? `<p class="doc-toc__title">On this page</p><ul>${toc.map((t) => `<li><a href="#${t.id}" data-depth="${t.depth}">${esc(t.text)}</a></li>`).join('')}</ul>` : ''}</aside>
 </div>`;
-  const html = shell(ctx, { path: page.path, title: page.title, description: page.description }, inner);
+  const html = shell(ctx, { path: page.path, title: page.title, description: page.description, particles: page.particles }, inner);
   await emit(`${page.path.slice(1)}index.html`, html);
   urls.push(page.path);
   searchIndex.push({ title: page.title, group: g.title, url: page.path, description: page.description, heading: '', keywords: (page.keywords || '').toLowerCase() });
@@ -121,7 +120,7 @@ ${pager}
 
 // landing
 {
-  const page = { path: '/', title: 'Halora, the Origin Labs design system', description: 'Light, glass, and motion for the web. Tokens, components, and accessible behaviors for any stack. Framework agnostic, tiny, and WCAG AA by test.', particles: true };
+  const page = { path: '/', title: 'Halora, a design system for the web', description: 'Light, glass, and motion for the web. Tokens, components, and accessible behaviors for any stack. Framework agnostic, tiny, and WCAG AA by test.', particles: true };
   await emit('index.html', shell(ctx, page, landing(ctx), { docs: false, bodyClass: 'is-landing' }));
   searchIndex.unshift({ title: 'Home', group: 'Halora', url: '/', description: page.description, heading: '', keywords: 'design system landing preview used by' });
 }
@@ -137,14 +136,17 @@ ${pager}
 await emit('search-index.json', JSON.stringify(searchIndex));
 await emit('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 await emit('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-await emit('site.webmanifest', JSON.stringify({ name: 'Halora', short_name: 'Halora', description: 'The Origin Labs design system.', start_url: '/', display: 'standalone', background_color: '#0a0a0a', theme_color: '#0a0a0a', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2));
+await emit('site.webmanifest', JSON.stringify({ name: 'Halora', short_name: 'Halora', description: 'A design system for the web: tokens, components, and accessible behaviors.', start_url: '/', display: 'standalone', background_color: '#0a0a0a', theme_color: '#0a0a0a', icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 2));
 
 // static assets from the repo
-for (const f of ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'favicon.ico', 'og.png']) await cp(join(root, 'assets/site', f), join(out, f));
+for (const f of ['apple-touch-icon.png', 'favicon-32.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'favicon.ico', 'og.png']) await cp(join(root, 'assets/site', f), join(out, f));
 await cp(join(root, 'assets/logo/favicon.svg'), join(out, 'favicon.svg'));
 await cp(join(root, 'assets/logo'), join(out, 'logo'), { recursive: true });
+await cp(join(root, 'site/public'), out, { recursive: true });
 
 // ---------- versioned CDN ----------
+// Frozen, byte-for-byte copies of earlier releases. Pages pin them with SRI, so they must never change.
+await cp(join(root, 'cdn-archive'), join(out, 'cdn'), { recursive: true });
 for (const dir of [`cdn/halora@${version}`, 'cdn/halora@latest']) {
   await cp(join(root, 'dist'), join(out, dir), { recursive: true });
   await cp(join(root, 'assets/logo'), join(out, dir, 'logo'), { recursive: true });

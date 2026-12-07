@@ -1,4 +1,4 @@
-/* Section heading, stat tile, icon tile, meta list, footer, divider, link, input, kbd. */
+/* Section heading, stat tile, icon tile, meta list, footer, divider, link, kbd. */
 @layer ha-components {
   .ha-section {
     padding-top: var(--ha-section);
@@ -54,6 +54,16 @@
   .ha-stat__label {
     color: var(--ha-muted);
     font-size: var(--ha-text-small);
+  }
+
+  .ha-stat--compact {
+    gap: 4px;
+    padding: 16px 20px;
+    border-radius: var(--ha-radius-lg);
+  }
+
+  .ha-stat--compact .ha-stat__value {
+    font-size: clamp(2rem, 5vw, 2.75rem);
   }
 
   .ha-icon-tile {
@@ -240,30 +250,6 @@
 
   .ha-link--plain:hover {
     text-decoration: underline;
-  }
-
-  .ha-input {
-    width: 100%;
-    min-height: 48px;
-    padding: 0 18px;
-    border: 0;
-    border-radius: var(--ha-radius-pill);
-    background: var(--ha-sunken);
-    color: var(--ha-text);
-    box-shadow: 0 0 0 1px var(--ha-border-strong);
-    font-size: 16px;
-    transition: box-shadow var(--ha-dur-fast) var(--ha-ease);
-  }
-
-  .ha-input::placeholder {
-    color: var(--ha-faint);
-    opacity: 1;
-  }
-
-  .ha-input:focus-visible {
-    outline: 2px solid var(--ha-focus-ring);
-    outline-offset: 2px;
-    border-radius: var(--ha-radius-pill);
   }
 
   .ha-kbd {

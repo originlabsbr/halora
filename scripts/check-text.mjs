@@ -6,7 +6,7 @@ const files = execSync('git ls-files --cached --others --exclude-standard', { en
 const binary = /\.(png|ico|woff2?|jpg|jpeg|gif|tgz|webp)$/i;
 const bad = [];
 for (const f of files) {
-  if (binary.test(f) || f === 'package-lock.json') continue;
+  if (binary.test(f) || f === 'package-lock.json' || f.startsWith('cdn-archive/')) continue;
   let text;
   try { text = readFileSync(f, 'utf8'); } catch { continue; }
   if (text.includes('\u2014')) bad.push(`${f}: em dash`);

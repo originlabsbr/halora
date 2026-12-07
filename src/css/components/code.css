@@ -62,59 +62,59 @@
   }
 
   .ha-tok-comment,
-  .ha-code .token.comment,
-  .ha-code .token.prolog,
-  .ha-code .token.doctype,
-  .ha-code .token.cdata {
+  :where(.ha-code, .ha-prose) .token.comment,
+  :where(.ha-code, .ha-prose) .token.prolog,
+  :where(.ha-code, .ha-prose) .token.doctype,
+  :where(.ha-code, .ha-prose) .token.cdata {
     color: var(--ha-code-comment);
   }
 
   .ha-tok-punct,
-  .ha-code .token.punctuation,
-  .ha-code .token.operator {
+  :where(.ha-code, .ha-prose) .token.punctuation,
+  :where(.ha-code, .ha-prose) .token.operator {
     color: var(--ha-code-punct);
   }
 
   .ha-tok-keyword,
-  .ha-code .token.keyword,
-  .ha-code .token.atrule,
-  .ha-code .token.important,
-  .ha-code .token.selector,
-  .ha-code .token.tag {
+  :where(.ha-code, .ha-prose) .token.keyword,
+  :where(.ha-code, .ha-prose) .token.atrule,
+  :where(.ha-code, .ha-prose) .token.important,
+  :where(.ha-code, .ha-prose) .token.selector,
+  :where(.ha-code, .ha-prose) .token.tag {
     color: var(--ha-code-keyword);
   }
 
   .ha-tok-string,
-  .ha-code .token.string,
-  .ha-code .token.char,
-  .ha-code .token.attr-value,
-  .ha-code .token.regex,
-  .ha-code .token.inserted,
-  .ha-code .token.url {
+  :where(.ha-code, .ha-prose) .token.string,
+  :where(.ha-code, .ha-prose) .token.char,
+  :where(.ha-code, .ha-prose) .token.attr-value,
+  :where(.ha-code, .ha-prose) .token.regex,
+  :where(.ha-code, .ha-prose) .token.inserted,
+  :where(.ha-code, .ha-prose) .token.url {
     color: var(--ha-code-string);
   }
 
   .ha-tok-function,
-  .ha-code .token.function,
-  .ha-code .token.class-name,
-  .ha-code .token.builtin {
+  :where(.ha-code, .ha-prose) .token.function,
+  :where(.ha-code, .ha-prose) .token.class-name,
+  :where(.ha-code, .ha-prose) .token.builtin {
     color: var(--ha-code-function);
   }
 
   .ha-tok-number,
-  .ha-code .token.number,
-  .ha-code .token.boolean,
-  .ha-code .token.symbol,
-  .ha-code .token.deleted {
+  :where(.ha-code, .ha-prose) .token.number,
+  :where(.ha-code, .ha-prose) .token.boolean,
+  :where(.ha-code, .ha-prose) .token.symbol,
+  :where(.ha-code, .ha-prose) .token.deleted {
     color: var(--ha-code-number);
   }
 
   .ha-tok-constant,
-  .ha-code .token.constant,
-  .ha-code .token.variable,
-  .ha-code .token.property,
-  .ha-code .token.attr-name,
-  .ha-code .token.namespace {
+  :where(.ha-code, .ha-prose) .token.constant,
+  :where(.ha-code, .ha-prose) .token.variable,
+  :where(.ha-code, .ha-prose) .token.property,
+  :where(.ha-code, .ha-prose) .token.attr-name,
+  :where(.ha-code, .ha-prose) .token.namespace {
     color: var(--ha-code-constant);
   }
 }

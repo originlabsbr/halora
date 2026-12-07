@@ -11,9 +11,10 @@ const pages = (await pageList()).filter((p) => !only || only.includes(p));
 const failures = [];
 let checks = 0;
 for (const theme of ['light', 'dark']) {
-  for (const brand of ['origin', 'gabarito']) {
-    // all pages in the default brand, a subset in the second brand to keep CI fast
-    const list = brand === 'origin' ? pages : pages.filter((p) => ['/', '/docs/tokens/', '/components/button/', '/components/card/', '/components/dialog/'].includes(p));
+  for (const brand of ['halora', 'forest', 'mono']) {
+    // all pages in the default brand, a subset in the others to keep CI fast. Forest has dark ink on the accent, Mono is grayscale.
+    const subset = ['/', '/docs/tokens/', '/docs/theming/', '/components/button/', '/components/card/', '/components/input/', '/components/alert/', '/components/tabs/', '/components/table/', '/components/media-frame/'];
+    const list = brand === 'halora' ? pages : pages.filter((p) => subset.includes(p));
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
     await context.addInitScript(([t, b]) => {
       try { localStorage.setItem('halora-theme', t); localStorage.setItem('halora-brand', b); } catch { /* ignore */ }
@@ -34,4 +35,4 @@ for (const theme of ['light', 'dark']) {
 }
 await browser.close();
 if (failures.length) { console.error(failures.join('\n')); process.exit(1); }
-console.log(`axe: no violations across ${checks} page renders (light and dark, origin and gabarito)`);
+console.log(`axe: no violations across ${checks} page renders (light and dark, halora, forest, and mono)`);

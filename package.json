@@ -1,7 +1,7 @@
 {
   "name": "@originlabsbr/halora",
-  "version": "0.1.0",
-  "description": "Halora, the Origin Labs design system: tokens, glass CSS components, and small accessible behaviors for any stack.",
+  "version": "0.2.0",
+  "description": "Halora: tokens, glass CSS components, and small accessible behaviors for any stack. Light and dark, WCAG AA by test.",
   "keywords": [
     "design-system",
     "design-tokens",
@@ -9,7 +9,9 @@
     "tailwind",
     "glassmorphism",
     "accessibility",
-    "dark-mode"
+    "dark-mode",
+    "ui-kit",
+    "themes"
   ],
   "homepage": "https://designsystem.lab.mateuseap.com",
   "bugs": "https://github.com/originlabsbr/halora/issues",
@@ -58,32 +60,85 @@
       "types": "./dist/js/particles.d.ts",
       "default": "./dist/js/particles.js"
     },
+    "./tabs": {
+      "types": "./dist/js/tabs.d.ts",
+      "default": "./dist/js/tabs.js"
+    },
+    "./menu": {
+      "types": "./dist/js/menu.d.ts",
+      "default": "./dist/js/menu.js"
+    },
+    "./tooltip": {
+      "types": "./dist/js/tooltip.d.ts",
+      "default": "./dist/js/tooltip.js"
+    },
+    "./toast": {
+      "types": "./dist/js/toast.d.ts",
+      "default": "./dist/js/toast.js"
+    },
     "./theme-init": "./dist/theme-init.js",
     "./iife": "./dist/halora.iife.js",
-    "./css": "./dist/halora.css",
-    "./css/min": "./dist/halora.min.css",
-    "./tokens.css": "./dist/tokens.css",
+    "./css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/halora.css"
+    },
+    "./css/min": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/halora.min.css"
+    },
+    "./halora.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/halora.css"
+    },
+    "./halora.min.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/halora.min.css"
+    },
+    "./tokens.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/tokens.css"
+    },
+    "./base.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/base.css"
+    },
+    "./components.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/components.css"
+    },
     "./tokens.json": "./dist/tokens.json",
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"
     },
-    "./base.css": "./dist/base.css",
-    "./components.css": "./dist/components.css",
-    "./components/*": "./dist/components/*",
-    "./brands/*": "./dist/brands/*",
-    "./bundles/*": "./dist/bundles/*",
+    "./components/*": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/components/*"
+    },
+    "./brands/*": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/brands/*"
+    },
+    "./bundles/*": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/bundles/*"
+    },
     "./tailwind-preset": {
+      "types": "./dist/tailwind-preset.d.ts",
       "import": "./dist/tailwind-preset.mjs",
       "require": "./dist/tailwind-preset.cjs",
       "default": "./dist/tailwind-preset.cjs"
     },
+    "./check-brand": "./bin/halora-check-brand.mjs",
     "./assets/*": "./assets/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./brand-template.css": "./dist/brand-template.css"
   },
   "files": [
     "dist",
     "assets/logo",
+    "bin",
+    "tokens",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
@@ -118,5 +173,78 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "typesVersions": {
+    "*": {
+      "theme": [
+        "dist/js/theme.d.ts"
+      ],
+      "reveal": [
+        "dist/js/reveal.d.ts"
+      ],
+      "header": [
+        "dist/js/header.d.ts"
+      ],
+      "motion": [
+        "dist/js/motion.d.ts"
+      ],
+      "dialog": [
+        "dist/js/dialog.d.ts"
+      ],
+      "particles": [
+        "dist/js/particles.d.ts"
+      ],
+      "tabs": [
+        "dist/js/tabs.d.ts"
+      ],
+      "menu": [
+        "dist/js/menu.d.ts"
+      ],
+      "tooltip": [
+        "dist/js/tooltip.d.ts"
+      ],
+      "toast": [
+        "dist/js/toast.d.ts"
+      ],
+      "tokens": [
+        "dist/tokens.d.ts"
+      ],
+      "tailwind-preset": [
+        "dist/tailwind-preset.d.ts"
+      ],
+      "css": [
+        "dist/css.d.ts"
+      ],
+      "css/min": [
+        "dist/css.d.ts"
+      ],
+      "halora.css": [
+        "dist/css.d.ts"
+      ],
+      "halora.min.css": [
+        "dist/css.d.ts"
+      ],
+      "tokens.css": [
+        "dist/css.d.ts"
+      ],
+      "base.css": [
+        "dist/css.d.ts"
+      ],
+      "components.css": [
+        "dist/css.d.ts"
+      ],
+      "components/*": [
+        "dist/css.d.ts"
+      ],
+      "brands/*": [
+        "dist/css.d.ts"
+      ],
+      "bundles/*": [
+        "dist/css.d.ts"
+      ]
+    }
+  },
+  "bin": {
+    "halora-check-brand": "./bin/halora-check-brand.mjs"
   }
 }

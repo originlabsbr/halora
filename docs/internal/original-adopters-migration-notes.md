@@ -1,4 +1,6 @@
-# Migration notes
+# Migration notes for the original adopters
+
+> Internal record from the 0.1 migration of the first five sites. It is not needed to use Halora. For upgrading to 0.2, see the "Upgrading to 0.2" page of the documentation site.
 
 Read this before moving a site to Halora. It lists, per site, which local classes and variables map to which Halora ones, where the sites disagreed and which value Halora picked, and what will change visually on purpose.
 

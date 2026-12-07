@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { particleCount, MAX_PARTICLES, MIN_PARTICLES, MIN_Z, PALETTES, createField, advance, depthFade, resizeField } from '../src/js/particles.js';
+import { particleCount, MAX_PARTICLES, MIN_PARTICLES, MIN_Z, PALETTES, createField, advance, depthFade, resizeField, parseRgb, paletteFromTokens } from '../src/js/particles.js';
 
 test('particle count scales with area and stays clamped', () => {
   const phone = particleCount(390, 844);
@@ -14,8 +14,8 @@ test('particle count scales with area and stays clamped', () => {
 test('particles are recycled before reaching the viewer', () => {
   let n = 0;
   const rand = () => (n++ % 10) / 10;
-  const field = createField(20, PALETTES.origin.dark, rand);
-  for (let i = 0; i < 5000; i += 1) advance(field, 1, PALETTES.origin.dark, rand);
+  const field = createField(20, PALETTES.halora.dark, rand);
+  for (let i = 0; i < 5000; i += 1) advance(field, 1, PALETTES.halora.dark, rand);
   assert.ok(field.every((p) => p.z > MIN_Z && p.z <= 1));
 });
 
@@ -26,9 +26,9 @@ test('depth fade is invisible at both ends', () => {
 });
 
 test('resizeField grows and shrinks', () => {
-  const f = createField(5, PALETTES.origin.light);
-  assert.equal(resizeField(f, 9, PALETTES.origin.light).length, 9);
-  assert.equal(resizeField(f, 3, PALETTES.origin.light).length, 3);
+  const f = createField(5, PALETTES.halora.light);
+  assert.equal(resizeField(f, 9, PALETTES.halora.light).length, 9);
+  assert.equal(resizeField(f, 3, PALETTES.halora.light).length, 3);
 });
 
 test('palettes stay subtle in every brand and theme', () => {
@@ -36,4 +36,20 @@ test('palettes stay subtle in every brand and theme', () => {
     assert.ok(brand.dark.maxAlpha <= 0.75);
     assert.ok(brand.light.maxAlpha <= 0.5);
   }
+});
+
+test('parseRgb reads hex and rgb()', () => {
+  assert.deepEqual(parseRgb('#c2410c'), [194, 65, 12]);
+  assert.deepEqual(parseRgb('#fff'), [255, 255, 255]);
+  assert.deepEqual(parseRgb('rgb(10, 20, 30)'), [10, 20, 30]);
+  assert.equal(parseRgb('not a color'), null);
+});
+
+test('paletteFromTokens builds tones from the active brand tokens', () => {
+  const vars = { '--ha-muted': '#334155', '--ha-accent-fill': '#1d4ed8', '--ha-accent-light': '#60a5fa', '--ha-glow': '#06b6d4' };
+  const light = paletteFromTokens((n) => vars[n], 'light');
+  assert.deepEqual(light.tones[1], [29, 78, 216]);
+  const dark = paletteFromTokens((n) => vars[n], 'dark');
+  assert.deepEqual(dark.tones[1], [96, 165, 250]);
+  assert.equal(paletteFromTokens(() => '', 'dark'), null);
 });
