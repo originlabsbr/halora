@@ -80,6 +80,7 @@ export const structure = {
     sticky: '20',
     header: '50',
     drawer: '60',
+    popover: '70',
     dialog: '100',
     toast: '200',
     skip: '300',
@@ -103,7 +104,7 @@ export const structure = {
 };
 
 // Color sets. `light` and `dark` must define the same keys for every brand.
-const originLight = {
+const haloraLight = {
   canvas: '#fafaf9',
   surface: '#ffffff',
   'surface-2': '#f5f3f1',
@@ -131,7 +132,9 @@ const originLight = {
   glow: '#8b5cf6',
   teal: '#14b8a6',
   danger: '#b91c1c',
-  success: '#15803d',
+  success: '#166534',
+  info: '#1d4ed8',
+  warning: '#8a4b05',
   'focus-ring': '#c2410c',
   'hl-from': '#e64500',
   'hl-to': '#c2410c',
@@ -157,7 +160,7 @@ const originLight = {
   'code-punct': '#57534e',
 };
 
-const originDark = {
+const haloraDark = {
   canvas: '#0a0a0a',
   surface: '#111111',
   'surface-2': '#161210',
@@ -186,6 +189,8 @@ const originDark = {
   teal: '#14b8a6',
   danger: '#f87171',
   success: '#4ade80',
+  info: '#7db3ff',
+  warning: '#fbbf24',
   'focus-ring': '#ff8c42',
   'hl-from': '#ff8c42',
   'hl-to': '#ff4d00',
@@ -211,140 +216,131 @@ const originDark = {
   'code-punct': '#a8a29e',
 };
 
-const gabaritoLight = {
-  ...originLight,
-  canvas: '#f4f6f1',
-  surface: 'rgba(255, 255, 255, 0.66)',
-  'surface-2': '#ebeee6',
-  raised: 'rgba(255, 255, 255, 0.78)',
-  'raised-hover': '#ffffff',
-  glass: 'rgba(255, 255, 255, 0.72)',
-  sunken: 'rgba(21, 26, 18, 0.06)',
-  border: 'rgba(21, 26, 18, 0.1)',
-  'border-strong': 'rgba(21, 26, 18, 0.2)',
-  edge: 'rgba(21, 26, 18, 0.2)',
-  'glass-edge': 'rgba(21, 26, 18, 0.07)',
-  text: '#1b1f17',
-  'text-strong': '#0a0d08',
-  muted: '#484e42',
-  faint: '#5f655a',
-  accent: '#a8e05f',
-  'accent-hover': '#98d24a',
-  'accent-light': '#b9ea79',
-  'accent-ink': '#101508',
-  'accent-fill': '#a8e05f',
-  'accent-fill-hover': '#98d24a',
-  'on-accent': '#101508',
-  'accent-text': '#3a6310',
-  ember: '#e6f3cd',
-  glow: '#7a68ee',
-  danger: '#b3232b',
-  success: '#3a6310',
-  'focus-ring': '#4f8416',
-  'hl-from': '#4f8416',
-  'hl-to': '#3a6310',
-  'header-glass': 'rgba(255, 255, 255, 0.72)',
-  scrim: 'rgba(235, 240, 230, 0.72)',
-  'light-a': 'rgba(168, 224, 95, 0.16)',
-  'light-b': 'rgba(139, 124, 246, 0.08)',
-  'light-c': 'rgba(168, 224, 95, 0)',
-  halo: 'rgba(168, 224, 95, 0.38)',
-  'halo-soft': 'rgba(139, 124, 246, 0.16)',
-  'shadow-glass': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(21, 26, 18, 0.07), 0 1px 2px rgba(21, 26, 18, 0.05), 0 18px 40px -24px rgba(34, 48, 20, 0.28)',
-  'shadow-raised': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(21, 26, 18, 0.07), 0 1px 2px rgba(21, 26, 18, 0.05), 0 18px 40px -24px rgba(34, 48, 20, 0.28)',
-  'shadow-accent': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.55), inset 0 -2px 4px 0 rgba(0, 0, 0, 0.1), 0 6px 16px -6px rgba(110, 170, 40, 0.6)',
-  'shadow-overlay': '0 50px 120px -60px rgba(34, 48, 20, 0.45), inset 0 0 0 1px rgba(21, 26, 18, 0.1)',
-  'code-bg': '#ebeee6',
-  'code-text': '#1b1f17',
-  'code-comment': '#5f655a',
-  'code-keyword': '#3a6310',
-  'code-string': '#8a3d0a',
-  'code-function': '#5b3fd0',
-  'code-number': '#9a3412',
-  'code-constant': '#0e7490',
-  'code-punct': '#5f655a',
-};
+/** Derive a brand theme from the Halora default. Only list what differs. */
+const derive = (base, overrides) => ({ ...base, ...overrides });
 
-const gabaritoDark = {
-  ...originDark,
-  canvas: '#060608',
-  surface: 'rgba(20, 20, 24, 0.42)',
-  'surface-2': '#101014',
-  raised: 'rgba(255, 255, 255, 0.06)',
-  'raised-hover': 'rgba(255, 255, 255, 0.1)',
-  glass: 'rgba(255, 255, 255, 0.07)',
-  sunken: 'rgba(0, 0, 0, 0.24)',
-  border: 'rgba(255, 255, 255, 0.08)',
-  'border-strong': 'rgba(255, 255, 255, 0.15)',
-  edge: 'rgba(255, 255, 255, 0.15)',
-  'glass-edge': 'rgba(255, 255, 255, 0.08)',
-  text: '#ececf1',
-  'text-strong': '#ffffff',
-  muted: '#9d9daa',
-  faint: '#8a8a98',
-  accent: '#a8e05f',
-  'accent-hover': '#b9ea79',
-  'accent-light': '#b9ea79',
-  'accent-ink': '#101508',
-  'accent-fill': '#a8e05f',
-  'accent-fill-hover': '#b9ea79',
-  'on-accent': '#101508',
-  'accent-text': '#a8e05f',
-  ember: '#171d10',
-  glow: '#8b7cf6',
-  danger: '#ffa1a4',
-  success: '#a8e05f',
-  'focus-ring': '#a8e05f',
-  'hl-from': '#b9ea79',
-  'hl-to': '#a8e05f',
-  'header-glass': 'rgba(18, 18, 22, 0.78)',
-  scrim: 'rgba(3, 3, 4, 0.72)',
-  'light-a': 'rgba(255, 255, 255, 0.045)',
-  'light-b': 'rgba(255, 255, 255, 0.03)',
-  'light-c': 'rgba(255, 255, 255, 0)',
-  halo: 'rgba(168, 224, 95, 0.22)',
-  'halo-soft': 'rgba(139, 124, 246, 0.14)',
-  'shadow-glass': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 -1px 0 0 rgba(255, 255, 255, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.6)',
-  'shadow-raised': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 -1px 0 0 rgba(255, 255, 255, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.6)',
-  'shadow-accent': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.45), inset 0 -2px 4px 0 rgba(0, 0, 0, 0.16), 0 6px 16px -6px rgba(168, 224, 95, 0.55)',
-  'shadow-overlay': '0 50px 120px -60px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.1)',
-  'code-bg': '#0f0f13',
-  'code-text': '#ececf1',
-  'code-comment': '#9d9daa',
-  'code-keyword': '#b9ea79',
-  'code-string': '#ffd48a',
-  'code-function': '#c4b5fd',
-  'code-number': '#fdba74',
-  'code-constant': '#67e8f9',
-  'code-punct': '#a8a8b4',
-};
+const FONT_SANS = "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+const FONT_MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+const FONT_DISPLAY = "'Saira Condensed', 'Inter', system-ui, sans-serif";
+
+// Ocean: blue fills with white content, cool neutrals.
+const oceanLight = derive(haloraLight, {
+  canvas: '#f8fafc', 'surface-2': '#f1f5f9', 'raised-hover': '#f4f8fd',
+  sunken: 'rgba(15, 23, 42, 0.05)', border: '#e2e8f0', 'border-strong': '#cbd5e1', edge: '#cbd5e1',
+  text: '#0b1220', 'text-strong': '#0b1220', muted: '#334155', faint: '#475569',
+  accent: '#2563eb', 'accent-hover': '#1d4ed8', 'accent-light': '#60a5fa', 'accent-ink': '#0b1220',
+  'accent-fill': '#1d4ed8', 'accent-fill-hover': '#1e40af', 'on-accent': '#ffffff', 'accent-text': '#1d4ed8',
+  ember: '#dbeafe', glow: '#06b6d4', 'focus-ring': '#1d4ed8', 'hl-from': '#2563eb', 'hl-to': '#1e40af',
+  'light-a': 'rgba(96, 165, 250, 0.24)', 'light-b': 'rgba(6, 182, 212, 0.09)', 'light-c': 'rgba(219, 234, 254, 0.9)',
+  halo: 'rgba(96, 165, 250, 0.3)', 'halo-soft': 'rgba(96, 165, 250, 0.1)',
+  'shadow-accent': '0 1px 2px rgba(11, 18, 32, 0.1), 0 8px 20px -10px rgba(29, 78, 216, 0.6)',
+  'code-bg': '#f1f5f9', 'code-text': '#0f172a', 'code-comment': '#475569', 'code-keyword': '#1d4ed8', 'code-string': '#0f6a4a',
+  'code-function': '#6d28d9', 'code-number': '#9a3412', 'code-constant': '#0e7490', 'code-punct': '#475569',
+});
+const oceanDark = derive(haloraDark, {
+  canvas: '#080b12', surface: '#0e131c', 'surface-2': '#101826', sunken: 'rgba(0, 0, 0, 0.35)',
+  border: '#1e2633', 'border-strong': '#2c3647',
+  text: '#f8fafc', 'text-strong': '#f8fafc', muted: '#b6c2d4', faint: '#94a3b8',
+  accent: '#3b82f6', 'accent-hover': '#60a5fa', 'accent-light': '#60a5fa', 'accent-ink': '#0b1220',
+  'accent-fill': '#1d4ed8', 'accent-fill-hover': '#1e40af', 'on-accent': '#ffffff', 'accent-text': '#8db8ff',
+  ember: '#0a1a3b', glow: '#06b6d4', 'focus-ring': '#93c5fd', 'hl-from': '#93c5fd', 'hl-to': '#60a5fa',
+  'light-a': 'rgba(59, 130, 246, 0.17)', 'light-b': 'rgba(6, 182, 212, 0.09)', 'light-c': 'rgba(10, 26, 59, 0.5)',
+  halo: 'rgba(59, 130, 246, 0.2)', 'halo-soft': 'rgba(59, 130, 246, 0.08)',
+  'shadow-accent': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.22), 0 6px 16px -8px rgba(29, 78, 216, 0.7)',
+  'code-bg': '#101826', 'code-text': '#f1f5f9', 'code-comment': '#9aa8bd', 'code-keyword': '#8db8ff', 'code-string': '#86efac',
+  'code-function': '#c4b5fd', 'code-number': '#fdba74', 'code-constant': '#67e8f9', 'code-punct': '#a3b1c6',
+});
+
+// Forest: lime-like fills with DARK ink on accent, which proves --ha-on-accent can be dark.
+const forestLight = derive(haloraLight, {
+  canvas: '#f6f8f3', 'surface-2': '#eef2e8', 'raised-hover': '#f8faf4',
+  sunken: 'rgba(20, 30, 12, 0.05)', border: '#dfe5d6', 'border-strong': '#c9d2bc', edge: '#c9d2bc',
+  text: '#10170a', 'text-strong': '#10170a', muted: '#3d4733', faint: '#515b46',
+  accent: '#84cc16', 'accent-hover': '#76b813', 'accent-light': '#a3e635', 'accent-ink': '#0f1a05',
+  'accent-fill': '#84cc16', 'accent-fill-hover': '#76b813', 'on-accent': '#0f1a05', 'accent-text': '#3f6212',
+  ember: '#ecfccb', glow: '#14b8a6', success: '#3f6212', 'focus-ring': '#4d7c0f', 'hl-from': '#4d7c0f', 'hl-to': '#3f6212',
+  'light-a': 'rgba(163, 230, 53, 0.2)', 'light-b': 'rgba(20, 184, 166, 0.08)', 'light-c': 'rgba(236, 252, 203, 0.9)',
+  halo: 'rgba(132, 204, 22, 0.3)', 'halo-soft': 'rgba(132, 204, 22, 0.1)',
+  'shadow-accent': '0 1px 2px rgba(16, 23, 10, 0.1), 0 8px 20px -10px rgba(101, 163, 13, 0.6)',
+  'code-bg': '#eef2e8', 'code-text': '#18210f', 'code-comment': '#515b46', 'code-keyword': '#3f6212', 'code-string': '#8a3d0a',
+  'code-function': '#5b3fd0', 'code-number': '#9a3412', 'code-constant': '#0e7490', 'code-punct': '#515b46',
+});
+const forestDark = derive(haloraDark, {
+  canvas: '#070a06', surface: '#0d120b', 'surface-2': '#111810', sunken: 'rgba(0, 0, 0, 0.35)',
+  border: '#1f2a1a', 'border-strong': '#2f3d28',
+  text: '#f4f8ee', 'text-strong': '#f4f8ee', muted: '#b9c4ac', faint: '#98a38b',
+  accent: '#a3e635', 'accent-hover': '#bef264', 'accent-light': '#bef264', 'accent-ink': '#0f1a05',
+  'accent-fill': '#a3e635', 'accent-fill-hover': '#bef264', 'on-accent': '#0f1a05', 'accent-text': '#a3e635',
+  ember: '#16210c', glow: '#14b8a6', 'focus-ring': '#bef264', 'hl-from': '#bef264', 'hl-to': '#a3e635',
+  'light-a': 'rgba(163, 230, 53, 0.13)', 'light-b': 'rgba(20, 184, 166, 0.08)', 'light-c': 'rgba(22, 33, 12, 0.5)',
+  halo: 'rgba(163, 230, 53, 0.18)', 'halo-soft': 'rgba(163, 230, 53, 0.07)',
+  'shadow-accent': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.4), 0 6px 16px -8px rgba(163, 230, 53, 0.5)',
+  'code-bg': '#111810', 'code-text': '#f4f8ee', 'code-comment': '#9aa58d', 'code-keyword': '#bef264', 'code-string': '#ffd48a',
+  'code-function': '#c4b5fd', 'code-number': '#fdba74', 'code-constant': '#67e8f9', 'code-punct': '#a9b49c',
+});
+
+// Mono: grayscale. The primary button is near-black in light and near-white in dark.
+const monoLight = derive(haloraLight, {
+  canvas: '#fafafa', 'surface-2': '#f4f4f5', 'raised-hover': '#f7f7f8',
+  sunken: 'rgba(10, 10, 10, 0.05)', border: '#e4e4e7', 'border-strong': '#d0d0d5', edge: '#d0d0d5',
+  text: '#0a0a0a', 'text-strong': '#0a0a0a', muted: '#3f3f46', faint: '#52525b',
+  accent: '#52525b', 'accent-hover': '#3f3f46', 'accent-light': '#a1a1aa', 'accent-ink': '#0a0a0a',
+  'accent-fill': '#18181b', 'accent-fill-hover': '#3f3f46', 'on-accent': '#ffffff', 'accent-text': '#18181b',
+  ember: '#e4e4e7', glow: '#71717a', teal: '#52525b', 'focus-ring': '#18181b', 'hl-from': '#52525b', 'hl-to': '#18181b',
+  'light-a': 'rgba(113, 113, 122, 0.16)', 'light-b': 'rgba(113, 113, 122, 0.07)', 'light-c': 'rgba(228, 228, 231, 0.9)',
+  halo: 'rgba(113, 113, 122, 0.22)', 'halo-soft': 'rgba(113, 113, 122, 0.08)',
+  'shadow-accent': '0 1px 2px rgba(10, 10, 10, 0.12), 0 8px 20px -10px rgba(10, 10, 10, 0.5)',
+  'code-bg': '#f4f4f5', 'code-text': '#18181b', 'code-comment': '#52525b', 'code-keyword': '#18181b', 'code-string': '#3f3f46',
+  'code-function': '#27272a', 'code-number': '#3f3f46', 'code-constant': '#52525b', 'code-punct': '#52525b',
+});
+const monoDark = derive(haloraDark, {
+  canvas: '#09090b', surface: '#111113', 'surface-2': '#18181b', sunken: 'rgba(0, 0, 0, 0.35)',
+  border: '#27272a', 'border-strong': '#3a3a40',
+  text: '#fafafa', 'text-strong': '#fafafa', muted: '#b4b4bb', faint: '#9a9aa2',
+  accent: '#d4d4d8', 'accent-hover': '#e4e4e7', 'accent-light': '#a1a1aa', 'accent-ink': '#0a0a0a',
+  'accent-fill': '#fafafa', 'accent-fill-hover': '#d4d4d8', 'on-accent': '#09090b', 'accent-text': '#e4e4e7',
+  ember: '#27272a', glow: '#a1a1aa', teal: '#a1a1aa', 'focus-ring': '#fafafa', 'hl-from': '#fafafa', 'hl-to': '#a1a1aa',
+  'light-a': 'rgba(255, 255, 255, 0.07)', 'light-b': 'rgba(255, 255, 255, 0.04)', 'light-c': 'rgba(255, 255, 255, 0.03)',
+  halo: 'rgba(255, 255, 255, 0.1)', 'halo-soft': 'rgba(255, 255, 255, 0.04)',
+  'shadow-accent': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6), 0 6px 16px -8px rgba(255, 255, 255, 0.25)',
+  'code-bg': '#18181b', 'code-text': '#fafafa', 'code-comment': '#a1a1aa', 'code-keyword': '#fafafa', 'code-string': '#d4d4d8',
+  'code-function': '#e4e4e7', 'code-number': '#d4d4d8', 'code-constant': '#c4c4cc', 'code-punct': '#a1a1aa',
+});
+
+const fonts = { sans: FONT_SANS, mono: FONT_MONO, display: FONT_DISPLAY };
 
 export const brands = {
-  origin: {
-    id: 'origin',
-    name: 'Origin',
-    description: 'The Origin Labs family: near-black and warm white, deep orange fills with white content.',
-    fonts: {
-      sans: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
-      mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-      display: "'Saira Condensed', 'Inter', system-ui, sans-serif",
-    },
-    themes: { light: originLight, dark: originDark },
+  halora: {
+    id: 'halora',
+    name: 'Halora',
+    description: 'The default: near-black and warm white, deep orange fills with white content.',
+    fonts,
+    themes: { light: haloraLight, dark: haloraDark },
   },
-  gabarito: {
-    id: 'gabarito',
-    name: 'Gabarito',
-    description: 'The Gabarito product brand: lime fills with dark ink, violet glow, Plus Jakarta Sans.',
-    fonts: {
-      sans: "'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
-      mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-      display: "'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif",
-    },
-    themes: { light: gabaritoLight, dark: gabaritoDark },
+  ocean: {
+    id: 'ocean',
+    name: 'Ocean',
+    description: 'Example theme: blue fills with white content and cool neutrals.',
+    fonts,
+    themes: { light: oceanLight, dark: oceanDark },
+  },
+  forest: {
+    id: 'forest',
+    name: 'Forest',
+    description: 'Example theme: lime green fills with dark ink on accent, in both themes.',
+    fonts,
+    themes: { light: forestLight, dark: forestDark },
+  },
+  mono: {
+    id: 'mono',
+    name: 'Mono',
+    description: 'Example theme: grayscale, with an inverted primary button.',
+    fonts,
+    themes: { light: monoLight, dark: monoDark },
   },
 };
 
-export const DEFAULT_BRAND = 'origin';
+export const DEFAULT_BRAND = 'halora';
 
 /** Flatten `structure` to `{ 'text-display': '...' }`. Category names are the prefix, except for a few that read better bare. */
 export function flattenStructure() {
@@ -369,4 +365,4 @@ export function fontTokens(brand) {
   return { 'font-sans': brand.fonts.sans, 'font-mono': brand.fonts.mono, 'font-display': brand.fonts.display };
 }
 
-export const colorNames = Object.keys(originLight);
+export const colorNames = Object.keys(haloraLight);

@@ -2,44 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { brands, colorNames, flattenStructure } from '../tokens/index.mjs';
-import { contrast, over, parseColor } from '../tokens/color.mjs';
-
-const TEXT = 4.5;
-const LARGE = 3;
-
-// Every text/background pair the components use. bg names are tokens; translucent ones are composited on the canvas.
-const TEXT_PAIRS = [
-  ['text', 'canvas'], ['text', 'surface'], ['text', 'surface-2'], ['text', 'glass'], ['text', 'raised'], ['text', 'raised-hover'], ['text', 'header-glass'],
-  ['text-strong', 'canvas'], ['text-strong', 'surface'], ['text-strong', 'glass'],
-  ['muted', 'canvas'], ['muted', 'surface'], ['muted', 'surface-2'], ['muted', 'glass'], ['muted', 'raised'], ['muted', 'header-glass'], ['muted', 'code-bg'],
-  ['faint', 'canvas'], ['faint', 'surface'], ['faint', 'surface-2'], ['faint', 'glass'],
-  ['accent-text', 'canvas'], ['accent-text', 'surface'], ['accent-text', 'surface-2'], ['accent-text', 'glass'], ['accent-text', 'raised'],
-  ['on-accent', 'accent-fill'], ['on-accent', 'accent-fill-hover'],
-  ['danger', 'canvas'], ['danger', 'surface'], ['success', 'canvas'], ['success', 'surface'],
-  ['code-text', 'code-bg'], ['code-comment', 'code-bg'], ['code-keyword', 'code-bg'], ['code-string', 'code-bg'],
-  ['code-function', 'code-bg'], ['code-number', 'code-bg'], ['code-constant', 'code-bg'], ['code-punct', 'code-bg'],
-];
-const LARGE_PAIRS = [['hl-from', 'canvas'], ['hl-to', 'canvas'], ['accent-text', 'canvas']];
-const UI_PAIRS = [['focus-ring', 'canvas'], ['focus-ring', 'surface'], ['focus-ring', 'surface-2']];
-
-const resolve = (theme, name, canvas) => over(parseColor(theme[name]), canvas);
+import { contrast, parseColor } from '../tokens/color.mjs';
+import { checkTheme } from '../tokens/pairs.mjs';
 
 for (const brand of Object.values(brands)) {
   for (const [mode, theme] of Object.entries(brand.themes)) {
-    const canvas = parseColor(theme.canvas);
-    const bgOf = (name) => over(parseColor(theme[name]), canvas);
-    const check = (pairs, min, kind) => {
-      for (const [fg, bg] of pairs) {
-        test(`${brand.id} ${mode}: ${kind} ${fg} on ${bg} >= ${min}`, () => {
-          const back = bgOf(bg);
-          const ratio = contrast(parseColor(theme[fg]), back);
-          assert.ok(ratio >= min, `${fg} on ${bg} is ${ratio.toFixed(2)}:1, needs ${min}:1`);
-        });
-      }
-    };
-    check(TEXT_PAIRS, TEXT, 'text');
-    check(LARGE_PAIRS, LARGE, 'large text');
-    check(UI_PAIRS, LARGE, 'ui');
+    for (const r of checkTheme(theme)) {
+      test(`${brand.id} ${mode}: ${r.name} >= ${r.min}`, () => {
+        assert.ok(r.ok, `${r.name} is ${r.ratio.toFixed(2)}:1, needs ${r.min}:1`);
+      });
+    }
   }
 }
 
@@ -58,7 +30,7 @@ test('spec token list is complete', () => {
 });
 
 test('v2 contract values', () => {
-  const o = brands.origin.themes;
+  const o = brands.halora.themes;
   assert.equal(o.dark['accent-fill'], '#c2410c');
   assert.equal(o.light['accent-fill-hover'], '#9a3412');
   assert.equal(o.dark['on-accent'], '#ffffff');
@@ -66,14 +38,14 @@ test('v2 contract values', () => {
   assert.equal(o.light['accent-text'], '#c2410c');
   assert.equal(o.dark['accent-text'], '#ff8c42');
   assert.equal(o.dark.canvas, '#0a0a0a');
-  assert.equal(brands.gabarito.themes.dark.canvas, '#060608');
-  assert.equal(brands.gabarito.themes.dark['accent-fill'], '#a8e05f');
-  assert.equal(brands.gabarito.themes.dark['on-accent'], '#101508');
+  // the forest example proves that a dark on-accent works
+  assert.equal(brands.forest.themes.dark['on-accent'], '#0f1a05');
+  assert.ok(contrast(parseColor(brands.forest.themes.dark['on-accent']), parseColor(brands.forest.themes.dark['accent-fill'])) > 7);
 });
 
 test('every var(--ha-*) used by the CSS is defined', () => {
   const defined = new Set([...Object.keys(flattenStructure()), ...colorNames, 'font-sans', 'font-mono', 'font-display']);
-  const local = new Set(['cor', 'i', 'glow-w', 'glow-h', 'card-min', 'card-rows']); // set by consumers
+  const local = new Set(['cor', 'i', 'glow-w', 'glow-h', 'card-min', 'card-rows', 'media-bg', 'media-pad', 'media-cell', 'card-max', 'cols', 'gap', 'stack-gap', 'ratio', 'min', 'value', 'progress', 'avatar-size', 'media-size', 'tt-delay']); // set by consumers
   const dir = new URL('../src/css/', import.meta.url);
   const files = ['base.css', ...readdirSync(new URL('components/', dir)).map((f) => `components/${f}`)];
   for (const f of files) {
