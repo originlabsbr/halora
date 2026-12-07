@@ -53,3 +53,18 @@ test('paletteFromTokens builds tones from the active brand tokens', () => {
   assert.deepEqual(dark.tones[1], [96, 165, 250]);
   assert.equal(paletteFromTokens(() => '', 'dark'), null);
 });
+
+test('particles: an address bar showing or hiding does not count as a resize', async () => {
+  const { isToolbarResize } = await import('../src/js/particles.js');
+  assert.equal(isToolbarResize({ width: 390, height: 664 }, { width: 390, height: 756 }), true);
+  assert.equal(isToolbarResize({ width: 390, height: 756 }, { width: 390, height: 664 }), true);
+  assert.equal(isToolbarResize({ width: 390, height: 844 }, { width: 844, height: 390 }), false, 'rotation is a real resize');
+  assert.equal(isToolbarResize({ width: 1440, height: 900 }, { width: 1440, height: 400 }), false, 'a large height change is a real resize');
+});
+
+test('particles: scroll parallax is gentle and never moves the far plane', async () => {
+  const { scrollShift, SCROLL_PARALLAX } = await import('../src/js/particles.js');
+  assert.ok(SCROLL_PARALLAX <= 0.06);
+  assert.equal(scrollShift(1000, 1), 0);
+  assert.ok(scrollShift(1000, 0.12) <= 1000 * SCROLL_PARALLAX);
+});

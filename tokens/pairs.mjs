@@ -42,5 +42,12 @@ export function checkTheme(theme) {
       add(`muted on a soft ${name} tint over ${surface}`, contrast(parseColor(theme.muted), tint), TEXT_MIN);
     }
   }
+  // Page text over the brightest point of the ambient light: the top light field with the hero halo stacked on it.
+  if (theme['light-a'] && theme.halo) {
+    // The top field drifts, so it is counted at half strength under a full-strength halo core.
+    const la = parseColor(theme['light-a']);
+    const peak = over(parseColor(theme.halo), over({ ...la, a: la.a / 2 }, canvas));
+    for (const fg of ['text', 'muted', 'accent-text']) if (theme[fg]) add(`text ${fg} on the glow peak`, contrast(parseColor(theme[fg]), peak), TEXT_MIN);
+  }
   return out;
 }

@@ -1,0 +1,299 @@
+/*! Halora 0.2.2 | component button | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Button, icon button and button group. */
+@layer ha-components {
+  .ha-button {
+    --_h: 48px;
+    --_px: 22px;
+    --_spin: var(--ha-text);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--_h);
+    padding: 0 var(--_px);
+    border: 0;
+    border-radius: var(--ha-radius-pill);
+    background: transparent;
+    color: var(--ha-text);
+    font-family: var(--ha-font-sans);
+    font-size: 15px;
+    font-weight: var(--ha-font-weight-medium);
+    line-height: 1.2;
+    white-space: nowrap;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--ha-dur-fast) var(--ha-ease),
+      box-shadow var(--ha-dur-fast) var(--ha-ease),
+      color var(--ha-dur-fast) var(--ha-ease),
+      scale var(--ha-dur-slow) var(--ha-ease);
+  }
+
+  .ha-button:focus-visible {
+    border-radius: var(--ha-radius-pill);
+  }
+
+  .ha-button > svg,
+  .ha-button__icon {
+    flex: none;
+    width: 17px;
+    height: 17px;
+  }
+
+  .ha-button:active:not(:disabled):not([aria-disabled='true']) {
+    scale: 0.95;
+    transition-duration: var(--ha-dur-fast), var(--ha-dur-fast), var(--ha-dur-fast), 110ms;
+  }
+
+  .ha-button--primary {
+    --_spin: var(--ha-on-accent);
+    background: var(--ha-accent-fill);
+    color: var(--ha-on-accent);
+    box-shadow: var(--ha-shadow-accent);
+  }
+
+  .ha-button--primary:hover {
+    background: var(--ha-accent-fill-hover);
+  }
+
+  .ha-button--secondary {
+    background: var(--ha-raised);
+    color: var(--ha-text);
+    box-shadow: var(--ha-shadow-glass);
+  }
+
+  .ha-button--secondary:hover {
+    background: var(--ha-raised-hover);
+  }
+
+  .ha-button--ghost {
+    color: var(--ha-muted);
+  }
+
+  .ha-button--ghost:hover {
+    background: var(--ha-glass-edge);
+    color: var(--ha-text);
+  }
+
+  .ha-button--sm {
+    --_h: 40px;
+    --_px: 16px;
+    font-size: 14px;
+  }
+
+  .ha-button--lg {
+    --_h: 56px;
+    --_px: 30px;
+    font-size: 16px;
+  }
+
+  .ha-button--icon {
+    --_h: 44px;
+    width: var(--_h);
+    padding: 0;
+  }
+
+  .ha-button--icon.ha-button--sm {
+    --_h: 40px;
+  }
+
+  .ha-button--icon.ha-button--lg {
+    --_h: 56px;
+  }
+
+  .ha-button--icon > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ha-button__label {
+    min-width: 0;
+  }
+
+  /* Responsive icon-only: the label (in .ha-button__label) is hidden below the breakpoint and the button
+     becomes a square. --collapse-sm: 480px and below. --collapse-md: 640px and below. */
+  @media (max-width: 480px) {
+    .ha-button--collapse-sm {
+      width: var(--ha-tap-target);
+      padding: 0;
+    }
+
+    .ha-button--collapse-sm > .ha-button__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ha-button--collapse-md {
+      width: var(--ha-tap-target);
+      padding: 0;
+    }
+
+    .ha-button--collapse-md > .ha-button__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  .ha-button--block {
+    display: flex;
+    width: 100%;
+  }
+
+  .ha-button:disabled,
+  .ha-button[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .ha-button.is-loading,
+  .ha-button[aria-busy='true'] {
+    color: transparent;
+    pointer-events: none;
+  }
+
+  .ha-button.is-loading > *,
+  .ha-button[aria-busy='true'] > * {
+    opacity: 0;
+  }
+
+  .ha-button.is-loading::after,
+  .ha-button[aria-busy='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 18px;
+    height: 18px;
+    margin: auto;
+    border: 2px solid color-mix(in srgb, var(--_spin) 30%, transparent);
+    border-top-color: var(--_spin);
+    border-radius: 50%;
+    animation: ha-spin 0.8s linear infinite;
+  }
+
+  @keyframes ha-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Standalone round icon button (theme toggle, close, menu). */
+  .ha-icon-button {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ha-radius-pill);
+    background: var(--ha-raised);
+    color: var(--ha-text);
+    box-shadow: var(--ha-shadow-glass);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--ha-dur-fast) var(--ha-ease),
+      color var(--ha-dur-fast) var(--ha-ease),
+      scale var(--ha-dur-slow) var(--ha-ease);
+  }
+
+  .ha-icon-button:hover {
+    background: var(--ha-raised-hover);
+  }
+
+  .ha-icon-button:active {
+    scale: 0.92;
+  }
+
+  .ha-icon-button:focus-visible {
+    border-radius: var(--ha-radius-pill);
+  }
+
+  .ha-icon-button > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ha-icon-button--sm {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ha-icon-button--plain {
+    background: transparent;
+    box-shadow: none;
+    color: var(--ha-muted);
+  }
+
+  .ha-icon-button--plain:hover {
+    background: var(--ha-glass-edge);
+    color: var(--ha-text);
+  }
+
+  /* Groups: wrap on tablets, stack on phones. Equal columns are opt-in for short labels. */
+  .ha-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ha-button-group--center {
+    justify-content: center;
+  }
+
+  @media (max-width: 480px) {
+    .ha-button-group {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .ha-button-group--cols {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ha-button-group--cols > .ha-button {
+      padding-inline: 12px;
+    }
+
+    .ha-button-group > .ha-button {
+      min-height: var(--ha-tap-target);
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ha-button--sm {
+      --_h: var(--ha-tap-target);
+    }
+
+    .ha-icon-button--sm {
+      width: var(--ha-tap-target);
+      height: var(--ha-tap-target);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ha-button:active:not(:disabled),
+    .ha-icon-button:active {
+      scale: none;
+    }
+  }
+}

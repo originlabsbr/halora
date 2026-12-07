@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/originlabsbr/halora/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/originlabsbr/halora/actions/workflows/ci.yml/badge.svg?branch=develop"></a>
-  <a href="CHANGELOG.md"><img alt="version" src="https://img.shields.io/badge/version-0.2.2-c2410c"></a>
+  <a href="CHANGELOG.md"><img alt="version" src="https://img.shields.io/badge/version-0.3.0-c2410c"></a>
   <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-44403c"></a>
   <img alt="WCAG AA by test" src="https://img.shields.io/badge/WCAG-AA%20by%20test-15803d">
   <img alt="zero runtime dependencies" src="https://img.shields.io/badge/runtime%20dependencies-0-0c0a09">
@@ -34,7 +34,7 @@ Documentation, live demos, and the token reference: **https://designsystem.lab.m
 Halora is distributed as a tarball on each GitHub release. The npm registry package `@originlabsbr/halora` will follow.
 
 ```bash
-npm install https://github.com/originlabsbr/halora/releases/download/v0.2.2/originlabsbr-halora-0.2.2.tgz
+npm install https://github.com/originlabsbr/halora/releases/download/v0.3.0/originlabsbr-halora-0.3.0.tgz
 ```
 
 ## Quick start
@@ -53,8 +53,8 @@ Set the theme before first paint by inlining `themeInitScript({ storageKey: 'the
 ### Static HTML (no build)
 
 ```html
-<link rel="stylesheet" href="https://designsystem.lab.mateuseap.com/cdn/halora@0.2.2/halora.min.css">
-<script src="https://designsystem.lab.mateuseap.com/cdn/halora@0.2.2/halora.iife.js" defer></script>
+<link rel="stylesheet" href="https://designsystem.lab.mateuseap.com/cdn/halora@0.3.0/halora.min.css">
+<script src="https://designsystem.lab.mateuseap.com/cdn/halora@0.3.0/halora.iife.js" defer></script>
 <script>addEventListener('DOMContentLoaded', function () { Halora.init(); });</script>
 
 <a class="ha-button ha-button--primary" href="#start">Get started</a>
