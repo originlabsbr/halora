@@ -39,7 +39,8 @@
     width: fit-content;
     min-width: min(100%, var(--ha-container-pill));
     max-width: min(100%, var(--ha-container));
-    padding: 0 8px 0 16px;
+    /* Concentric insets: the 44px actions sit 8px from the top, bottom, and right of the 60px pill. */
+    padding: 0 8px 0 18px;
     border-radius: var(--ha-radius-pill);
     background: var(--ha-header-glass);
     box-shadow: var(--ha-shadow-glass);
@@ -134,6 +135,14 @@
     gap: 8px;
   }
 
+  /* Every header action is 44px, so the pill insets stay equal on all sides whatever button size is used. */
+  .ha-header__actions > .ha-icon-button,
+  .ha-header__actions > .ha-theme-toggle,
+  .ha-header__actions > .ha-button {
+    min-width: 44px;
+    height: 44px;
+  }
+
   /* 44px touch targets in the header at every width. */
   .ha-header__actions .ha-segmented__item {
     min-width: 44px;
@@ -190,7 +199,7 @@
 
     .ha-header.is-scrolled .ha-header__bar {
       height: var(--ha-header-pill-height);
-      padding: 0 6px 0 14px;
+      padding: 0 8px 0 16px;
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
     }
@@ -208,7 +217,7 @@
     }
 
     .ha-header.is-scrolled .ha-header__bar {
-      padding: 0 4px 0 10px;
+      padding: 0 8px 0 14px;
     }
 
     /* The segmented control compacts first (padding, not the gap), then the brand name. */

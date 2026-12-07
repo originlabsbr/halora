@@ -1,0 +1,188 @@
+/*! Halora 0.3.0 | component lights | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Page lights and glows. Eased multi-stop gradients that reach fully transparent inside their own box,
+   so no banding ring or visible edge shows, in either theme. */
+@layer ha-components {
+  /* Aurora page lights: one fixed layer behind the page with two slowly drifting light fields and a
+     fine grain. Transform-only motion stays on the compositor; reduced motion and the pause switch hold it still.
+     Being fixed and full-viewport, it can never be cut where one section meets the next. */
+  .ha-page-lights {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 100vh;
+    height: 100lvh;
+    z-index: var(--ha-z-lights);
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  .ha-page-lights::before,
+  .ha-page-lights::after {
+    content: '';
+    position: absolute;
+    inset: -18%;
+    will-change: transform;
+    animation: ha-aurora-a 38s ease-in-out infinite alternate;
+  }
+
+  /* Warm field from the top, ember from the lower left. */
+  .ha-page-lights::before {
+    background:
+      radial-gradient(
+          ellipse 62vmax 46vmax at 50% 6%,
+          color-mix(in srgb, var(--ha-light-a) 100%, transparent),
+          color-mix(in srgb, var(--ha-light-a) 74%, transparent) 8%,
+          color-mix(in srgb, var(--ha-light-a) 54%, transparent) 16%,
+          color-mix(in srgb, var(--ha-light-a) 38%, transparent) 25%,
+          color-mix(in srgb, var(--ha-light-a) 28%, transparent) 34%,
+          color-mix(in srgb, var(--ha-light-a) 19%, transparent) 44%,
+          color-mix(in srgb, var(--ha-light-a) 13%, transparent) 55%,
+          color-mix(in srgb, var(--ha-light-a) 8%, transparent) 66%,
+          color-mix(in srgb, var(--ha-light-a) 4%, transparent) 77%,
+          color-mix(in srgb, var(--ha-light-a) 1%, transparent) 88%,
+          transparent 100%
+        ),
+      radial-gradient(
+          ellipse 44vmax 40vmax at 8% 96%,
+          color-mix(in srgb, var(--ha-light-c) 100%, transparent),
+          color-mix(in srgb, var(--ha-light-c) 74%, transparent) 8%,
+          color-mix(in srgb, var(--ha-light-c) 54%, transparent) 16%,
+          color-mix(in srgb, var(--ha-light-c) 38%, transparent) 25%,
+          color-mix(in srgb, var(--ha-light-c) 28%, transparent) 34%,
+          color-mix(in srgb, var(--ha-light-c) 19%, transparent) 44%,
+          color-mix(in srgb, var(--ha-light-c) 13%, transparent) 55%,
+          color-mix(in srgb, var(--ha-light-c) 8%, transparent) 66%,
+          color-mix(in srgb, var(--ha-light-c) 4%, transparent) 77%,
+          color-mix(in srgb, var(--ha-light-c) 1%, transparent) 88%,
+          transparent 100%
+        );
+    filter: blur(24px);
+  }
+
+  /* Cool field from the right, a second warm accent mid left, and the grain on top. */
+  .ha-page-lights::after {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+      radial-gradient(
+          ellipse 48vmax 42vmax at 96% 66%,
+          color-mix(in srgb, var(--ha-light-b) 100%, transparent),
+          color-mix(in srgb, var(--ha-light-b) 74%, transparent) 8%,
+          color-mix(in srgb, var(--ha-light-b) 54%, transparent) 16%,
+          color-mix(in srgb, var(--ha-light-b) 38%, transparent) 25%,
+          color-mix(in srgb, var(--ha-light-b) 28%, transparent) 34%,
+          color-mix(in srgb, var(--ha-light-b) 19%, transparent) 44%,
+          color-mix(in srgb, var(--ha-light-b) 13%, transparent) 55%,
+          color-mix(in srgb, var(--ha-light-b) 8%, transparent) 66%,
+          color-mix(in srgb, var(--ha-light-b) 4%, transparent) 77%,
+          color-mix(in srgb, var(--ha-light-b) 1%, transparent) 88%,
+          transparent 100%
+        ),
+      radial-gradient(
+          ellipse 34vmax 30vmax at 14% 40%,
+          color-mix(in srgb, var(--ha-light-b) 100%, transparent),
+          color-mix(in srgb, var(--ha-light-b) 74%, transparent) 8%,
+          color-mix(in srgb, var(--ha-light-b) 54%, transparent) 16%,
+          color-mix(in srgb, var(--ha-light-b) 38%, transparent) 25%,
+          color-mix(in srgb, var(--ha-light-b) 28%, transparent) 34%,
+          color-mix(in srgb, var(--ha-light-b) 19%, transparent) 44%,
+          color-mix(in srgb, var(--ha-light-b) 13%, transparent) 55%,
+          color-mix(in srgb, var(--ha-light-b) 8%, transparent) 66%,
+          color-mix(in srgb, var(--ha-light-b) 4%, transparent) 77%,
+          color-mix(in srgb, var(--ha-light-b) 1%, transparent) 88%,
+          transparent 100%
+        );
+    animation-name: ha-aurora-b;
+    animation-duration: 46s;
+  }
+
+  @keyframes ha-aurora-a {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(3%, 2.5%, 0) scale(1.06); }
+    100% { transform: translate3d(-2.5%, 4%, 0) scale(1.02); }
+  }
+
+  @keyframes ha-aurora-b {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(-4%, -2%, 0) rotate(-4deg); }
+    100% { transform: translate3d(2%, -4%, 0) rotate(3deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ha-page-lights::before,
+    .ha-page-lights::after {
+      animation: none;
+    }
+  }
+
+  html[data-motion='off'] .ha-page-lights::before,
+  html[data-motion='off'] .ha-page-lights::after {
+    animation-play-state: paused;
+  }
+
+  /* A halo behind a hero. Put it in a positioned parent. closest-side keeps the fade inside the box. */
+  .ha-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: min(var(--ha-glow-w, 1000px), 100vw);
+    height: min(var(--ha-glow-h, 460px), 80vmax);
+    translate: -50% -50%;
+    pointer-events: none;
+    filter: blur(28px);
+    background:
+      radial-gradient(
+        closest-side at 62% 58%,
+        color-mix(in srgb, var(--ha-glow) 22%, transparent),
+        color-mix(in srgb, var(--ha-glow) 16.28%, transparent) 8%,
+        color-mix(in srgb, var(--ha-glow) 11.88%, transparent) 16%,
+        color-mix(in srgb, var(--ha-glow) 8.36%, transparent) 25%,
+        color-mix(in srgb, var(--ha-glow) 6.16%, transparent) 34%,
+        color-mix(in srgb, var(--ha-glow) 4.18%, transparent) 44%,
+        color-mix(in srgb, var(--ha-glow) 2.86%, transparent) 55%,
+        color-mix(in srgb, var(--ha-glow) 1.76%, transparent) 66%,
+        color-mix(in srgb, var(--ha-glow) 0.88%, transparent) 77%,
+        color-mix(in srgb, var(--ha-glow) 0.22%, transparent) 88%,
+        transparent 100%
+      ),
+      radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--ha-halo) 100%, transparent),
+        color-mix(in srgb, var(--ha-halo) 74%, transparent) 8%,
+        color-mix(in srgb, var(--ha-halo) 54%, transparent) 16%,
+        color-mix(in srgb, var(--ha-halo) 38%, transparent) 25%,
+        color-mix(in srgb, var(--ha-halo) 28%, transparent) 34%,
+        color-mix(in srgb, var(--ha-halo) 19%, transparent) 44%,
+        color-mix(in srgb, var(--ha-halo) 13%, transparent) 55%,
+        color-mix(in srgb, var(--ha-halo) 8%, transparent) 66%,
+        color-mix(in srgb, var(--ha-halo) 4%, transparent) 77%,
+        color-mix(in srgb, var(--ha-halo) 1%, transparent) 88%,
+        transparent 100%
+      );
+  }
+
+  /* Sized to the large viewport so a mobile address bar showing or hiding never resizes or stretches it. */
+  .ha-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--ha-z-lights);
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
+  }
+
+  /* Phones: the halo is wider than the screen, so its rim never shows as a line near the viewport edges.
+     html clips horizontal overflow (base.css), so this never adds a horizontal scrollbar. */
+  @media (max-width: 640px) {
+    .ha-glow {
+      width: 160vw;
+      height: min(calc(var(--ha-glow-h, 460px) * 1.3), 90vmax);
+    }
+  }
+}
