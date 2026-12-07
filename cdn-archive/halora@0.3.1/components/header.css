@@ -1,0 +1,245 @@
+/*! Halora 0.3.1 | component header | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Header: transparent bar that becomes a floating glass pill after scrolling. */
+@layer ha-components {
+  .ha-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--ha-z-header);
+    pointer-events: none;
+    transition: padding var(--ha-dur-slow) var(--ha-ease);
+  }
+
+  .ha-header.is-scrolled {
+    padding: 12px 12px 0;
+  }
+
+  .ha-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: var(--ha-header-height);
+    max-width: var(--ha-container);
+    margin-inline: auto;
+    padding: 0 var(--ha-gutter);
+    border-radius: 0;
+    background: transparent;
+    pointer-events: auto;
+    transition:
+      height var(--ha-dur-slow) var(--ha-ease),
+      max-width var(--ha-dur-slow) var(--ha-ease),
+      padding var(--ha-dur-slow) var(--ha-ease),
+      border-radius var(--ha-dur-slow) var(--ha-ease),
+      background-color var(--ha-dur-slow) var(--ha-ease),
+      box-shadow var(--ha-dur-slow) var(--ha-ease);
+  }
+
+  .ha-header.is-scrolled .ha-header__bar {
+    height: var(--ha-header-pill-height);
+    /* The pill never squeezes its content: it is at least the pill width and grows to fit, up to the container. */
+    width: fit-content;
+    min-width: min(100%, var(--ha-container-pill));
+    max-width: min(100%, var(--ha-container));
+    /* Concentric insets: the 44px actions sit 8px from the top, bottom, and right of the 60px pill. */
+    padding: 0 8px 0 18px;
+    border-radius: var(--ha-radius-pill);
+    background: var(--ha-header-glass);
+    box-shadow: var(--ha-shadow-glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+  }
+
+  .ha-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    min-height: 40px;
+    color: var(--ha-text-strong);
+    font-size: 17px;
+    font-weight: var(--ha-font-weight-semibold);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .ha-brand > svg,
+  .ha-brand > img {
+    flex: none;
+    width: 28px;
+    height: 28px;
+  }
+
+  .ha-brand__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Monochrome brand: the mark takes the text color and the name is set in the mono face. */
+  .ha-brand--mono {
+    font-family: var(--ha-font-mono);
+    font-size: 15px;
+    font-weight: var(--ha-font-weight-medium);
+    letter-spacing: 0;
+  }
+
+  .ha-brand--mono > svg,
+  .ha-brand--mono > img {
+    color: currentColor;
+    filter: grayscale(1);
+  }
+
+  .ha-header__nav {
+    display: none;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ha-header__nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: var(--ha-radius-pill);
+    color: var(--ha-muted);
+    font-size: 15px;
+    font-weight: var(--ha-font-weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--ha-dur-fast) var(--ha-ease), background-color var(--ha-dur-fast) var(--ha-ease);
+  }
+
+  .ha-header__nav a:hover,
+  .ha-header__nav a[aria-current] {
+    color: var(--ha-text);
+  }
+
+  .ha-header__nav a[aria-current] {
+    background: var(--ha-glass-edge);
+  }
+
+  .ha-header__nav a > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+
+  .ha-header__actions {
+    display: flex;
+    align-items: center;
+    flex: none;
+    /* Never below 8px at any width: the language switch and the theme toggle must not touch. */
+    gap: 8px;
+  }
+
+  /* Every header action is 44px, so the pill insets stay equal on all sides whatever button size is used. */
+  .ha-header__actions > .ha-icon-button,
+  .ha-header__actions > .ha-theme-toggle,
+  .ha-header__actions > .ha-button {
+    min-width: 44px;
+    height: 44px;
+  }
+
+  /* 44px touch targets in the header at every width. */
+  .ha-header__actions .ha-segmented__item {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Hide the brand name visually (it stays in the accessibility tree) on narrow screens.
+     --compact-brand: 480px and below. --compact-brand-md: 640px and below. */
+  @media (max-width: 480px) {
+    .ha-header--compact-brand .ha-brand__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ha-header--compact-brand-md .ha-brand__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .ha-header__nav {
+      display: flex;
+    }
+  }
+
+  /* Phones: one 64px row at most, no wrapping, a slimmer pill. */
+  @media (max-width: 640px) {
+    .ha-brand {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    .ha-header__bar {
+      height: var(--ha-header-height-mobile);
+      padding-inline: 16px;
+    }
+
+    .ha-header.is-scrolled {
+      padding: 8px 8px 0;
+    }
+
+    .ha-header.is-scrolled .ha-header__bar {
+      height: var(--ha-header-pill-height);
+      padding: 0 8px 0 16px;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .ha-brand {
+      font-size: 16px;
+    }
+  }
+
+  /* Very narrow phones: the actions compress first, so brand + switch + toggle never overflow at 320px. */
+  @media (max-width: 420px) {
+    .ha-header__bar {
+      gap: 8px;
+      padding-inline: 12px;
+    }
+
+    .ha-header.is-scrolled .ha-header__bar {
+      padding: 0 8px 0 14px;
+    }
+
+    /* The segmented control compacts first (padding, not the gap), then the brand name. */
+    .ha-header__actions {
+      min-width: 0;
+    }
+
+    .ha-header__actions .ha-segmented__item {
+      min-width: 44px;
+      padding-inline: 6px;
+    }
+
+    .ha-header__actions .ha-segmented--sans .ha-segmented__item {
+      padding-inline: 9px;
+    }
+
+    .ha-brand__name {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+}

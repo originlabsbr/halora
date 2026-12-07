@@ -4,6 +4,17 @@ All notable changes to Halora are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-08
+
+### Changed
+
+- Ambient light is balanced between 0.2 and 0.3: the aurora stays, with about half of the added intensity. Light tokens sit halfway between the two releases, and a new `lights-strength` token (0.66 light, 0.62 dark) sets the overall presence of the page lights. Measured glow energy on the landing is within 7% of the midpoint at 390 and 1440 wide in both themes.
+
+### Added
+
+- `lights-strength` token.
+- `/cdn/halora@0.3.1/` is archived byte for byte.
+
 ## [0.3.1] - 2026-12-08
 
 ### Fixed
