@@ -15,7 +15,12 @@ export const mark = (size = 28, cls = '') => `<svg class="${cls}" width="${size}
 
 const themeToggle = `<button type="button" class="ha-icon-button ha-icon-button--sm ha-theme-toggle" data-ha-theme-toggle aria-label="Switch theme"><span class="ha-theme-toggle__sun">${icons.sun}</span><span class="ha-theme-toggle__moon">${icons.moon}</span></button>`;
 
-const brandSwitch = (cls = '') => `<div class="ha-segmented ha-segmented--sans ${cls}" role="group" aria-label="Brand"><button type="button" class="ha-segmented__item" data-brand-choice="origin" aria-pressed="true">Origin</button><button type="button" class="ha-segmented__item" data-brand-choice="gabarito" aria-pressed="false">Gabarito</button></div>`;
+export const BRANDS = [['halora', 'Halora'], ['ocean', 'Ocean'], ['forest', 'Forest'], ['mono', 'Mono']];
+
+const brandSwitch = (cls = '') => `<div class="ha-segmented ha-segmented--sans ${cls}" role="group" aria-label="Brand">${BRANDS.map(([id, name]) => `<button type="button" class="ha-segmented__item" data-brand-choice="${id}" aria-pressed="${id === 'halora'}">${name}</button>`).join('')}</div>`;
+
+// The header uses the Halora dropdown menu itself.
+const brandMenu = () => `<div class="ha-dropdown doc-brandmenu"><button type="button" class="ha-button ha-button--secondary ha-button--sm" aria-haspopup="menu" aria-expanded="false" aria-controls="brand-menu" data-brand-trigger><span class="doc-brandmenu__dot" aria-hidden="true"></span><span class="ha-button__label">Brand: <span data-brand-label>Halora</span></span>${icons.down}</button><div class="ha-menu ha-menu--end" id="brand-menu" role="menu" aria-label="Brand" hidden>${BRANDS.map(([id, name]) => `<button type="button" class="ha-menu__item" role="menuitemradio" aria-checked="${id === 'halora'}" data-brand-choice="${id}">${name}</button>`).join('')}</div></div>`;
 
 export function header(ctx, { docs }) {
   return `<header class="ha-header" data-ha-header><div class="ha-header__bar">
@@ -23,7 +28,7 @@ export function header(ctx, { docs }) {
 <nav class="ha-header__nav" aria-label="Primary"><a href="${URLS.introduction}">Docs</a><a href="${URLS.button}">Components</a><a href="${URLS.tokens}">Tokens</a><a href="${URLS.behaviors}">Behaviors</a><a href="${REPO}" rel="noopener">GitHub</a></nav>
 <div class="ha-header__actions">
 <button type="button" class="ha-button ha-button--secondary ha-button--sm doc-search-btn" data-search-open aria-label="Search the documentation" aria-keyshortcuts="Control+K Meta+K /">${icons.search}<span class="doc-search-btn__label">Search</span><kbd class="ha-kbd doc-search-btn__kbd" aria-hidden="true">/</kbd></button>
-${brandSwitch('doc-brandswitch')}
+${brandMenu()}
 ${themeToggle}
 ${docs ? `<button type="button" class="ha-icon-button ha-icon-button--sm doc-menu-btn" data-drawer-open aria-label="Open navigation" aria-expanded="false" aria-controls="doc-sidebar">${icons.menu}</button>` : ''}
 </div></div></header>`;
@@ -46,11 +51,11 @@ export function sidebar(ctx, currentKey) {
 
 export function footer(ctx) {
   return `<footer class="ha-footer"><div class="ha-container"><div class="ha-footer__grid">
-<div><a class="ha-brand" href="/" aria-label="Halora home">${mark(30)}<span class="ha-brand__name">Halora</span></a><p class="doc-footer__text">The Origin Labs design system. Light, glass, and motion for the web. MIT licensed.</p>
+<div><a class="ha-brand" href="/" aria-label="Halora home">${mark(30)}<span class="ha-brand__name">Halora</span></a><p class="doc-footer__text">Light, glass, and motion for the web. Tokens, components, and accessible behaviors for any stack. MIT licensed.</p>
 <div class="doc-footer__row"><button type="button" class="ha-motion-toggle" data-ha-motion-toggle aria-pressed="false"><span class="ha-motion-toggle__pause">${icons.pause}</span><span class="ha-motion-toggle__play">${icons.play}</span>Pause animations</button>${brandSwitch()}</div></div>
 <div><h2 class="ha-footer__title">Docs</h2><ul class="ha-footer__links" role="list"><li><a href="${URLS.introduction}">Introduction</a></li><li><a href="${URLS.installation}">Installation</a></li><li><a href="${URLS.tokens}">Tokens</a></li><li><a href="${URLS.button}">Components</a></li><li><a href="${URLS.behaviors}">Behaviors</a></li></ul></div>
 <div><h2 class="ha-footer__title">Project</h2><ul class="ha-footer__links" role="list"><li><a href="${REPO}">GitHub</a></li><li><a href="${URLS.changelog}">Changelog</a></li><li><a href="${URLS.contributing}">Contributing</a></li><li><a href="${REPO}/blob/main/SECURITY.md">Security</a></li><li><a href="${REPO}/blob/main/LICENSE">MIT license</a></li></ul></div>
-</div><p class="ha-footer__bottom">Copyright 2026 Origin Labs. Built with Halora.</p></div></footer>`;
+</div><p class="ha-footer__bottom">Made by <a href="https://github.com/originlabsbr" rel="noopener">Origin Labs</a>. MIT licensed. Copyright 2026 Origin Labs.</p></div></footer>`;
 }
 
 const searchDialog = `<dialog class="ha-dialog ha-dialog--md doc-search" id="search" aria-label="Search the documentation"><div class="doc-search__box"><label class="ha-visually-hidden" for="search-input">Search the documentation</label><input id="search-input" class="ha-input" type="search" placeholder="Search pages and headings" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list"><button type="button" class="ha-icon-button ha-icon-button--sm ha-icon-button--plain" data-ha-dialog-close aria-label="Close search">${icons.close}</button></div><ul class="doc-search__results" id="search-results" role="listbox" aria-label="Results"></ul><p class="doc-search__hint ha-caption" aria-live="polite"><span data-search-status>Type to search.</span></p></dialog>`;
@@ -89,7 +94,7 @@ export function head(ctx, page) {
 <meta property="og:image" content="${SITE}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Halora, the Origin Labs design system, with a glowing ring mark on a dark background">
+<meta property="og:image:alt" content="Halora, a design system for the web, with a glowing ring mark on a dark background">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${desc}">

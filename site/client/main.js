@@ -15,23 +15,71 @@ const announce = (text) => {
 
 // ---- Halora behaviors (the docs site uses the package from source) ----
 Halora.theme.initTheme({ storageKey: THEME_KEY });
-Halora.header.initHeader();
+Halora.header.initHeader({ selector: '[data-ha-header]' });
+// the header page demo: a frame that scrolls instead of the window
+if ($('#hdr-scroller')) Halora.header.initHeader({ scroller: '#hdr-scroller' });
 Halora.motion.initMotionSwitch();
 Halora.reveal.startReveal();
 Halora.dialog.initDialogs({});
-if ($('.ha-particles')) Halora.particles.startParticles();
+Halora.tabs.initTabs({});
+Halora.menu.initMenus({});
+Halora.tooltip.initTooltips({});
+if ($('.ha-particles')) window.__haloraParticlesStop = Halora.particles.startParticles({ parallax: document.body.classList.contains('is-landing') });
+
+// ---- demo helpers ----
+// Placeholder links inside demos do nothing, so a click never jumps the page to the top.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.doc-demo__stage a[href="#"]');
+  if (a) e.preventDefault();
+});
+const ind = $('#ck-ind');
+if (ind) ind.indeterminate = true;
+document.addEventListener('click', (e) => {
+  const dismiss = e.target.closest('[data-demo-dismiss]');
+  if (dismiss) document.getElementById(dismiss.dataset.demoDismiss)?.remove();
+  const t = e.target.closest('[data-demo-toast]');
+  if (t) {
+    const tone = t.dataset.demoToast;
+    const copy = { info: ['New version available', 'Reload to get version 2.4.'], success: ['Project saved', 'Your changes are live.'], warning: ['Storage almost full', 'You have used 92 percent of your plan.'], danger: ['Could not save', 'Check your connection and try again.'], sticky: ['Upload paused', 'This toast stays until you close it.'] }[tone];
+    Halora.toast.toast({ title: copy[0], text: copy[1], tone: tone === 'sticky' ? 'warning' : tone, duration: tone === 'sticky' ? 0 : 5000 });
+  }
+  const replay = e.target.closest('[data-reveal-replay]');
+  if (replay) {
+    const cards = $$('[data-reveal-demo] .ha-reveal');
+    cards.forEach((c) => c.classList.remove('is-visible', 'is-instant'));
+    void document.body.offsetWidth;
+    requestAnimationFrame(() => requestAnimationFrame(() => cards.forEach((c) => c.classList.add('is-visible'))));
+  }
+});
+let stopParticles = null;
+const particlesToggle = $('[data-particles-parallax]');
+if (particlesToggle) {
+  stopParticles = () => {};
+  particlesToggle.addEventListener('change', () => {
+    announce(`Pointer parallax ${particlesToggle.checked ? 'on' : 'off'}`);
+    window.__haloraParticlesStop?.();
+    window.__haloraParticlesStop = Halora.particles.startParticles({ parallax: particlesToggle.checked });
+  });
+}
 
 // ---- global brand switch ----
+const BRAND_NAMES = { halora: 'Halora', ocean: 'Ocean', forest: 'Forest', mono: 'Mono' };
 const setBrand = (brand, persist = true) => {
-  if (brand === 'origin') root.removeAttribute('data-brand');
+  if (!BRAND_NAMES[brand]) brand = 'halora';
+  if (brand === 'halora') root.removeAttribute('data-brand');
   else root.setAttribute('data-brand', brand);
-  $$('[data-brand-choice]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.brandChoice === brand)));
+  $$('[data-brand-choice]').forEach((b) => {
+    const on = String(b.dataset.brandChoice === brand);
+    if (b.getAttribute('role') === 'menuitemradio') b.setAttribute('aria-checked', on);
+    else b.setAttribute('aria-pressed', on);
+  });
+  $$('[data-brand-label]').forEach((l) => (l.textContent = BRAND_NAMES[brand]));
   if (persist) {
     try { localStorage.setItem(BRAND_KEY, brand); } catch { /* ignore */ }
   }
   updateContrast();
 };
-const currentBrand = () => root.getAttribute('data-brand') || 'origin';
+const currentBrand = () => root.getAttribute('data-brand') || 'halora';
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-brand-choice]');
   if (b) {
