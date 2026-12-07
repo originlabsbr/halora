@@ -16,6 +16,22 @@ export const FRAME_MS = 1000 / 30;
 export const START_DELAY_MS = 400;
 /** Largest pointer parallax shift, in CSS pixels, for the nearest particles. */
 export const PARALLAX_PX = 28;
+/** Scroll parallax: the nearest particles move this fraction of the scroll distance, eased toward it. */
+export const SCROLL_PARALLAX = 0.05;
+export const SCROLL_EASE = 0.14;
+/** While the page scrolls, draw at the display rate so the field stays in step with the content. */
+export const SCROLL_FRAME_MS = 1000 / 60;
+export const SCROLL_ACTIVE_MS = 320;
+
+/** True when only the height changed by an amount typical of a mobile address bar showing or hiding. */
+export function isToolbarResize(prev, next) {
+  return prev.width === next.width && Math.abs(prev.height - next.height) <= Math.max(140, prev.height * 0.2);
+}
+
+/** Vertical offset for a particle at depth z (0..1, 1 is far) for a smoothed scroll position. */
+export function scrollShift(smoothScrollY, z) {
+  return smoothScrollY * SCROLL_PARALLAX * (1 - z);
+}
 
 /** Palettes per brand and theme. `tones` are rgb triplets; index 0 is the main tone. */
 export const PALETTES = {
@@ -130,6 +146,8 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES, 
   let last = 0;
   let disposed = false;
   let scrollY = 0;
+  let smoothScroll = 0;
+  let lastScrollAt = -Infinity;
   let px = 0; // pointer offset, -1..1
   let py = 0;
   let tx = 0;
@@ -147,7 +165,7 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES, 
       if (fade <= 0) continue;
       const near = 1 / p.z;
       const x = cx + p.x * (width / 2) * near - px * PARALLAX_PX * (1 - p.z);
-      let y = cy + p.y * (height / 2) * near - scrollY * 0.06 * near - py * PARALLAX_PX * (1 - p.z);
+      let y = cy + p.y * (height / 2) * near - scrollShift(smoothScroll, p.z) - py * PARALLAX_PX * (1 - p.z);
       if (x < -4 || x > width + 4) continue;
       y = ((((y + 8) % (height + 16)) + height + 16) % (height + 16)) - 8;
       // quieter behind the central text column
@@ -168,12 +186,14 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES, 
 
   const frame = (t) => {
     raf = requestAnimationFrame(frame);
-    if (t - last < FRAME_MS) return;
+    const scrolling = t - lastScrollAt < SCROLL_ACTIVE_MS || Math.abs(scrollY - smoothScroll) > 0.5;
+    if (t - last < (scrolling ? SCROLL_FRAME_MS : FRAME_MS) - 1) return;
     const dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
     last = t;
     advance(field, dt, palette);
     px += (tx - px) * 0.08;
     py += (ty - py) * 0.08;
+    smoothScroll += (scrollY - smoothScroll) * SCROLL_EASE;
     draw();
   };
   const stop = () => {
@@ -186,9 +206,11 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES, 
     raf = requestAnimationFrame(frame);
   };
 
+  // The canvas is sized to the large viewport (100lvh in CSS), so a mobile address bar showing or hiding
+  // never stretches the bitmap; read its real box instead of innerHeight, which changes with the bar.
+  const box = () => ({ width: el.clientWidth || window.innerWidth, height: el.clientHeight || window.innerHeight });
   const measure = () => {
-    width = window.innerWidth;
-    height = window.innerHeight;
+    ({ width, height } = box());
     dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     el.width = Math.round(width * dpr);
     el.height = Math.round(height * dpr);
@@ -198,6 +220,7 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES, 
 
   let resizeTimer = 0;
   const onResize = () => {
+    if (isToolbarResize({ width, height }, box())) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(measure, 150);
   };
@@ -209,7 +232,9 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES, 
   const onVisibility = () => (document.hidden ? stop() : play());
   const onScroll = () => {
     scrollY = window.scrollY;
-    if (!motionAllowed()) draw();
+    lastScrollAt = performance.now();
+    // Under reduced motion the field is a still frame and does not follow the scroll at all.
+    if (!motionAllowed()) smoothScroll = 0;
   };
   const onMotion = (allowed) => {
     if (allowed) play();
