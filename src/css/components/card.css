@@ -83,7 +83,7 @@
   .ha-card__text {
     margin: 0;
     color: var(--ha-muted);
-    font-size: 15px;
+    font-size: var(--ha-text-body);
     line-height: 1.65;
   }
 
@@ -93,6 +93,22 @@
     align-items: center;
     gap: 8px;
     margin-top: auto;
+  }
+
+  /* Lists used as footers or tag rows lose the browser list styling. */
+  ul.ha-card__footer,
+  ol.ha-card__footer,
+  ul.ha-tag-list,
+  ol.ha-tag-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ha-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .ha-card__badge {
@@ -152,6 +168,33 @@
       row-gap: 16px;
       height: auto;
     }
+  }
+
+  /* Centered grid: cards keep their width and the last row is centered. */
+  .ha-card-grid--center {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ha-card-min, 280px)), var(--ha-card-max, 360px)));
+    justify-content: center;
+  }
+
+  /* Step or numeral card: a big display numeral above a title and text. */
+  .ha-step__num {
+    color: var(--ha-accent-text);
+    font-family: var(--ha-font-display);
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-weight: var(--ha-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .ha-step--line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(90deg, var(--ha-accent-fill), transparent);
   }
 
   @media (max-width: 480px) {

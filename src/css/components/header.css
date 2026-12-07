@@ -73,6 +73,20 @@
     white-space: nowrap;
   }
 
+  /* Monochrome brand: the mark takes the text color and the name is set in the mono face. */
+  .ha-brand--mono {
+    font-family: var(--ha-font-mono);
+    font-size: 15px;
+    font-weight: var(--ha-font-weight-medium);
+    letter-spacing: 0;
+  }
+
+  .ha-brand--mono > svg,
+  .ha-brand--mono > img {
+    color: currentColor;
+    filter: grayscale(1);
+  }
+
   .ha-header__nav {
     display: none;
     align-items: center;
@@ -85,6 +99,7 @@
   .ha-header__nav a {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     min-height: 40px;
     padding: 0 12px;
     border-radius: var(--ha-radius-pill);
@@ -105,11 +120,43 @@
     background: var(--ha-glass-edge);
   }
 
+  .ha-header__nav a > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+
   .ha-header__actions {
     display: flex;
     align-items: center;
     flex: none;
     gap: 6px;
+  }
+
+  /* Hide the brand name visually (it stays in the accessibility tree) on narrow screens.
+     --compact-brand: 480px and below. --compact-brand-md: 640px and below. */
+  @media (max-width: 480px) {
+    .ha-header--compact-brand .ha-brand__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ha-header--compact-brand-md .ha-brand__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 
   @media (min-width: 900px) {
@@ -147,6 +194,37 @@
 
     .ha-brand {
       font-size: 16px;
+    }
+  }
+
+  /* Very narrow phones: the actions compress first, so brand + switch + toggle never overflow at 320px. */
+  @media (max-width: 420px) {
+    .ha-header__bar {
+      gap: 8px;
+      padding-inline: 12px;
+    }
+
+    .ha-header.is-scrolled .ha-header__bar {
+      padding: 0 4px 0 10px;
+    }
+
+    .ha-header__actions {
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .ha-header__actions .ha-segmented__item {
+      min-width: 36px;
+      padding-inline: 8px;
+    }
+
+    .ha-header__actions .ha-segmented--sans .ha-segmented__item {
+      padding-inline: 10px;
+    }
+
+    .ha-brand__name {
+      min-width: 0;
+      max-width: 100%;
     }
   }
 }

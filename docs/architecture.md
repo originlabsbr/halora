@@ -41,8 +41,8 @@ Output is deterministic: no timestamps, sorted file lists, content-hashed site a
 | Gate | Where |
 |---|---|
 | Unit tests for theme resolution, reveal rules, dialog helpers, particle scaling | `test/*.test.mjs` |
-| Contrast over every token pair, both themes, both brands | `test/tokens.test.mjs` |
+| Contrast over every token pair, both themes, every brand | `test/tokens.test.mjs` |
 | Size budget (CSS under 20 kB, JS under 8 kB gzipped) | `scripts/check-size.mjs` |
 | No em dashes, no AI attribution text | `scripts/check-text.mjs` |
 | Every page renders with no console errors and no overflow at 320px | `scripts/check-site.mjs` |
-| axe on every page, both themes, both brands | `scripts/a11y.mjs` |
+| axe on every page, both themes, every brand | `scripts/a11y.mjs` |

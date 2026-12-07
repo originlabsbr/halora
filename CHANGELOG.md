@@ -4,6 +4,50 @@ All notable changes to Halora are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
+Halora becomes a general purpose design system, decoupled from the sites that first used it.
+
+### Added
+
+- Components: input, textarea, select, checkbox, radio, switch, field, input group, form layout; alert and callout, toast (with a helper), progress, spinner, skeleton, empty state; tabs and code tabs, breadcrumb, pagination, segmented control (with a radio variant), sidebar nav, dropdown menu, link with arrow; table (zebra, hover, compact, stacked on phones), avatar and avatar group, soft, outline, and solid badges with tones, tooltip, accordion, list, timeline, description list; a media frame for any logo or icon; stack, cluster, grid, container sizes, aspect ratio, and divider variants; hero, feature grid, step card, pricing card, testimonial, CTA banner, logo cloud, and FAQ.
+- Behaviors: tabs (roving tabindex), menu (arrows, type-ahead, Escape), tooltip (aria-describedby, Escape), toast, a `scroller` option for the header behavior, and optional pointer parallax for particles.
+- Example brands: ocean, forest (dark ink on the accent), and mono, plus `brand-template.css` and the `halora-check-brand` command that runs the contrast gate on your own brand file.
+- Tokens: `info` and `warning` colors and a `popover` z-index.
+- Small pieces adopters had built locally: `ha-stat--compact`, `ha-card-grid--center`, `ha-step`, list resets for `ul.ha-card__footer` and `ha-tag-list`, `ha-brand--mono`, `ha-header--compact-brand`, an icon gap in header links, and `ha-button--collapse-sm` and `--collapse-md`.
+- Documentation: a page for every new component and behavior, a rewritten theming page with a template and a recipe, and an "Upgrading to 0.2" page.
+- Frozen copies of earlier releases under `cdn-archive/`, so `/cdn/halora@0.1.0/` is served byte for byte as before.
+- Package: `typesVersions` for `moduleResolution: node`, a type for the CSS entry points, and the `./halora.css` and `./halora.min.css` aliases.
+
+### Changed
+
+- The default brand is now called `halora`. Its values are unchanged.
+- The Tailwind preset sets `corePlugins.preflight` to false, so Tailwind's unlayered reset no longer overrides Halora's layered styles.
+- `ha-input` has a 12px radius. Add `ha-input--pill` for the previous round shape.
+- The light `success` color is #166534 (was #15803d) so soft badges pass AA.
+- Page lights and glows use eased gradients that reach transparent inside their box.
+- The `ha-badge--solid` badge no longer shows a dot. Add `ha-badge--dot` for it.
+- The size budget is 30 kB of CSS and 12 kB of JavaScript, gzipped.
+- The migration notes moved to `docs/internal/`. They are a record for the first adopters.
+
+### Deprecated
+
+- `brands/origin.css` and `data-brand="origin"`. They resolve to the Halora defaults and are removed in 0.3.
+
+### Removed
+
+- The `gabarito` brand and `bundles/halora.gabarito.*`. Recreate it locally from the template. The upgrade page has the values.
+
+### Fixed
+
+- The theme toggle showed both the sun and the moon when the icons were svg children. The rule now has no specificity and supports svg children or spans.
+- `ha-card__text` was 15px. It uses the 16px body size.
+- A header with a brand name, a segmented language switch, and a theme toggle overflowed at 420px and below. Actions compress first, and `ha-header--compact-brand` hides the name.
+- Page lights showed faint banding rings.
+- Prism token colors did not apply inside `.ha-prose`.
+- On the documentation site, the header page showed two identical states. It now shows the bar and the pill, and a frame that scrolls.
+- Internal links to repository files on the contributing page pointed at pages that do not exist.
+
 ## [0.1.0] - 2026-12-06
 
 First release. Halora consolidates the design code that was duplicated across the five Origin Labs sites.
@@ -20,5 +64,6 @@ First release. Halora consolidates the design code that was duplicated across th
 - Versioned CDN paths under `/cdn/halora@<version>/` and `/cdn/halora@latest/`.
 - A Docker image for the site on nginx-unprivileged, and GitHub Actions for CI, image publishing, and releases.
 
-[Unreleased]: https://github.com/originlabsbr/halora/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/originlabsbr/halora/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/originlabsbr/halora/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/originlabsbr/halora/releases/tag/v0.1.0

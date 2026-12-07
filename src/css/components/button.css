@@ -108,6 +108,46 @@
     height: 20px;
   }
 
+  .ha-button__label {
+    min-width: 0;
+  }
+
+  /* Responsive icon-only: the label (in .ha-button__label) is hidden below the breakpoint and the button
+     becomes a square. --collapse-sm: 480px and below. --collapse-md: 640px and below. */
+  @media (max-width: 480px) {
+    .ha-button--collapse-sm {
+      width: var(--ha-tap-target);
+      padding: 0;
+    }
+
+    .ha-button--collapse-sm > .ha-button__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ha-button--collapse-md {
+      width: var(--ha-tap-target);
+      padding: 0;
+    }
+
+    .ha-button--collapse-md > .ha-button__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
   .ha-button--block {
     display: flex;
     width: 100%;

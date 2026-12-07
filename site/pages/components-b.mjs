@@ -21,7 +21,7 @@ export function componentsB() {
 
 <dialog class="ha-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
   <div class="ha-dialog__header">
-    <h2 class="ha-dialog__title" id="demo-dialog-title">Curriculum</h2>
+    <h2 class="ha-dialog__title" id="demo-dialog-title">Invite teammates</h2>
     <button class="ha-icon-button ha-icon-button--sm ha-icon-button--plain" type="button" data-ha-dialog-close aria-label="Close dialog">${icons.close}</button>
   </div>
   <div class="ha-dialog__body">
@@ -50,10 +50,10 @@ import { initDialogs, openDialog, closeDialog } from '@originlabsbr/halora/dialo
 const stop = initDialogs({ hash: true });
 
 // or by hand
-const dialog = document.getElementById('cv');
-openDialog(dialog, { trigger: document.getElementById('open-cv') });
+const dialog = document.getElementById('invite');
+openDialog(dialog, { trigger: document.getElementById('open-invite') });
 closeDialog(dialog);`),
-        p(`With ${ic('hash: true')}, <code class="ha-inline-code">#cv</code> opens the dialog with that id on load and on navigation, the URL updates when it opens, and the hash clears when it closes.`),
+        p(`With ${ic('hash: true')}, <code class="ha-inline-code">#invite</code> opens the dialog with that id on load and on navigation, the URL updates when it opens, and the hash clears when it closes.`),
         h2('Accessibility'),
         a11yList([
           'Use <code class="ha-inline-code">aria-labelledby</code> pointing at the title.',
@@ -76,7 +76,7 @@ closeDialog(dialog);`),
       source: SRC,
       body: [
         h2('Page lights'),
-        p(`One fixed layer behind the content. Three radial gradients, each fading to transparent by 70%. Put it first in ${ic('<body>')}. The base layer paints the canvas color on ${ic('<html>')}, so the lights show above it and below the content.`),
+        p(`One fixed layer behind the content. Three radial gradients with eased stops, so each one reaches fully transparent inside its own box with no banding ring. Put it first in ${ic('<body>')}. The base layer paints the canvas color on ${ic('<html>')}, so the lights show above it and below the content.`),
         demo(`<div class="dm-lights"><div class="ha-page-lights" aria-hidden="true"></div></div>`, { stage: 'doc-demo__stage--grid', note: 'In a page, use <code class="ha-inline-code">position: fixed</code>, which is the default. Here it is scoped to the box.' }),
         code('html', `<body>
   <div class="ha-page-lights" aria-hidden="true"></div>
@@ -101,9 +101,9 @@ closeDialog(dialog);`),
       key: 'divider-link',
       title: 'Divider and link',
       nav: 'Divider and link',
-      description: 'Horizontal, faded, and vertical dividers, link styles with accessible accent text, an input, and a keyboard hint.',
+      description: 'Horizontal, faded, and vertical dividers, link styles with accessible accent text, and a link with an animated arrow.',
       lede: 'Small pieces that finish a page.',
-      keywords: 'hr separator anchor input kbd',
+      keywords: 'hr separator anchor link arrow',
       source: SRC,
       body: [
         h2('Divider'),
@@ -115,15 +115,15 @@ closeDialog(dialog);`),
 </div>`, { stage: 'doc-demo__stage--grid' }),
         h2('Links'),
         demo(`
-<a class="ha-link" href="#divider-link">Accent link</a>
-<a class="ha-link ha-link--subtle" href="#divider-link">Subtle link</a>
-<a class="ha-link ha-link--plain" href="#divider-link">Plain until hover</a>`, { note: 'Accent links use <code class="ha-inline-code">accent-text</code>, which passes AA on the canvas. The underline is always present on the accent link so color is not the only cue.' }),
-        h2('Input and key hint'),
+<a class="ha-link" href="#">Accent link</a>
+<a class="ha-link ha-link--subtle" href="#">Subtle link</a>
+<a class="ha-link ha-link--plain" href="#">Plain until hover</a>`, { note: 'Accent links use <code class="ha-inline-code">accent-text</code>, which passes AA on the canvas. The underline is always present on the accent link so color is not the only cue.' }),
+        h2('Link with an arrow'),
         demo(`
-<label class="ha-visually-hidden" for="demo-input">Search</label>
-<input class="ha-input" id="demo-input" type="search" placeholder="Search" style="max-width:320px">
-<span>Press <kbd class="ha-kbd">/</kbd> or <kbd class="ha-kbd">Ctrl</kbd> <kbd class="ha-kbd">K</kbd></span>`),
-        cls([['ha-divider, --fade, --vertical', 'Rules.'], ['ha-link, --subtle, --plain', 'Link styles.'], ['ha-input', 'A 48px pill text field with a visible focus ring.'], ['ha-kbd', 'A key cap.']]),
+<a class="ha-link-arrow" href="#">Read the guide${icons.arrow}</a>
+<a class="ha-link-arrow" href="#">View all releases${icons.chevronRight}</a>`, { note: 'Hover or focus a link: the arrow moves 3px to the right. It stays still under reduced motion.' }),
+        p('More dividers (dashed, dotted, with a label) are on the <a href="/components/layout/">Layout</a> page. Inputs are in <a href="/components/input/">Forms</a> and key caps in <a href="/components/badge/">Badge and kbd</a>.'),
+        cls([['ha-divider, --fade, --vertical', 'Rules.'], ['ha-link, --subtle, --plain', 'Link styles.'], ['ha-link-arrow', 'A link with a trailing icon that nudges on hover.']]),
       ].join('\n'),
     },
     {
@@ -139,7 +139,7 @@ closeDialog(dialog);`),
 <figure class="ha-code" style="width:100%;margin:0">
   <div class="ha-code__bar"><span>app.js</span></div>
   <pre tabindex="0"><code><span class="ha-tok-keyword">import</span> <span class="ha-tok-punct">{</span> initTheme <span class="ha-tok-punct">}</span> <span class="ha-tok-keyword">from</span> <span class="ha-tok-string">'@originlabsbr/halora/theme'</span><span class="ha-tok-punct">;</span>
-<span class="ha-tok-comment">// keep the key this site already uses</span>
+<span class="ha-tok-comment">// use your own storage key</span>
 <span class="ha-tok-function">initTheme</span><span class="ha-tok-punct">({</span> storageKey<span class="ha-tok-punct">:</span> <span class="ha-tok-string">'theme'</span> <span class="ha-tok-punct">});</span></code></pre>
 </figure>`, { stage: 'doc-demo__stage--grid', title: 'HTML' }),
         p('Give the <code class="ha-inline-code">pre</code> <code class="ha-inline-code">tabindex="0"</code> so keyboard users can scroll long lines. Add your own copy button inside <code class="ha-code__bar">.ha-code__bar</code>; this site uses an <code class="ha-inline-code">ha-icon-button</code>.'.replace('<code class="ha-code__bar">.ha-code__bar</code>', '<code class="ha-inline-code">.ha-code__bar</code>')),
@@ -147,16 +147,16 @@ closeDialog(dialog);`),
         demo(`<p>Set <code class="ha-inline-code">data-theme</code> on the root element.</p>`),
         h2('Token classes'),
         table(['Class', 'Prism equivalent', 'Token'], [['ha-tok-keyword', '.token.keyword, .tag, .selector', 'code-keyword'], ['ha-tok-string', '.token.string, .attr-value', 'code-string'], ['ha-tok-function', '.token.function, .class-name', 'code-function'], ['ha-tok-number', '.token.number, .boolean', 'code-number'], ['ha-tok-constant', '.token.property, .attr-name, .variable', 'code-constant'], ['ha-tok-comment', '.token.comment', 'code-comment'], ['ha-tok-punct', '.token.punctuation, .operator', 'code-punct']], { mono: [0] }),
-        p('Inside <code class="ha-inline-code">.ha-code</code>, Prism and Gatsby Remark class names are styled too, so a Prism-based blog can adopt the colors without changing its markup.'),
+        p('Inside <code class="ha-inline-code">.ha-code</code> and <code class="ha-inline-code">.ha-prose</code>, Prism and Gatsby Remark class names are styled too, so a Prism-based blog can adopt the colors without any extra class.'),
         h2('Accessibility'),
-        a11yList(['Every token color reaches 4.5:1 on the code background in light and dark, for both brands. The contrast gate checks them.', 'Never rely on color alone to carry meaning in code samples.']),
+        a11yList(['Every token color reaches 4.5:1 on the code background in light and dark, for every brand. The contrast gate checks them.', 'Never rely on color alone to carry meaning in code samples.']),
       ].join('\n'),
     },
     {
       key: 'prose',
       title: 'Prose',
       description: 'Article typography for long reading: 18px text, 1.7 line height, a 68 character measure, and styled lists, quotes, tables, images, and code.',
-      lede: 'Typography for the blog and any long-form page.',
+      lede: 'Typography for articles, docs, and any long-form page.',
       keywords: 'article blog typography reading measure markdown content',
       source: SRC,
       body: [
@@ -164,7 +164,7 @@ closeDialog(dialog);`),
         demo(`
 <article class="ha-prose">
   <h2>Why a design system</h2>
-  <p>Long reading needs a calm page. The text is <strong>18px</strong> with a <a href="#prose">1.7 line height</a>, and lines stop near 68 characters.</p>
+  <p>Long reading needs a calm page. The text is <strong>18px</strong> with a <a href="#">1.7 line height</a>, and lines stop near 68 characters.</p>
   <blockquote><p>Good defaults are a kindness to the next person.</p></blockquote>
   <h3>A list</h3>
   <ul><li>Headings keep their rhythm.</li><li>Links use accent text, underlined.</li></ul>
@@ -173,7 +173,7 @@ closeDialog(dialog);`),
 </article>`, { stage: 'doc-demo__stage--grid' }),
         cls([['ha-prose', 'Wrap rendered markdown. Child elements are styled by tag.']]),
         a11yList(['Body copy is 18px, 17px under 600px. Quotes use muted color, which passes AA.', 'Tables scroll horizontally when they are wider than the column. Keep them focusable if they hold important data.', 'Images get a 16px radius. Always provide alt text.']),
-        callout('tip', '<p>Pair it with the code token classes. Prism and Gatsby Remark output is styled inside <code class="ha-inline-code">.ha-prose</code> pre blocks without changes.</p>'),
+        callout('tip', '<p>Prism and Gatsby Remark output is colored inside <code class="ha-inline-code">.ha-prose</code> with no extra class. The token colors follow the theme and the brand.</p>'),
       ].join('\n'),
     },
   ];

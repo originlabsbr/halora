@@ -8,12 +8,12 @@ const GROUPS = [
   ['Lines', ['border', 'border-strong', 'edge', 'glass-edge']],
   ['Text', ['text', 'text-strong', 'muted', 'faint']],
   ['Accent', ['accent-fill', 'accent-fill-hover', 'on-accent', 'accent-text', 'accent', 'accent-hover', 'accent-light', 'accent-ink']],
-  ['Signals and ambient', ['danger', 'success', 'focus-ring', 'ember', 'glow', 'teal']],
+  ['Signals and ambient', ['danger', 'success', 'info', 'warning', 'focus-ring', 'ember', 'glow', 'teal']],
 ];
 // token -> background it is judged against, minimum ratio. Tokens not listed show no ratio.
 const JUDGED = {
   text: ['canvas', 4.5], 'text-strong': ['canvas', 4.5], muted: ['canvas', 4.5], faint: ['canvas', 4.5],
-  'accent-text': ['canvas', 4.5], 'on-accent': ['accent-fill', 4.5], danger: ['canvas', 4.5], success: ['canvas', 4.5], 'focus-ring': ['canvas', 3],
+  'accent-text': ['canvas', 4.5], 'on-accent': ['accent-fill', 4.5], danger: ['canvas', 4.5], success: ['canvas', 4.5], info: ['canvas', 4.5], warning: ['canvas', 4.5], 'focus-ring': ['canvas', 3],
 };
 const swatchTitle = { 'accent-fill': 'Fills with on-accent content', 'on-accent': 'Content on accent-fill', accent: 'Decoration only', 'accent-light': 'Decoration only', 'accent-hover': 'Decoration only', 'accent-ink': 'Legacy: text on the saturated accent' };
 
@@ -53,7 +53,7 @@ export function tokensPage(ctx) {
   return {
     key: 'tokens',
     title: 'Tokens',
-    description: 'Every Halora token: colors for both themes and both brands with live contrast ratios, type scale, spacing, radius, shadows, motion, z-index, breakpoints, and containers.',
+    description: 'Every Halora token: colors for both themes and every shipped brand with live contrast ratios, type scale, spacing, radius, shadows, motion, z-index, breakpoints, and containers.',
     lede: 'Semantic names, one source of truth. Every value below is read from the live CSS custom properties.',
     keywords: 'colors typography spacing radius shadow motion z-index breakpoints container css variables json',
     source: 'tokens/index.mjs',
@@ -70,7 +70,7 @@ export function tokensPage(ctx) {
 }`),
       h2('Color'),
       p('Each panel is a live scope with its own theme and brand. The ratios are computed in your browser from the resolved values, using the same function the test suite uses. A ratio judges a token against the page canvas, or for <code class="ha-inline-code">on-accent</code>, against the fill.'),
-      callout('note', `<p><strong>Fills and decoration.</strong> Orange fills use <code class="ha-inline-code">accent-fill</code> with white <code class="ha-inline-code">on-accent</code> content, 5.18:1. The saturated <code class="ha-inline-code">accent</code> and <code class="ha-inline-code">accent-light</code> stay decorative: glows, gradients, rings, small dots, and the logo.</p>`),
+      callout('note', `<p><strong>Fills and decoration.</strong> Filled elements use <code class="ha-inline-code">accent-fill</code> with <code class="ha-inline-code">on-accent</code> content, which may be white (Halora, Ocean) or dark ink (Forest, Mono dark). The saturated <code class="ha-inline-code">accent</code> and <code class="ha-inline-code">accent-light</code> stay decorative: glows, gradients, rings, small dots, and the logo.</p>`),
       ...Object.values(brands).flatMap((b) => [h3(`${b.name} brand`), `<div class="tk-grid">${panel(b, 'light')}${panel(b, 'dark')}</div>`]),
       h2('Typography'),
       p(`Fonts are ${ic('--ha-font-sans')}, ${ic('--ha-font-mono')}, and ${ic('--ha-font-display')}. The scale uses ${ic('clamp()')}, so sizes step down on phones. Body copy is 16px, labels are 13px or more at weight 500, and the display and headings use weight 500 with negative tracking.`),
@@ -89,7 +89,7 @@ export function tokensPage(ctx) {
       `<div class="tk-grid">${[['ease', structure.motion.ease], ['spring', structure.motion.spring]].map(([k, v]) => `<div><div class="tk-ease" tabindex="0" role="img" aria-label="${k} easing demo" style="--e:var(--ha-${k})"><i></i></div><p class="tk-type__meta" style="margin-top:6px">--ha-${k}: ${esc(v)}</p></div>`).join('')}</div>`,
       table(['Token', 'Value', 'Use'], [['dur-fast', structure.motion['dur-fast'], 'Color and background changes'], ['dur-base', structure.motion['dur-base'], 'Small layout moves'], ['dur-slow', structure.motion['dur-slow'], 'Header pill, hover lift, layout'], ['dur-reveal', structure.motion['dur-reveal'], 'Scroll reveal'], ['reveal-distance', structure.motion['reveal-distance'], 'Reveal translate, 24px or less'], ['stagger-max', structure.motion['stagger-max'], 'Longest reveal stagger']], { mono: [0] }),
       h2('Z-index'),
-      table(['Token', 'Value', 'Layer'], Object.entries(structure.z).map(([k, v]) => [`z-${k}`, v, { lights: 'Page lights and particles', base: 'Content', sticky: 'Sticky elements', header: 'Header', drawer: 'Mobile navigation drawer', dialog: 'Dialogs', toast: 'Toasts', skip: 'Skip link' }[k]]), { mono: [0] }),
+      table(['Token', 'Value', 'Layer'], Object.entries(structure.z).map(([k, v]) => [`z-${k}`, v, { lights: 'Page lights and particles', base: 'Content', sticky: 'Sticky elements', header: 'Header', drawer: 'Mobile navigation drawer', popover: 'Menus and tooltips', dialog: 'Dialogs', toast: 'Toasts', skip: 'Skip link' }[k]]), { mono: [0] }),
       h2('Breakpoints and containers'),
       p('Custom properties cannot be used inside media queries, so the breakpoints are documented values. Tailwind users get them as <code class="ha-inline-code">ha-sm</code> to <code class="ha-inline-code">ha-xl</code> screens.'),
       table(['Token', 'Value', 'Used for'], [['bp-sm', structure.breakpoint.sm, 'Button groups stack below this'], ['bp-md', structure.breakpoint.md, 'Header and dialog go to the phone layout'], ['bp-lg', structure.breakpoint.lg, 'Header navigation appears'], ['bp-xl', structure.breakpoint.xl, 'Page container width'], ['container', structure.container.page, 'Page container'], ['container-narrow', structure.container.narrow, 'Narrow column'], ['container-prose', structure.container.prose, 'Article measure'], ['container-pill', structure.container.pill, 'Scrolled header pill width'], ['header-height', structure.container['header-height'], 'Header bar'], ['header-height-mobile', structure.container['header-height-mobile'], 'Header bar on phones (64px maximum)'], ['tap-target', structure.container['tap-target'], 'Minimum touch target on phones']], { mono: [0] }),

@@ -5,7 +5,7 @@ import { cp, mkdir, readFile, rm, writeFile, readdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brands, structure, flattenStructure, colorNames, PREFIX } from '../tokens/index.mjs';
-import { brandCss, COMPONENTS, LAYER_ORDER, tokensCss } from './lib.mjs';
+import { brandCss, brandTemplate, COMPONENTS, LAYER_ORDER, tokensCss } from './lib.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -30,18 +30,21 @@ const componentCss = {};
 for (const name of COMPONENTS) componentCss[name] = await read(`components/${name}.css`);
 
 const withOrder = (css) => `${LAYER_ORDER}\n\n${css}`;
-await write('tokens.css', banner('tokens') + withOrder(tokensCss(brands.origin)));
+await write('tokens.css', banner('tokens') + withOrder(tokensCss(brands.halora)));
 for (const brand of Object.values(brands)) await write(`brands/${brand.id}.css`, banner(`brand ${brand.id}`) + withOrder(brandCss(brand)));
+await write('brand-template.css', brandTemplate('acme'));
+// Deprecated alias kept for one minor release: data-brand="origin" resolves to the Halora default values.
+await write('brands/origin.css', banner('brand origin (deprecated alias of the default Halora look)') + withOrder(brandCss({ ...brands.halora, id: 'origin', name: 'Origin' }).replace('/* Halora brand: Origin.', '/* DEPRECATED: use the default (no data-brand) or data-brand="halora". Removed in 0.3.\n   Halora brand: Origin.')));
 await write('base.css', banner('base') + withOrder(baseCss));
 for (const name of COMPONENTS) await write(`components/${name}.css`, banner(`component ${name}`) + withOrder(componentCss[name]));
 const allComponents = COMPONENTS.map((n) => componentCss[n]).join('\n');
 await write('components.css', banner('components') + withOrder(allComponents));
 
 const bundle = (brand) => banner(`${brand.id} bundle`) + withOrder([tokensCss(brand), baseCss, allComponents].join('\n'));
-await write('halora.css', bundle(brands.origin));
-await write('halora.min.css', banner('min') + minifyCss(withOrder([tokensCss(brands.origin), baseCss, allComponents].join('\n')), 'halora.css'));
+await write('halora.css', bundle(brands.halora));
+await write('halora.min.css', banner('min') + minifyCss(withOrder([tokensCss(brands.halora), baseCss, allComponents].join('\n')), 'halora.css'));
 for (const brand of Object.values(brands)) {
-  if (brand.id === 'origin') continue;
+  if (brand.id === 'halora') continue;
   const css = [tokensCss(brand), baseCss, allComponents].join('\n');
   await write(`bundles/halora.${brand.id}.css`, bundle(brand));
   await write(`bundles/halora.${brand.id}.min.css`, banner(`${brand.id} min`) + minifyCss(withOrder(css), `halora.${brand.id}.css`));
@@ -55,7 +58,7 @@ const json = {
   prefix: PREFIX,
   structure,
   css: Object.fromEntries(Object.entries(flat).map(([k, val]) => [`--${PREFIX}-${k}`, val])),
-  defaultBrand: 'origin',
+  defaultBrand: 'halora',
   brands: Object.fromEntries(
     Object.values(brands).map((b) => [b.id, { name: b.name, description: b.description, fonts: b.fonts, themes: b.themes }]),
   ),
@@ -72,6 +75,8 @@ await write(
 // ---------- Tailwind preset ----------
 const c = (n) => `var(--${PREFIX}-${n})`;
 const preset = {
+  // Halora ships its own reset in base.css. Tailwind's unlayered preflight would override Halora's layered styles.
+  corePlugins: { preflight: false },
   darkMode: ['class', '[data-theme="dark"]'],
   theme: {
     extend: {
@@ -127,7 +132,9 @@ const preset = {
 const presetJson = JSON.stringify(preset, null, 2);
 await write('tailwind-preset.cjs', `// Halora Tailwind preset. Maps theme keys to --ha-* custom properties.\n// Usage: presets: [require('@originlabsbr/halora/tailwind-preset')]\n'use strict';\nmodule.exports = ${presetJson};\n`);
 await write('tailwind-preset.mjs', `// Halora Tailwind preset (ESM). Maps theme keys to --ha-* custom properties.\nexport default ${presetJson};\n`);
-await write('tailwind-preset.d.ts', `declare const preset: { darkMode: unknown; theme: { extend: Record<string, unknown> } };\nexport default preset;\n`);
+await write('tailwind-preset.d.ts', `declare const preset: { corePlugins: { preflight: boolean }; darkMode: unknown; theme: { extend: Record<string, unknown> } };\nexport default preset;\n`);
+
+await write('css.d.ts', '// Side-effect CSS entry points (for example `import "@originlabsbr/halora/css"`).\nexport {};\n');
 
 // ---------- JS ----------
 const define = { __HALORA_VERSION__: JSON.stringify(version) };

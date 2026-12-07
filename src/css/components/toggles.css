@@ -5,7 +5,9 @@
     display: none;
   }
 
-  .ha-theme-toggle svg {
+  /* :where() keeps this at zero specificity, so the sun/moon rules above and below always win,
+     whether the icons are svg children or wrapped in spans. */
+  .ha-theme-toggle :where(svg) {
     display: block;
     width: 20px;
     height: 20px;
@@ -13,8 +15,19 @@
 
   /* Dark shows the sun (the action is "switch to light"); light shows the moon. */
   [data-theme='dark'] .ha-theme-toggle__sun,
-  [data-theme='light'] .ha-theme-toggle__moon {
+  [data-theme='light'] .ha-theme-toggle__moon,
+  :root:not([data-theme]) .ha-theme-toggle__moon {
     display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .ha-theme-toggle__moon {
+      display: none;
+    }
+
+    :root:not([data-theme]) .ha-theme-toggle__sun {
+      display: block;
+    }
   }
 
   .ha-segmented {

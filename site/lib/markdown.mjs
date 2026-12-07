@@ -6,13 +6,20 @@ const inline = (t) => {
   let s = esc(t);
   s = s.replace(/`([^`]+)`/g, '<code class="ha-inline-code">$1</code>');
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => `<a href="${href.replace(/&amp;/g, '&')}">${text}</a>`);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => {
+    let url = href.replace(/&amp;/g, '&');
+    // repository files (docs/x.md, LICENSE) point at GitHub, not at a page of this site
+    if (!/^(https?:|mailto:|#|\/)/.test(url)) url = `https://github.com/originlabsbr/halora/blob/develop/${url.replace(/^\.\//, '')}`;
+    return `<a href="${url}">${text}</a>`;
+  });
   return s;
 };
 
 export function markdown(src, { shiftHeadings = 0 } = {}) {
   const lines = src.replace(/\r/g, '').split('\n');
   const out = [];
+  const used = new Map(); // repeated headings (Added, Fixed) get unique ids
+  const uid = (base) => { const n = (used.get(base) || 0) + 1; used.set(base, n); return n === 1 ? base : `${base}-${n}`; };
   let i = 0;
   while (i < lines.length) {
     const line = lines[i];
@@ -29,7 +36,7 @@ export function markdown(src, { shiftHeadings = 0 } = {}) {
     if (h) {
       const level = Math.min(4, h[1].length + shiftHeadings);
       const plain = h[2].replace(/[`*]/g, '');
-      out.push(`<h${level} id="${slug(plain)}">${inline(h[2])}</h${level}>`);
+      out.push(`<h${level} id="${uid(slug(plain))}">${inline(h[2])}</h${level}>`);
       i++;
       continue;
     }

@@ -15,7 +15,7 @@ const targets = [
   ['introduction', '/docs/introduction/', false],
 ];
 const sizes = [['desktop', 1440, 900], ['phone', 390, 844]];
-const brandsFor = (name) => (['landing', 'tokens'].includes(name) ? ['origin', 'gabarito'] : ['origin']);
+const brandsFor = (name) => (['landing', 'tokens'].includes(name) ? ['halora', 'forest'] : ['halora']);
 for (const [sizeName, width, height] of sizes) {
   for (const theme of ['light', 'dark']) {
     for (const [name, path, full] of targets) {
@@ -26,7 +26,7 @@ for (const [sizeName, width, height] of sizes) {
         const page = await context.newPage();
         await page.goto(ORIGIN + path, { waitUntil: 'load' });
         await page.waitForTimeout(500);
-        const file = join(out, `${name}-${sizeName}-${theme}${brand === 'origin' ? '' : '-' + brand}.png`);
+        const file = join(out, `${name}-${sizeName}-${theme}${brand === 'halora' ? '' : '-' + brand}.png`);
         await page.screenshot({ path: file, fullPage: full });
         await context.close();
       }

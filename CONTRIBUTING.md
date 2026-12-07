@@ -44,7 +44,7 @@ npm run build:all
 npm run a11y
 ```
 
-- `npm test` includes the contrast gate. Every text and background pair that components use must reach 4.5:1 (3:1 for large text and the focus ring) in light and dark, for every brand.
+- `npm test` includes the contrast gate. Every text and background pair that components use must reach 4.5:1 (3:1 for large text and the focus ring) in light and dark, for every brand. `tokens/pairs.mjs` lists the pairs, and `halora-check-brand` runs them on any brand file.
 - `npm run size` enforces the budget: all CSS under 20 kB gzipped and all JavaScript under 8 kB gzipped.
 - `npm run a11y` runs axe through Playwright against the built site, in both themes. It needs a Chromium binary. Set `CHROMIUM_PATH` if it is not at `/usr/bin/chromium`.
 
@@ -65,7 +65,7 @@ New behavior needs new tests. Behavior modules are tested with a small DOM fake 
 1. Add an entry to `brands` in `tokens/index.mjs`. Define complete `light` and `dark` color sets (spread an existing set and override what differs) and the three font families.
 2. Run `npm test`. The contrast gate reports any pair that fails and by how much.
 3. Run `npm run build`. This writes `dist/brands/<id>.css` and a full bundle in `dist/bundles/`.
-4. Add the brand to the documentation site: the brand switch in `site/lib/layout.mjs` and a section in `site/pages/tokens.mjs`.
+4. Add the brand to the `BRANDS` list in `site/lib/layout.mjs` and to the pre-paint script in `scripts/build-site.mjs`. The tokens page picks it up on its own.
 
 ## Pull request process
 
