@@ -3,7 +3,8 @@
 @layer ha-components {
   .ha-media {
     --_s: var(--ha-media-size, 56px);
-    --_pad: var(--ha-media-pad, 16%);
+    /* padding is a share of the frame size, not a percentage: percentage padding would resolve against the parent width */
+    --_pad: calc(var(--_s) * 0.16);
     position: relative;
     display: inline-flex;
     flex: none;
@@ -11,7 +12,7 @@
     justify-content: center;
     width: var(--_s);
     height: var(--_s);
-    padding: var(--_pad);
+    padding: var(--ha-media-pad, var(--_pad));
     border-radius: 28%;
     background: var(--ha-media-bg, color-mix(in srgb, var(--ha-text) 7%, var(--ha-surface)));
     color: var(--ha-text);
@@ -39,12 +40,12 @@
   /* Sizes. */
   .ha-media--xs {
     --ha-media-size: 28px;
-    --_pad: 14%;
+    --_pad: calc(var(--_s) * 0.14);
   }
 
   .ha-media--sm {
     --ha-media-size: 40px;
-    --_pad: 15%;
+    --_pad: calc(var(--_s) * 0.15);
   }
 
   .ha-media--md {
@@ -53,18 +54,18 @@
 
   .ha-media--lg {
     --ha-media-size: 80px;
-    --_pad: 18%;
+    --_pad: calc(var(--_s) * 0.18);
   }
 
   .ha-media--xl {
     --ha-media-size: 120px;
-    --_pad: 18%;
+    --_pad: calc(var(--_s) * 0.18);
   }
 
   /* Shapes. */
   .ha-media--circle {
     border-radius: 50%;
-    --_pad: 20%;
+    --_pad: calc(var(--_s) * 0.2);
   }
 
   .ha-media--square {

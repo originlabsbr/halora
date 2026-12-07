@@ -53,3 +53,8 @@ test('every var(--ha-*) used by the CSS is defined', () => {
     for (const m of css.matchAll(/var\(--ha-([a-z0-9-]+)/g)) assert.ok(defined.has(m[1]) || local.has(m[1]), `${f} uses undefined --ha-${m[1]}`);
   }
 });
+
+test('media frame padding never uses a percentage (it would resolve against the parent width)', () => {
+  const css = readFileSync(new URL('../src/css/components/media.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(css, /--_pad:\s*\d+%/);
+});
