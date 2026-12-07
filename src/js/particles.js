@@ -14,18 +14,38 @@ export const DRIFT_SPEED = 0.009;
 export const MAX_DPR = 2;
 export const FRAME_MS = 1000 / 30;
 export const START_DELAY_MS = 400;
+/** Largest pointer parallax shift, in CSS pixels, for the nearest particles. */
+export const PARALLAX_PX = 28;
 
 /** Palettes per brand and theme. `tones` are rgb triplets; index 0 is the main tone. */
 export const PALETTES = {
-  origin: {
+  halora: {
     dark: { tones: [[250, 250, 250], [255, 140, 66], [255, 77, 0]], maxAlpha: 0.75 },
     light: { tones: [[68, 64, 60], [194, 65, 12]], maxAlpha: 0.5 },
   },
-  gabarito: {
-    dark: { tones: [[236, 236, 241], [168, 224, 95], [139, 124, 246]], maxAlpha: 0.7 },
-    light: { tones: [[72, 78, 66], [58, 99, 16]], maxAlpha: 0.5 },
-  },
 };
+
+/** Parse #rgb, #rrggbb or rgb()/rgba() into [r, g, b]. Returns null when unsupported. */
+export function parseRgb(input) {
+  const s = String(input || '').trim().toLowerCase();
+  let m = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/);
+  if (m) {
+    const h = m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1];
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  }
+  m = s.match(/^rgba?\(([^)]+)\)$/);
+  if (m) return m[1].split(/[\s,/]+/).filter(Boolean).slice(0, 3).map(Number);
+  return null;
+}
+
+/** Build a palette from the current --ha-* tokens, so any brand works without a registered palette. */
+export function paletteFromTokens(styleOf, theme) {
+  const get = (n) => parseRgb(styleOf(`--ha-${n}`));
+  const text = get('muted') || get('text');
+  const accent = get(theme === 'dark' ? 'accent-light' : 'accent-fill') || get('accent');
+  const tones = [text, accent, get('glow')].filter(Boolean);
+  return tones.length ? { tones, maxAlpha: theme === 'dark' ? 0.72 : 0.5 } : null;
+}
 
 /** Count scales with viewport area and is clamped. */
 export function particleCount(width, height) {
@@ -82,16 +102,20 @@ export function depthFade(z) {
 function pickPalette(palettes) {
   const root = docRoot();
   const theme = root && root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  const brandId = (root && root.getAttribute('data-brand')) || 'origin';
-  const brand = palettes[brandId] || palettes.origin || PALETTES.origin;
-  return brand[theme] || brand.light;
+  const brandId = (root && root.getAttribute('data-brand')) || 'halora';
+  const known = palettes[brandId] || (brandId === 'halora' ? palettes.halora || PALETTES.halora : null);
+  if (known) return known[theme] || known.light;
+  const fromTokens = typeof getComputedStyle === 'function' && root ? paletteFromTokens((n) => getComputedStyle(root).getPropertyValue(n), theme) : null;
+  const fallback = palettes.halora || PALETTES.halora;
+  return fromTokens || fallback[theme] || fallback.light;
 }
 
 /**
  * Start the field on a canvas element. Options: canvas (element or selector), palettes (same shape as PALETTES).
+ * With parallax: true the field leans toward the pointer (fine pointers only, never under reduced motion).
  * Returns a destroy function. It follows data-theme and data-brand on <html> automatically.
  */
-export function startParticles({ canvas = '.ha-particles', palettes = PALETTES } = {}) {
+export function startParticles({ canvas = '.ha-particles', palettes = PALETTES, parallax = false } = {}) {
   if (!hasDOM()) return () => {};
   const el = typeof canvas === 'string' ? document.querySelector(canvas) : canvas;
   const ctx = el && el.getContext ? el.getContext('2d') : null;
@@ -106,6 +130,10 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES }
   let last = 0;
   let disposed = false;
   let scrollY = 0;
+  let px = 0; // pointer offset, -1..1
+  let py = 0;
+  let tx = 0;
+  let ty = 0;
   let palette = pickPalette(palettes);
   let started = false;
 
@@ -118,8 +146,8 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES }
       const fade = depthFade(p.z);
       if (fade <= 0) continue;
       const near = 1 / p.z;
-      const x = cx + p.x * (width / 2) * near;
-      let y = cy + p.y * (height / 2) * near - scrollY * 0.06 * near;
+      const x = cx + p.x * (width / 2) * near - px * PARALLAX_PX * (1 - p.z);
+      let y = cy + p.y * (height / 2) * near - scrollY * 0.06 * near - py * PARALLAX_PX * (1 - p.z);
       if (x < -4 || x > width + 4) continue;
       y = ((((y + 8) % (height + 16)) + height + 16) % (height + 16)) - 8;
       // quieter behind the central text column
@@ -144,6 +172,8 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES }
     const dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
     last = t;
     advance(field, dt, palette);
+    px += (tx - px) * 0.08;
+    py += (ty - py) * 0.08;
     draw();
   };
   const stop = () => {
@@ -170,6 +200,11 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES }
   const onResize = () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(measure, 150);
+  };
+  const onPointer = (e) => {
+    if (!motionAllowed()) return;
+    tx = (e.clientX / (width || 1)) * 2 - 1;
+    ty = (e.clientY / (height || 1)) * 2 - 1;
   };
   const onVisibility = () => (document.hidden ? stop() : play());
   const onScroll = () => {
@@ -200,6 +235,7 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES }
     addEventListener('resize', onResize, { passive: true });
     addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
+    if (parallax && media('(pointer: fine)').matches) addEventListener('pointermove', onPointer, { passive: true });
     if (themeObserver) themeObserver.observe(docRoot(), { attributes: true, attributeFilter: ['data-theme', 'data-brand'] });
     offMotion.current = onMotionChange(onMotion);
     offMedia.current = onMediaChange(media(REDUCED_QUERY), () => onMotion(motionAllowed()));
@@ -229,6 +265,7 @@ export function startParticles({ canvas = '.ha-particles', palettes = PALETTES }
       removeEventListener('resize', onResize);
       removeEventListener('scroll', onScroll);
       document.removeEventListener('visibilitychange', onVisibility);
+      removeEventListener('pointermove', onPointer);
       if (themeObserver) themeObserver.disconnect();
       offMotion.current();
       offMedia.current();

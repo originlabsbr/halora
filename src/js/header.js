@@ -9,18 +9,23 @@ export function isScrolled(scrollY, threshold = DEFAULT_THRESHOLD) {
 }
 
 /** Toggle `className` on the header element(s). Returns a destroy function. */
-export function initHeader({ selector = '.ha-header', threshold = DEFAULT_THRESHOLD, className = 'is-scrolled' } = {}) {
+export function initHeader({ selector = '.ha-header', threshold = DEFAULT_THRESHOLD, className = 'is-scrolled', scroller } = {}) {
   if (!hasDOM() || typeof addEventListener !== 'function') return () => {};
+  // `scroller` is an element (or selector) that scrolls instead of the window, for framed demos and app shells.
+  const host = typeof scroller === 'string' ? document.querySelector(scroller) : scroller || null;
+  const target = host || window;
+  // headers are looked up beside the scroller (its parent), or in the whole document for the window
+  const scope = host && host.parentElement ? host.parentElement : document;
   let scrolled = null;
   const update = () => {
-    const next = isScrolled(window.scrollY, threshold);
+    const next = isScrolled(host ? host.scrollTop : window.scrollY, threshold);
     if (next === scrolled) return;
     scrolled = next;
-    document.querySelectorAll(selector).forEach((el) => el.classList.toggle(className, next));
+    scope.querySelectorAll(selector).forEach((el) => el.classList.toggle(className, next));
   };
-  addEventListener('scroll', update, { passive: true });
+  target.addEventListener('scroll', update, { passive: true });
   update();
-  return () => removeEventListener('scroll', update);
+  return () => target.removeEventListener('scroll', update);
 }
 
 export { initHeader as init };

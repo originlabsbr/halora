@@ -19,7 +19,10 @@ export const DRIFT_SPEED: number;
 export const MAX_DPR: number;
 export const FRAME_MS: number;
 export const START_DELAY_MS: number;
+export const PARALLAX_PX: number;
 export const PALETTES: Palettes;
+export function parseRgb(input: string): number[] | null;
+export function paletteFromTokens(styleOf: (name: string) => string, theme: 'light' | 'dark'): Palette | null;
 export function particleCount(width: number, height: number): number;
 export function createParticle(palette: Palette, rand?: () => number, z?: number): Particle;
 export function createField(count: number, palette: Palette, rand?: () => number): Particle[];
@@ -27,5 +30,5 @@ export function resizeField(field: Particle[], count: number, palette: Palette, 
 export function retone(field: Particle[], palette: Palette, rand?: () => number): void;
 export function advance(field: Particle[], dt: number, palette: Palette, rand?: () => number): void;
 export function depthFade(z: number): number;
-export function startParticles(options?: { canvas?: HTMLCanvasElement | string; palettes?: Palettes }): () => void;
+export function startParticles(options?: { canvas?: HTMLCanvasElement | string; palettes?: Palettes; parallax?: boolean }): () => void;
 export { startParticles as init };
