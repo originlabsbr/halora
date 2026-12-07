@@ -4,6 +4,16 @@ All notable changes to Halora are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-08
+
+### Fixed
+
+- Header pill: actions sat closer to the right edge of the pill than to its top and bottom (4px against 6px on phones), so the buttons on the right looked off-center. The pill is 60px, every header action is 44px, and the pill keeps 8px on the top, bottom, and right at every width. No overflow at 320px.
+
+### Added
+
+- `/cdn/halora@0.3.0/` stays byte for byte for pages that pin it with SRI.
+
 ## [0.3.0] - 2026-12-08
 
 A more present, modern ambient light, and a calmer particle field on phones.

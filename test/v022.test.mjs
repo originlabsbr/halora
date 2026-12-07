@@ -51,3 +51,12 @@ test('lights and halos: every radial gradient fades monotonically to transparent
 test('cta halo: no closest-side gradient centered on an edge (it would have no height)', () => {
   assert.doesNotMatch(marketing, /closest-side at 50% 0%/);
 });
+
+test('header pill: concentric insets, 44px actions in a 60px pill with 8px right padding', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const header = await readFile(new URL('../src/css/components/header.css', import.meta.url), 'utf8');
+  const tokens = await readFile(new URL('../tokens/index.mjs', import.meta.url), 'utf8');
+  assert.match(tokens, /'header-pill-height': '60px'/);
+  assert.match(header, /\.ha-header__actions > \.ha-icon-button,[\s\S]*?height: 44px;/);
+  for (const m of header.matchAll(/\.ha-header\.is-scrolled \.ha-header__bar \{[^}]*?padding: 0 (\d+)px 0 \d+px;/g)) assert.equal(m[1], '8', 'right inset equals (60 - 44) / 2');
+});
