@@ -98,7 +98,7 @@ export const structure = {
     pill: '720px',
     'header-height': '72px',
     'header-height-mobile': '64px',
-    'header-pill-height': '56px',
+    'header-pill-height': '60px',
     'tap-target': '44px',
   },
 };
