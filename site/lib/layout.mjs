@@ -22,6 +22,9 @@ const brandSwitch = (cls = '') => `<div class="ha-segmented ha-segmented--sans $
 // The header uses the Halora dropdown menu itself.
 const brandMenu = () => `<div class="ha-dropdown doc-brandmenu"><button type="button" class="ha-button ha-button--secondary ha-button--sm" aria-haspopup="menu" aria-expanded="false" aria-controls="brand-menu" data-brand-trigger><span class="doc-brandmenu__dot" aria-hidden="true"></span><span class="ha-button__label">Brand: <span data-brand-label>Halora</span></span>${icons.down}</button><div class="ha-menu ha-menu--end" id="brand-menu" role="menu" aria-label="Brand" hidden>${BRANDS.map(([id, name]) => `<button type="button" class="ha-menu__item" role="menuitemradio" aria-checked="${id === 'halora'}" data-brand-choice="${id}">${name}</button>`).join('')}</div></div>`;
 
+const PRIMARY = () => [['Docs', URLS.introduction], ['Components', URLS.button], ['Tokens', URLS.tokens], ['Behaviors', URLS.behaviors], ['GitHub', REPO]];
+const primaryLinks = () => PRIMARY().map(([n, h]) => `<li><a href="${h}"${h === REPO ? ' rel="noopener"' : ''}>${n}</a></li>`).join('');
+
 export function header(ctx, { docs }) {
   return `<header class="ha-header" data-ha-header><div class="ha-header__bar">
 <div class="doc-brandrow"><a class="ha-brand" href="/" aria-label="Halora home">${mark(30)}<span class="ha-brand__name">Halora</span></a><span class="ha-tag doc-version">v${ctx.version}</span></div>
@@ -30,8 +33,8 @@ export function header(ctx, { docs }) {
 <button type="button" class="ha-button ha-button--secondary ha-button--sm doc-search-btn" data-search-open aria-label="Search the documentation" aria-keyshortcuts="Control+K Meta+K /">${icons.search}<span class="doc-search-btn__label">Search</span><kbd class="ha-kbd doc-search-btn__kbd" aria-hidden="true">/</kbd></button>
 ${brandMenu()}
 ${themeToggle}
-${docs ? `<button type="button" class="ha-icon-button ha-icon-button--sm doc-menu-btn" data-drawer-open aria-label="Open navigation" aria-expanded="false" aria-controls="doc-sidebar">${icons.menu}</button>` : ''}
-</div></div></header>`;
+${docs ? `<button type="button" class="ha-icon-button ha-icon-button--sm doc-menu-btn" data-drawer-open aria-label="Open navigation" aria-expanded="false" aria-controls="doc-sidebar">${icons.menu}</button>` : `<button type="button" class="ha-icon-button ha-header__menu-button" data-ha-header-menu aria-controls="site-menu" aria-expanded="false" aria-label="Open menu" data-label-close="Close menu"><span class="ha-header__menu-open">${icons.menu}</span><span class="ha-header__menu-close">${icons.close}</span></button>`}
+</div></div>${docs ? '' : `<nav class="ha-header__panel" id="site-menu" aria-label="Menu" hidden><ul class="ha-header__panel-links" role="list">${primaryLinks()}</ul><div class="ha-header__panel-actions">${brandSwitch()}</div></nav>`}</header>`;
 }
 
 export function sidebar(ctx, currentKey) {
@@ -46,7 +49,7 @@ export function sidebar(ctx, currentKey) {
       .join('');
     return `<div class="doc-navgroup"><h2 class="doc-navgroup__title">${g.title}</h2><ul role="list">${links}</ul></div>`;
   }).join('');
-  return `<nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation"><div class="doc-sidebar__head"><span class="doc-sidebar__title">Documentation</span><button type="button" class="ha-icon-button ha-icon-button--sm ha-icon-button--plain" data-drawer-close aria-label="Close navigation">${icons.close}</button></div><div class="doc-sidebar__brand">${brandSwitch()}</div>${groups}</nav><div class="doc-scrim" data-drawer-close hidden></div>`;
+  return `<nav class="doc-sidebar" id="doc-sidebar" aria-label="Documentation"><div class="doc-sidebar__head"><span class="doc-sidebar__title">Documentation</span><button type="button" class="ha-icon-button ha-icon-button--sm ha-icon-button--plain" data-drawer-close aria-label="Close navigation">${icons.close}</button></div><div class="doc-sidebar__brand">${brandSwitch()}</div><div class="doc-navgroup doc-navgroup--site"><h2 class="doc-navgroup__title">Site</h2><ul role="list">${primaryLinks()}</ul></div>${groups}</nav><div class="doc-scrim" data-drawer-close hidden></div>`;
 }
 
 export function footer(ctx) {

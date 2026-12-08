@@ -1,0 +1,181 @@
+/*! Halora 0.3.2 | component layout | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Layout helpers: stack, cluster, grid, container sizes, aspect ratio, divider variants. */
+@layer ha-components {
+  .ha-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ha-stack-gap, 16px);
+  }
+
+  .ha-stack--sm {
+    --ha-stack-gap: 8px;
+  }
+
+  .ha-stack--lg {
+    --ha-stack-gap: 32px;
+  }
+
+  .ha-stack > * {
+    margin-block: 0;
+  }
+
+  .ha-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ha-stack-gap, 12px);
+  }
+
+  .ha-cluster--between {
+    justify-content: space-between;
+  }
+
+  .ha-cluster--center {
+    justify-content: center;
+  }
+
+  .ha-cluster--end {
+    justify-content: flex-end;
+  }
+
+  .ha-cluster--start {
+    align-items: flex-start;
+  }
+
+  /* Grid: fixed columns that collapse on small screens, or auto-fit by minimum width. */
+  .ha-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--ha-cols, 1), minmax(0, 1fr));
+    gap: var(--ha-stack-gap, 20px);
+  }
+
+  .ha-grid--2 {
+    --ha-cols: 2;
+  }
+
+  .ha-grid--3 {
+    --ha-cols: 3;
+  }
+
+  .ha-grid--4 {
+    --ha-cols: 4;
+  }
+
+  .ha-grid--auto {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ha-min, 240px)), 1fr));
+  }
+
+  @media (max-width: 900px) {
+    .ha-grid--4 {
+      --ha-cols: 2;
+    }
+
+    .ha-grid--3 {
+      --ha-cols: 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ha-grid--2,
+    .ha-grid--3,
+    .ha-grid--4 {
+      --ha-cols: 1;
+    }
+  }
+
+  /* Container sizes. The default is the page width. */
+  .ha-container--sm {
+    max-width: calc(560px + 2 * var(--ha-gutter));
+  }
+
+  .ha-container--md {
+    max-width: calc(var(--ha-container-narrow) + 2 * var(--ha-gutter));
+  }
+
+  .ha-container--lg {
+    max-width: calc(960px + 2 * var(--ha-gutter));
+  }
+
+  .ha-container--xl {
+    max-width: calc(1280px + 2 * var(--ha-gutter));
+  }
+
+  .ha-container--fluid {
+    max-width: none;
+  }
+
+  /* Aspect ratio box. Children fill it. */
+  .ha-aspect {
+    position: relative;
+    aspect-ratio: var(--ha-ratio, 16 / 9);
+    overflow: hidden;
+    border-radius: var(--ha-radius-lg);
+    background: var(--ha-surface-2);
+  }
+
+  .ha-aspect--square {
+    --ha-ratio: 1;
+  }
+
+  .ha-aspect--4x3 {
+    --ha-ratio: 4 / 3;
+  }
+
+  .ha-aspect--portrait {
+    --ha-ratio: 3 / 4;
+  }
+
+  .ha-aspect--wide {
+    --ha-ratio: 21 / 9;
+  }
+
+  .ha-aspect > :where(img, video, iframe, svg, canvas) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ha-aspect--contain > :where(img, video) {
+    object-fit: contain;
+  }
+
+  /* Divider variants (the base .ha-divider and --fade, --vertical live in blocks). */
+  .ha-divider--strong {
+    background: var(--ha-border-strong);
+  }
+
+  .ha-divider--dashed {
+    height: 0;
+    border-top: 1px dashed var(--ha-border-strong);
+    background: none;
+  }
+
+  .ha-divider--dotted {
+    height: 0;
+    border-top: 2px dotted var(--ha-border-strong);
+    background: none;
+  }
+
+  .ha-divider--label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: auto;
+    background: none;
+    color: var(--ha-faint);
+    font-size: var(--ha-text-caption);
+    font-weight: var(--ha-font-weight-medium);
+  }
+
+  .ha-divider--label::before,
+  .ha-divider--label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ha-border);
+  }
+}
