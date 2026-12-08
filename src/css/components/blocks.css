@@ -4,6 +4,16 @@
     padding-top: var(--ha-section);
   }
 
+  /* An anchor to a section lands on its heading, not on the empty padding above it. Any element with a top
+     padding can opt in with .ha-anchor and --ha-anchor-pad set to that padding. */
+  .ha-section[id] {
+    scroll-margin-top: calc(-1 * var(--ha-section));
+  }
+
+  .ha-anchor {
+    scroll-margin-top: calc(-1 * var(--ha-anchor-pad));
+  }
+
   .ha-section-heading {
     display: flex;
     flex-direction: column;

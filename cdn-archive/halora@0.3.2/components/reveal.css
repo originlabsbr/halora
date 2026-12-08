@@ -1,0 +1,23 @@
+/*! Halora 0.3.2 | component reveal | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Scroll reveal (v3). The hidden state exists only under html.ha-reveal-on, which the script sets
+   when JavaScript runs and motion is allowed. Without JS, with reduced motion or with the pause
+   switch, content is simply visible. */
+@layer ha-components {
+  html.ha-reveal-on .ha-reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(var(--ha-reveal-distance));
+  }
+
+  html.ha-reveal-on .ha-reveal {
+    transition:
+      opacity var(--ha-dur-reveal) var(--ha-ease),
+      transform var(--ha-dur-reveal) var(--ha-ease);
+    transition-delay: min(calc(var(--ha-i, 0) * 80ms), var(--ha-stagger-max));
+  }
+
+  html.ha-reveal-on .ha-reveal.is-instant {
+    transition: none;
+  }
+}

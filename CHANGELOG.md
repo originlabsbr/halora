@@ -4,6 +4,19 @@ All notable changes to Halora are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
+### Added
+
+- Header menu for phones: a `ha-header__menu-button` in the actions opens `ha-header__panel`, a glass panel under the header with `ha-header__panel-links` (48px rows) and an optional `ha-header__panel-actions` row. Shown below 900px, where the inline nav hides. `initHeader` wires it (Escape returns focus, outside or link click closes, it closes past 900px); `initHeaderMenu` wires it alone.
+- Anchors land on the heading: `.ha-section[id]` cancels its own top padding with a negative scroll margin, and `.ha-anchor` with `--ha-anchor-pad` does the same for any element. New `anchor-pad` token.
+- The docs landing has the header menu, and the docs drawer lists the site links on phones.
+
+### Changed
+
+- `html` scroll padding is 96px (92px on phones), so a jump leaves the heading 24px under the scrolled pill. It was 88px, which with the section padding put headings 130 to 190px down.
+- `/cdn/halora@0.3.2/` is archived byte for byte.
+
 ## [0.3.2] - 2026-12-08
 
 ### Changed

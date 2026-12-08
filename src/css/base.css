@@ -13,8 +13,15 @@
     text-size-adjust: 100%;
     background-color: var(--ha-canvas);
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    /* In-page anchors land 24px under the scrolled header pill (12px inset + 60px pill on wide screens). */
+    scroll-padding-top: 96px;
     scrollbar-color: var(--ha-border-strong) transparent;
+  }
+
+  @media (max-width: 640px) {
+    html {
+      scroll-padding-top: 92px; /* 8px inset + 60px pill + 24px */
+    }
   }
 
   body {

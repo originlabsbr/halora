@@ -56,6 +56,7 @@ export const structure = {
     gutter: '24px',
     section: 'clamp(112px, 14vw, 160px)',
     'section-tight': 'clamp(56px, 8vw, 88px)',
+    'anchor-pad': '0px',
   },
   radius: {
     sm: '8px',
@@ -350,7 +351,7 @@ export function flattenStructure() {
   for (const [cat, entries] of Object.entries(structure)) {
     for (const [key, value] of Object.entries(entries)) {
       let name;
-      if (cat === 'space' && (key === 'gutter' || key.startsWith('section'))) name = key;
+      if (cat === 'space' && (key === 'gutter' || key.startsWith('section') || key === 'anchor-pad')) name = key;
       else if (cat === 'motion') name = key;
       else if (cat === 'container' && key === 'page') name = 'container';
       else if (cat === 'container') name = key.includes('height') || key === 'tap-target' ? key : `container-${key}`;

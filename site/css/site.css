@@ -31,7 +31,7 @@ main:focus { outline: none; }
 @media (min-width: 1280px) { .doc-article { margin-inline: 0; } }
 
 .doc-sidebar { position: sticky; top: 96px; align-self: start; max-height: calc(100dvh - 112px); overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 24px 0; display: none; }
-@media (min-width: 1024px) { .doc-sidebar { display: block; } .doc-sidebar__head, .doc-sidebar__brand { display: none; } }
+@media (min-width: 1024px) { .doc-sidebar { display: block; } .doc-sidebar__head, .doc-sidebar__brand, .doc-navgroup--site { display: none; } }
 .doc-navgroup + .doc-navgroup { margin-top: 24px; }
 .doc-navgroup__title { margin: 0 0 6px 12px; color: var(--ha-faint); font: 500 var(--ha-text-caption) / 1.4 var(--ha-font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
 .doc-navgroup ul { margin: 0; padding: 0; list-style: none; }
