@@ -122,11 +122,34 @@ initHeader({ scroller: '#app-scroll' });`),
         h2('Mobile'),
         a11yList([
           'Under 640px the bar is 64px, the scrolled pill is 56px plus 8px of padding, so the header never exceeds 64px.',
-          'The navigation is hidden below 900px. Provide your own menu or drawer on phones. Do not let links wrap into a second row.',
+          'The navigation is hidden below 900px. Add the header menu (below) so its links, and any action that does not fit, stay one tap away. Do not let links wrap into a second row.',
           'At 420px and below the actions compress first (smaller gaps and padding). Add <code class="ha-inline-code">ha-header--compact-brand</code> to the header to hide the brand name visually at 480px and below, or <code class="ha-inline-code">ha-header--compact-brand-md</code> at 640px and below. The name stays in the accessibility tree.',
           'A brand, a segmented language switch, and a theme toggle fit at 320px with the compact modifier.',
           'The blur radius drops on phones to keep scrolling smooth.',
         ]),
+        h2('Mobile menu'),
+        p('Below 900px the inline navigation hides and a menu button appears in the actions. It opens a glass panel under the header with the primary links and any action buttons that do not fit on a phone. The <code class="ha-inline-code">header</code> behavior wires it: Escape closes it and returns focus to the button, a click outside or on a link closes it, and it closes when the window grows past 900px. Try it on this page at a phone width.'),
+        code('html', `
+<div class="ha-header__actions">
+  <!-- theme toggle, language switch... -->
+  <button class="ha-icon-button ha-header__menu-button" type="button" data-ha-header-menu
+          aria-controls="site-menu" aria-expanded="false" aria-label="Open menu" data-label-close="Close menu">
+    <span class="ha-header__menu-open"><svg aria-hidden="true">...</svg></span>
+    <span class="ha-header__menu-close"><svg aria-hidden="true">...</svg></span>
+  </button>
+</div>
+</div><!-- /.ha-header__bar -->
+<nav class="ha-header__panel" id="site-menu" aria-label="Menu" hidden>
+  <ul class="ha-header__panel-links" role="list">
+    <li><a href="#features">Features</a></li>
+    <li><a href="/blog">Blog</a></li>
+  </ul>
+  <div class="ha-header__panel-actions">
+    <a class="ha-button ha-button--primary" href="/signup">Sign up</a>
+  </div>
+</nav>`),
+        h2('Anchors'),
+        p(`In-page links land the target heading 24px under the scrolled pill. <code class="ha-inline-code">html</code> has a scroll padding of 96px (92px on phones), and a <code class="ha-inline-code">.ha-section</code> with an id cancels its own top padding with a negative scroll margin, so the jump shows the heading, not the empty space above it. For any other element with a top padding, add <code class="ha-inline-code">ha-anchor</code> and set ${ic('--ha-anchor-pad')} to that padding.`),
         cls([
           ['ha-header', 'Fixed root. Add is-scrolled for the pill.'],
           ['ha-header__bar', 'The visible bar or pill.'],
@@ -134,6 +157,9 @@ initHeader({ scroller: '#app-scroll' });`),
           ['ha-header--compact-brand, --compact-brand-md', 'Hide the brand name visually below 480px or 640px.'],
           ['ha-header__nav', 'Navigation links, with an optional svg icon before the label (8px gap). aria-current marks the page.'],
           ['ha-header__actions', 'Buttons on the right.'],
+          ['ha-header__menu-button, __menu-open, __menu-close', 'Menu toggle shown below 900px, with the two icons it swaps.'],
+          ['ha-header__panel, __panel-links, __panel-actions', 'The panel under the header, its link list, and an optional row of full-width actions.'],
+          ['ha-section[id], ha-anchor', 'Anchor targets that land on their heading instead of their top padding.'],
         ]),
         callout('tip', `<p>The header is fixed, so give your first section top padding of at least ${ic('var(--ha-header-height)')} plus the pill offset. It adds no layout shift when it changes state.</p>`),
       ].join('\n'),
