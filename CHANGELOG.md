@@ -4,6 +4,17 @@ All notable changes to Halora are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-10
+
+### Fixed
+
+- The close icon of the header menu button is centered. It was a block box, so the SVG sat on the text baseline about 4px above the middle; it is now a grid like the open icon.
+
+### Changed
+
+- On wide screens, `html` scroll padding is 84px, so an in-page jump leaves the heading 12px under the header pill and the section fills more of the view. Phones keep 92px (24px under the pill).
+- `/cdn/halora@0.4.0/` is archived byte for byte.
+
 ## [0.4.0] - 2026-12-08
 
 ### Added

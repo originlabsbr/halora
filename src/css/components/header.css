@@ -266,7 +266,7 @@
   }
 
   .ha-header__menu-button[aria-expanded='true'] .ha-header__menu-close {
-    display: block;
+    display: grid;
   }
 
   .ha-header__panel {

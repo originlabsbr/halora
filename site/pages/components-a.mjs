@@ -149,7 +149,7 @@ initHeader({ scroller: '#app-scroll' });`),
   </div>
 </nav>`),
         h2('Anchors'),
-        p(`In-page links land the target heading 24px under the scrolled pill. <code class="ha-inline-code">html</code> has a scroll padding of 96px (92px on phones), and a <code class="ha-inline-code">.ha-section</code> with an id cancels its own top padding with a negative scroll margin, so the jump shows the heading, not the empty space above it. For any other element with a top padding, add <code class="ha-inline-code">ha-anchor</code> and set ${ic('--ha-anchor-pad')} to that padding.`),
+        p(`In-page links land the target heading 12px under the pill on wide screens and 24px under it on phones. <code class="ha-inline-code">html</code> has a scroll padding of 84px (92px on phones), and a <code class="ha-inline-code">.ha-section</code> with an id cancels its own top padding with a negative scroll margin, so the jump shows the heading, not the empty space above it. For any other element with a top padding, add <code class="ha-inline-code">ha-anchor</code> and set ${ic('--ha-anchor-pad')} to that padding.`),
         cls([
           ['ha-header', 'Fixed root. Add is-scrolled for the pill.'],
           ['ha-header__bar', 'The visible bar or pill.'],

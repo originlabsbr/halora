@@ -44,6 +44,11 @@ test('anchors: sections cancel their own top padding so the heading lands under 
   const base = await readFile(new URL('../src/css/base.css', import.meta.url), 'utf8');
   assert.match(blocks, /\.ha-section\[id\] \{\s*scroll-margin-top: calc\(-1 \* var\(--ha-section\)\);/);
   assert.match(blocks, /\.ha-anchor \{\s*scroll-margin-top: calc\(-1 \* var\(--ha-anchor-pad\)\);/);
-  assert.match(base, /scroll-padding-top: 96px;/);
+  assert.match(base, /scroll-padding-top: 84px;/);
   assert.match(base, /scroll-padding-top: 92px;/);
+});
+
+test('the close icon is centered in the menu button like the open icon', async () => {
+  const { readFileSync } = await import('node:fs'); const header = readFileSync(new URL('../src/css/components/header.css', import.meta.url), 'utf8');
+  assert.match(header, /\[aria-expanded='true'\] \.ha-header__menu-close \{\s*display: grid;/);
 });

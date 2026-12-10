@@ -1,0 +1,319 @@
+/*! Halora 0.4.0 | component blocks | MIT | https://designsystem.lab.mateuseap.com */
+@layer ha-tokens, ha-base, ha-components;
+
+/* Section heading, stat tile, icon tile, meta list, footer, divider, link, kbd. */
+@layer ha-components {
+  .ha-section {
+    padding-top: var(--ha-section);
+  }
+
+  /* An anchor to a section lands on its heading, not on the empty padding above it. Any element with a top
+     padding can opt in with .ha-anchor and --ha-anchor-pad set to that padding. */
+  .ha-section[id] {
+    scroll-margin-top: calc(-1 * var(--ha-section));
+  }
+
+  .ha-anchor {
+    scroll-margin-top: calc(-1 * var(--ha-anchor-pad));
+  }
+
+  .ha-section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 680px;
+    margin-bottom: 48px;
+  }
+
+  .ha-section-heading--center {
+    align-items: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .ha-section-heading > * {
+    margin: 0;
+  }
+
+  .ha-section-heading .ha-lede {
+    max-width: 56ch;
+  }
+
+  .ha-stat-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .ha-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 28px;
+    border-radius: var(--ha-radius-card);
+    background: var(--ha-glass);
+    box-shadow: var(--ha-shadow-raised);
+  }
+
+  .ha-stat__value {
+    font-family: var(--ha-font-display);
+    font-size: clamp(3.5rem, 8vw, 5rem);
+    font-weight: var(--ha-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--ha-accent-text);
+  }
+
+  .ha-stat__label {
+    color: var(--ha-muted);
+    font-size: var(--ha-text-small);
+  }
+
+  .ha-stat--compact {
+    gap: 4px;
+    padding: 16px 20px;
+    border-radius: var(--ha-radius-lg);
+  }
+
+  .ha-stat--compact .ha-stat__value {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+  }
+
+  .ha-icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--ha-glass-edge);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--ha-cor, var(--ha-accent)) 16%, var(--ha-surface-2));
+    color: var(--ha-text);
+  }
+
+  .ha-icon-tile > svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ha-icon-tile--sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .ha-icon-tile--sm > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ha-icon-tile--lg {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+  }
+
+  .ha-icon-tile--lg > svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* An icon and its label are one inline-flex unit. The icon never sits above the text. */
+  .ha-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ha-muted);
+    font-size: var(--ha-text-small);
+    font-weight: var(--ha-font-weight-medium);
+  }
+
+  .ha-meta--start {
+    justify-content: flex-start;
+  }
+
+  .ha-meta__item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .ha-meta__item > svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: calc((1.4em - 16px) / 2);
+  }
+
+  /* Each item stays on one line (icon and label together); the list wraps between items, never inside one. */
+  .ha-meta--nowrap .ha-meta__item {
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .ha-meta--nowrap .ha-meta__item > svg {
+    margin-top: 0;
+  }
+
+  /* A short and a long label for the same item: the short one replaces the long one below 480px. */
+  .ha-meta__short {
+    display: none;
+  }
+
+  @media (max-width: 479.98px) {
+    .ha-meta__long {
+      display: none;
+    }
+
+    .ha-meta__short {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .ha-meta {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ha-meta__item {
+      max-width: 100%;
+    }
+  }
+
+  .ha-footer {
+    margin-top: var(--ha-section-tight);
+    padding-block: 56px 40px;
+    border-top: 1px solid var(--ha-border);
+    background: linear-gradient(to bottom, transparent, var(--ha-surface-2));
+  }
+
+  .ha-footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .ha-footer__title {
+    margin: 0 0 14px;
+    color: var(--ha-faint);
+    font: var(--ha-font-weight-medium) var(--ha-text-caption) / 1.4 var(--ha-font-mono);
+  }
+
+  .ha-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ha-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: var(--ha-text);
+    font-size: 15px;
+    text-decoration: none;
+    transition: color var(--ha-dur-fast) var(--ha-ease);
+  }
+
+  .ha-footer__links a:hover {
+    color: var(--ha-accent-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .ha-footer__bottom {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--ha-border);
+    color: var(--ha-faint);
+    font-size: var(--ha-text-caption);
+  }
+
+  .ha-divider {
+    height: 1px;
+    margin: 32px 0;
+    border: 0;
+    background: var(--ha-border);
+  }
+
+  .ha-divider--fade {
+    background: linear-gradient(90deg, transparent, var(--ha-border-strong) 20%, var(--ha-border-strong) 80%, transparent);
+  }
+
+  .ha-divider--vertical {
+    display: inline-block;
+    width: 1px;
+    height: 1.2em;
+    margin: 0 12px;
+    vertical-align: middle;
+  }
+
+  .ha-link {
+    color: var(--ha-accent-text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ha-accent-text) 55%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color var(--ha-dur-fast) var(--ha-ease), color var(--ha-dur-fast) var(--ha-ease);
+  }
+
+  .ha-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .ha-link--subtle {
+    color: var(--ha-text);
+    text-decoration-color: var(--ha-border-strong);
+  }
+
+  .ha-link--subtle:hover {
+    color: var(--ha-accent-text);
+  }
+
+  .ha-link--plain {
+    text-decoration: none;
+  }
+
+  .ha-link--plain:hover {
+    text-decoration: underline;
+  }
+
+  .ha-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--ha-surface-2);
+    color: var(--ha-muted);
+    box-shadow: 0 0 0 1px var(--ha-border-strong);
+    font: var(--ha-font-weight-medium) var(--ha-text-caption) / 1 var(--ha-font-mono);
+  }
+
+  @media (min-width: 640px) {
+    .ha-stat-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ha-footer__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+}

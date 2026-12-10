@@ -13,8 +13,9 @@
     text-size-adjust: 100%;
     background-color: var(--ha-canvas);
     scroll-behavior: smooth;
-    /* In-page anchors land 24px under the scrolled header pill (12px inset + 60px pill on wide screens). */
-    scroll-padding-top: 96px;
+    /* In-page anchors land 12px under the header pill on wide screens (12px inset + 60px pill + 12px), so the
+       section fills the view. Phones keep a 24px gap below. */
+    scroll-padding-top: 84px;
     scrollbar-color: var(--ha-border-strong) transparent;
   }
 
