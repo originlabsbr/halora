@@ -13,7 +13,10 @@ COPY assets ./assets
 COPY README.md LICENSE CHANGELOG.md CONTRIBUTING.md ./
 RUN npm run build && npm run build:site
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine-slim
+USER root
+RUN apk upgrade --no-cache
+USER 101
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=build /app/site-dist /usr/share/nginx/html
