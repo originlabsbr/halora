@@ -3,6 +3,7 @@ name: Publish site image
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: publish-site
@@ -14,6 +15,7 @@ permissions:
 
 jobs:
   image:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,8 +29,10 @@ jobs:
         with:
           context: .
           push: true
+          no-cache: ${{ github.event_name == 'workflow_dispatch' }} # asked for: from nothing, on a base of today
           tags: |
             ghcr.io/originlabsbr/halora-site:${{ github.sha }}
+            ghcr.io/originlabsbr/halora-site:${{ github.sha }}-${{ github.run_id }}
             ghcr.io/originlabsbr/halora-site:latest
           labels: |
             org.opencontainers.image.source=https://github.com/originlabsbr/halora
