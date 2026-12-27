@@ -4,6 +4,10 @@ All notable changes to Halora are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Security
+
+- The documentation site runs on a current nginx without known vulnerabilities. The package itself does not change.
+
 ## [0.4.1] - 2026-12-10
 
 ### Fixed
